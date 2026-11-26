@@ -1,5 +1,16 @@
 /preview/*
   X-Robots-Tag: noindex, nofollow
 
-/assets/*
+# CSS/JS: always check for a newer version (files carry ?v=... so updates show at once)
+/assets/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+/templates/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Images can be cached for a week
+/assets/thumbs/*
+  Cache-Control: public, max-age=604800
+/assets/portfolio/*
   Cache-Control: public, max-age=604800

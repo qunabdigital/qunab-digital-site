@@ -98,7 +98,7 @@ html[dir="rtl"] .hero h1{font-size:clamp(38px,5.6vw,66px)}
 .fc-1{top:90px;inset-inline-start:-10px}
 .fc-2{bottom:110px;inset-inline-end:-18px;animation-delay:-2s}
 .fc-3{bottom:24px;inset-inline-start:10px;animation-delay:-4.5s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @media (max-width:980px){
   .hero{padding-top:36px}
   .hero-grid{grid-template-columns:1fr;gap:48px}
@@ -287,7 +287,7 @@ html[dir="rtl"] .site-footer h4{letter-spacing:0}
 .wa-float:hover{transform:scale(1.06)}
 
 /* Reveal */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
 .reveal.in{opacity:1;transform:none}
 
 
@@ -350,12 +350,12 @@ html[dir="rtl"]{--mx:-1}
 /* 1. Aurora blobs behind the hero */
 .aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .aurora span{position:absolute;border-radius:50%;will-change:transform}
-.aurora .a1{width:760px;height:760px;top:-260px;inset-inline-end:-180px;background:radial-gradient(closest-side,rgba(112,85,201,.24),rgba(112,85,201,0));animation:drift1 18s ease-in-out infinite alternate}
-.aurora .a2{width:640px;height:640px;bottom:-300px;inset-inline-start:-200px;background:radial-gradient(closest-side,rgba(214,183,122,.22),rgba(214,183,122,0));animation:drift2 20s ease-in-out infinite alternate}
+.aurora .a1{width:760px;height:760px;top:-260px;inset-inline-end:-180px;background:radial-gradient(closest-side,rgba(112,85,201,.38),rgba(112,85,201,0));animation:drift1 16s ease-in-out infinite alternate}
+.aurora .a2{width:640px;height:640px;bottom:-300px;inset-inline-start:-200px;background:radial-gradient(closest-side,rgba(214,183,122,.36),rgba(214,183,122,0));animation:drift2 18s ease-in-out infinite alternate}
 .aurora .a3{width:560px;height:560px;top:10%;inset-inline-start:30%;background:radial-gradient(closest-side,rgba(241,238,252,.95),rgba(241,238,252,0));animation:drift3 16s ease-in-out infinite alternate}
-@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(calc(var(--mx) * -90px),60px,0) scale(1.12)}}
-@keyframes drift2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(calc(var(--mx) * 110px),-70px,0) scale(1.08)}}
-@keyframes drift3{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(calc(var(--mx) * -70px),40px,0) scale(1.1)}}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(calc(var(--mx) * -160px),110px,0) scale(1.2)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(calc(var(--mx) * 180px),-120px,0) scale(1.15)}}
+@keyframes drift3{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(calc(var(--mx) * -120px),80px,0) scale(1.2)}}
 @media (max-width:640px){.aurora .a1{width:480px;height:480px;top:-160px}.aurora .a2{width:420px;height:420px}.aurora .a3{width:360px;height:360px;top:30%;inset-inline-start:10%}}
 
 /* 4. Pop-in for primary buttons and the MOST POPULAR badge */
@@ -373,8 +373,8 @@ html[dir="rtl"]{--mx:-1}
 
 /* 6. Soft glow pulse on the main "Get a free preview" button (every 4s) */
 .btn.pulse{position:relative;isolation:isolate}
-.btn.pulse::after{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 0 0 rgba(31,175,90,.55);z-index:-1;animation:pulse 4s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,175,90,.45)}35%{box-shadow:0 0 0 12px rgba(31,175,90,0)}100%{box-shadow:0 0 0 12px rgba(31,175,90,0)}}
+.btn.pulse::after{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 0 0 rgba(31,175,90,.55);z-index:-1;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,175,90,.6)}40%{box-shadow:0 0 0 16px rgba(31,175,90,0)}100%{box-shadow:0 0 0 16px rgba(31,175,90,0)}}
 
 /* 7. Scroll-down hint under the hero */
 .scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:grid;place-items:center;width:44px;height:44px;opacity:.75}
