@@ -132,7 +132,8 @@
     var nav = X.nav.filter(function (n) { return n[0] === 'visit' || n[0] === 'menu' || sections.indexOf(n[0] === 'how' ? 'steps' : n[0]) >= 0; });
 
     var C = {
-      demo: false, preview: opt.mode !== 'site', lang: lang, style: d.s || T.style,
+      demo: false, preview: opt.mode !== 'site', lang: lang, look: d.lk || 'classic',
+      style: d.s || (d.lk === 'bold' ? 'bold' : d.lk === 'elegant' ? 'elegant' : T.style),
       templateName: T.label[lang] || T.label.en,
       name: name, tagline: tagline, phone: d.ph || '', whatsapp: wa,
       currency: cur, currencyAfter: after,

@@ -32,6 +32,7 @@
   var T = L[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  if (CFG.look === 'bold' || CFG.look === 'elegant') document.documentElement.classList.add('look-' + CFG.look);
 
   /* ---------- styles (fonts per template) ---------- */
   var STYLES = {
@@ -130,7 +131,7 @@
       ? '<a class="b b-o" href="' + wa(T.hi + '! ' + T.infoMsg) + '" target="_blank" rel="noopener">' + I('wa', 19) + T.wa + '</a>'
       : '<a class="b b-o" href="#' + (h.secondaryTarget || 'menu') + '">' + esc(h.secondaryLabel || T.menu) + '</a>';
     var chips = (h.chips || []).slice(0, 2).map(function (c, i) { return '<div class="chip c' + (i + 1) + '">' + I(c[0], 17) + esc(c[1]) + '</div>'; }).join('');
-    return '<section class="hero" id="top"><div class="w"><div>' +
+    return '<section class="hero' + (CFG.heroImage ? ' has-photo' : '') + '" id="top"><div class="w"><div>' +
       (h.badge ? '<span class="badge">' + I(h.badgeIcon || 'sparkles', 15) + esc(h.badge) + '</span>' : '') +
       '<h1>' + esc(st.name) + '</h1><p class="sub">' + esc(st.tagline) + '</p>' +
       '<div class="ctas">' + primaryCta('b-p') + sec + '</div><div class="facts">' + facts + '</div></div>' +

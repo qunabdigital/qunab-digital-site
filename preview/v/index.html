@@ -11,15 +11,15 @@
 <meta property="og:description" content="Tap to see the website we made for your business.">
 <meta property="og:image" content="https://qunabdigital.com/assets/og.jpg">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../templates/engine.css?v=20261126c">
+<link rel="stylesheet" href="../../templates/engine.css?v=20261126d">
 <style>.pv-msg{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;font:16px/1.6 Inter,system-ui,sans-serif;color:#17213A}.pv-msg a{color:#7055C9;font-weight:700}</style>
 </head>
 <body>
 <div id="app"></div>
-<script src="../../assets/config.js?v=20261126c"></script>
-<script src="../../assets/icons.js?v=20261126c"></script>
-<script src="../maker/types.js?v=20261126c"></script>
-<script src="../maker/core.js?v=20261126c"></script>
+<script src="../../assets/config.js?v=20261126d"></script>
+<script src="../../assets/icons.js?v=20261126d"></script>
+<script src="../maker/types.js?v=20261126d"></script>
+<script src="../maker/core.js?v=20261126d"></script>
 <script>
 (function () {
   var qs = new URLSearchParams(location.search);
@@ -39,7 +39,7 @@
     window.CONFIG = QPM.build(d, lang, { mode: 'preview', alt: alt });
     if (qs.get('video') === '1') window.CONFIG.hideRibbon = true;
     var s = document.createElement('script');
-    s.src = '../../templates/engine.js?v=20261126c';
+    s.src = '../../templates/engine.js?v=20261126d';
     document.body.appendChild(s);
   }).catch(fail);
   window.addEventListener('hashchange', function () { location.reload(); });

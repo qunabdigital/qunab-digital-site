@@ -25,6 +25,7 @@
     if (!D.p || (D.p === oldPal[0] && D.a === oldPal[1])) { D.p = TY[D.t].palette[0]; D.a = TY[D.t].palette[1]; D.d = TY[D.t].palette[2]; }
     sync(); changed();
   });
+  $('lk').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; D.lk = b.dataset.v === 'classic' ? '' : b.dataset.v; sync(); changed(); });
   $('l').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; D.l = b.dataset.v; sync(); changed(); });
   function pals() { var own = Object.keys(TY).map(function (k) { return TY[k].palette; }); return own.concat(EXTRA_PALS); }
   $('pals').innerHTML = pals().map(function (p, i) { return '<button type="button" class="pal" data-pal="' + i + '" aria-label="Colours ' + (i + 1) + '"><i style="background:' + p[0] + '"></i><i style="background:' + p[1] + '"></i><i style="background:' + p[2] + '"></i></button>'; }).join('');
@@ -38,6 +39,7 @@
   function sync() {
     var T = TY[D.t] || TY.food;
     document.querySelectorAll('.type').forEach(function (b) { b.classList.toggle('on', b.dataset.t === D.t); });
+    document.querySelectorAll('#lk button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === (D.lk || 'classic')); });
     document.querySelectorAll('#l button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === (D.l || 'en')); });
     FIELDS.forEach(function (k) { var el = $(k); if (el.value !== (D[k] || '')) el.value = D[k] || ''; });
     if (!D.cu) $('cu').value = T.currency;
