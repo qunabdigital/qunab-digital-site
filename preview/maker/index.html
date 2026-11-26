@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17213A">
+<title>Preview Maker — QuNab Digital</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="maker.css?v=20261126c">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="q">Q</span><div><b>Preview Maker</b><small>Fill the form → share the link</small></div></div>
+  <div class="top-act">
+    <button class="ghost" id="btn-list" type="button">My previews</button>
+    <button class="ghost" id="btn-new" type="button">+ New</button>
+  </div>
+</header>
+
+<main class="wrap">
+<form id="f" autocomplete="off" onsubmit="return false">
+
+  <section class="card">
+    <h2><span>1</span>Business</h2>
+    <label class="lbl">Type of business</label>
+    <div class="types" id="types"></div>
+    <div class="two">
+      <div><label class="lbl" for="n">Name (English)</label><input id="n" maxlength="50" placeholder="e.g. Big Chef"></div>
+      <div><label class="lbl" for="na">Name (Arabic)</label><input id="na" dir="rtl" lang="ar" maxlength="50" placeholder="مثال: بيغ شيف"></div>
+    </div>
+    <div class="two">
+      <div><label class="lbl" for="g">Short line (English) <i>optional</i></label><input id="g" maxlength="90" placeholder="Leave empty for a ready line"></div>
+      <div><label class="lbl" for="ga">Short line (Arabic) <i>optional</i></label><input id="ga" dir="rtl" lang="ar" maxlength="90" placeholder="اتركه فارغاً لسطر جاهز"></div>
+    </div>
+    <label class="lbl">Website language</label>
+    <div class="seg" id="l">
+      <button type="button" data-v="en">English</button><button type="button" data-v="ar">Arabic</button>
+      <button type="button" data-v="enar">Both · English first</button><button type="button" data-v="aren">Both · Arabic first</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span>2</span>Contact &amp; location</h2>
+    <div class="two">
+      <div><label class="lbl" for="ph">Phone</label><input id="ph" type="tel" dir="ltr" maxlength="22" placeholder="+966 55 000 0000"></div>
+      <div><label class="lbl" for="w">WhatsApp <i>if different</i></label><input id="w" type="tel" dir="ltr" maxlength="22" placeholder="966550000000"></div>
+    </div>
+    <div class="two">
+      <div><label class="lbl" for="c">City / area (English)</label><input id="c" maxlength="40" placeholder="e.g. Jeddah"></div>
+      <div><label class="lbl" for="ca">City / area (Arabic) <i>optional</i></label><input id="ca" dir="rtl" lang="ar" maxlength="40" placeholder="مثال: جدة"></div>
+    </div>
+    <label class="lbl" for="ad">Full address <i>optional</i></label><input id="ad" maxlength="120" placeholder="Street, area, city">
+    <label class="lbl" for="mp">Google Maps link <i>optional</i></label>
+    <input id="mp" type="url" dir="ltr" placeholder="https://maps.app.goo.gl/...">
+    <label class="lbl" for="hr">Opening hours <i>optional · one per line: Day | Time</i></label>
+    <textarea id="hr" rows="3" placeholder="Sat – Thu | 4 PM – 12 AM&#10;Friday | 6 PM – 1 AM"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><span>3</span>Logo, photos &amp; colours</h2>
+    <div class="imgs">
+      <label class="drop" id="drop-lo"><input type="file" accept="image/*" id="lo"><span class="ph-in">Logo</span></label>
+      <label class="drop wide" id="drop-hi"><input type="file" accept="image/*" id="hi"><span class="ph-in">Main photo</span></label>
+    </div>
+    <label class="lbl">More photos <i>optional · up to 3 · photos make the link longer</i></label>
+    <div class="imgs" id="gal"></div>
+    <p class="meter" id="meter"></p>
+
+    <label class="lbl">Colours</label>
+    <button type="button" class="soft" id="from-logo" disabled>Take colours from the logo</button>
+    <div class="pals" id="pals"></div>
+    <div class="cols">
+      <label><input type="color" id="p"><span>Main</span></label>
+      <label><input type="color" id="a"><span>Accent</span></label>
+      <label><input type="color" id="d"><span>Dark</span></label>
+    </div>
+    <label class="lbl" for="s">Font style</label>
+    <select id="s">
+      <option value="">Best for this type</option><option value="bold">Bold</option><option value="elegant">Elegant</option>
+      <option value="strong">Strong</option><option value="warm">Warm</option><option value="calm">Calm</option><option value="clean">Clean</option>
+    </select>
+  </section>
+
+  <section class="card">
+    <h2><span>4</span>Menu / services / products</h2>
+    <p class="help">Empty = sample menu. Write it like this:<br>
+      <code># Category</code> on its own line, then <code>Item | Price | Description</code><br>
+      <span class="ru">(Category ke liye # lagao. Price ki jagah "Free quote" bhi likh sakti ho.)</span></p>
+    <div class="row-btns"><button type="button" class="soft" id="fill-menu">Start from the sample</button>
+      <label class="cur">Currency <select id="cu">
+        <option>SAR</option><option value="$">$ (USD)</option><option>AED</option><option>QAR</option><option>KWD</option><option>OMR</option><option>BHD</option>
+        <option>PKR</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option><option>CAD</option><option value="none">No currency</option></select></label></div>
+    <label class="lbl" for="mn" id="mn-l">Menu (English)</label>
+    <textarea id="mn" rows="8" placeholder="# Grill&#10;Chicken Tikka | 25 | Charcoal grilled&#10;Seekh Kabab | 30&#10;# Drinks&#10;Mango Lassi | 10"></textarea>
+    <div id="ma-box"><label class="lbl" for="ma">Menu (Arabic) <i>optional · empty = English menu</i></label>
+    <textarea id="ma" rows="6" dir="rtl" lang="ar" placeholder="# مشويات&#10;تكا دجاج | 25 | مشوي على الفحم"></textarea></div>
+  </section>
+
+  <section class="card load">
+    <h2><span>↺</span>Edit an old preview</h2>
+    <p class="help">Paste a preview link here to change it or to download its website.</p>
+    <div class="row-btns"><input id="old" dir="ltr" placeholder="https://qunabdigital.com/preview/v/..."><button type="button" class="soft" id="old-go">Open</button></div>
+  </section>
+  <p class="foot">Nothing is uploaded. Everything stays inside the link. Saved on this phone too.</p>
+</form>
+
+<aside class="live" id="live">
+  <div class="live-h"><b>Preview</b><span id="live-l"></span><button type="button" class="x" id="live-x" aria-label="Close">✕</button></div>
+  <iframe id="frame" title="Website preview"></iframe>
+</aside>
+</main>
+
+<nav class="bar">
+  <button type="button" id="b-prev"><i>👁</i>Preview</button>
+  <button type="button" id="b-copy"><i>🔗</i>Copy link</button>
+  <button type="button" id="b-send" class="wa"><i>➤</i>Send</button>
+  <button type="button" id="b-zip"><i>⬇</i>Website</button>
+</nav>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-b">
+    <div class="sheet-h"><b id="sheet-t"></b><button type="button" class="x" id="sheet-x" aria-label="Close">✕</button></div>
+    <div id="sheet-c"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../../assets/config.js?v=20261126c"></script>
+<script src="types.js?v=20261126c"></script>
+<script src="core.js?v=20261126c"></script>
+<script src="maker.js?v=20261126c"></script>
+</body>
+</html>

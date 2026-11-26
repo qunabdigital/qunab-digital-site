@@ -22,3 +22,9 @@ VIDEO LINKS
 - both:  https://qunabdigital.com/preview/paan-ki-dukaan/?video=1&taps=1
 
 Previews are hidden from Google (robots.txt + _headers + noindex), but anyone with the link can open them.
+
+EASIEST WAY (no GitHub, no Claude): PREVIEW MAKER
+- Open  https://qunabdigital.com/preview/maker/  on your phone (bookmark it, it is hidden from Google).
+- Fill the form, tap "Send" or "Copy link". The client opens a link like
+  https://qunabdigital.com/preview/v/?client-name#...   (all data is inside the link, nothing is uploaded)
+- When the client says yes: tap "Website" -> download the zip -> app.netlify.com/drop -> add their domain.

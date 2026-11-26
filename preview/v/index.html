@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17213A">
+<title>Your website preview</title>
+<meta name="description" content="A free website preview made for your business.">
+<meta property="og:title" content="Your free website preview">
+<meta property="og:description" content="Tap to see the website we made for your business.">
+<meta property="og:image" content="https://qunabdigital.com/assets/og.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../templates/engine.css?v=20261126c">
+<style>.pv-msg{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;font:16px/1.6 Inter,system-ui,sans-serif;color:#17213A}.pv-msg a{color:#7055C9;font-weight:700}</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../../assets/config.js?v=20261126c"></script>
+<script src="../../assets/icons.js?v=20261126c"></script>
+<script src="../maker/types.js?v=20261126c"></script>
+<script src="../maker/core.js?v=20261126c"></script>
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  function fail() {
+    document.getElementById('app').innerHTML = '<div class="pv-msg"><div><h2>This preview link is not complete</h2><p>Please copy the full link again, or ask us on WhatsApp.</p><p><a href="/">QuNab Digital</a></p></div></div>';
+  }
+  if (!location.hash || location.hash.length < 5) return fail();
+  QPM.decode(location.hash).then(function (d) {
+    var ls = QPM.langs(d);
+    var lang = ls.indexOf(qs.get('l')) >= 0 ? qs.get('l') : ls[0];
+    var alt = null;
+    if (ls.length > 1) {
+      var other = lang === 'ar' ? 'en' : 'ar';
+      var q = new URLSearchParams(location.search); q.set('l', other);
+      alt = { href: '?' + q.toString().replace(/=(&|$)/, '$1') + location.hash, label: other === 'ar' ? 'عربي' : 'English', lang: other };
+    }
+    window.CONFIG = QPM.build(d, lang, { mode: 'preview', alt: alt });
+    if (qs.get('video') === '1') window.CONFIG.hideRibbon = true;
+    var s = document.createElement('script');
+    s.src = '../../templates/engine.js?v=20261126c';
+    document.body.appendChild(s);
+  }).catch(fail);
+  window.addEventListener('hashchange', function () { location.reload(); });
+})();
+</script>
+</body>
+</html>

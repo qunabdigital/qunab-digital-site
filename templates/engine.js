@@ -87,6 +87,12 @@
     var mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = st.d;
     document.title = st.name + (st.tagline ? ' — ' + st.tagline : '');
   }
+  function mark() {
+    if (CFG.logo) return '<span class="mono logo"><img src="' + esc(CFG.logo) + '" alt=""></span>';
+    return '<span class="mono">' + (CFG.logoIcon ? I(CFG.logoIcon, 20) : esc(initials(st.name))) + '</span>';
+  }
+  function price(it) { return typeof it.price === 'number' ? money(it.price) : esc(it.price || ''); }
+  function canAdd(it) { return CFG.cart && typeof it.price === 'number'; }
   function primaryCta(cls) {
     var k = (CFG.hero && CFG.hero.cta) || 'call';
     if (k === 'order') return '<a class="b ' + cls + '" href="#menu" data-go="menu">' + I('utensils', 19) + T.order + '</a>';
@@ -98,6 +104,10 @@
   /* ---------- sections ---------- */
   var R = {};
   R.ribbon = function () {
+    if (CFG.preview && CFG.hideRibbon) return '';
+    if (CFG.preview && CFG.previewText && !EMBED) {
+      return '<div class="ribbon"><span>' + esc(CFG.previewText) + '</span>' + (CFG.confirmWa ? '<a href="' + esc(CFG.confirmWa) + '" target="_blank" rel="noopener">' + I('check', 15) + ' ' + (lang === 'ar' ? 'أعجبني، لنبدأ' : 'I like it, go ahead') + '</a>' : '') + '</div>';
+    }
     if (CFG.preview && !EMBED) {
       return '<div class="ribbon"><span>' + (lang === 'ar' ? 'معاينة مجانية مصممة لـ ' : 'Free website preview made for ') + '<b>' + esc(CFG.name) + '</b> ' + (lang === 'ar' ? 'من QuNab Digital. القائمة والأسعار تجريبية.' : 'by QuNab Digital. Menu & prices are samples.') + '</span></div>';
     }
@@ -107,8 +117,8 @@
   };
   R.header = function () {
     var nav = (CFG.nav || []).map(function (n) { return '<a href="#' + n[0] + '">' + esc(n[1]) + '</a>'; }).join('');
-    return '<header class="hd"><div class="w"><a class="brand" href="#top"><span class="mono">' + (CFG.logoIcon ? I(CFG.logoIcon, 20) : esc(initials(st.name))) + '</span><span>' + esc(st.name) + '</span></a>' +
-      '<nav>' + nav + '</nav><a class="b b-p b-s call" href="' + tel() + '">' + I('phone', 16) + T.call + '</a></div></header>';
+    return '<header class="hd"><div class="w"><a class="brand" href="#top">' + mark() + '<span>' + esc(st.name) + '</span></a>' +
+      '<nav>' + nav + '</nav>' + (CFG.altLang ? '<a class="lsw" href="' + esc(CFG.altLang.href) + '"' + (CFG.altLang.lang === 'ar' ? ' lang="ar"' : '') + '>' + esc(CFG.altLang.label) + '</a>' : '') + '<a class="b b-p b-s call" href="' + tel() + '" aria-label="' + T.call + '">' + I('phone', 16) + '<span class="ct">' + T.call + '</span></a></div></header>';
   };
   R.hero = function () {
     var h = CFG.hero || {};
@@ -124,7 +134,7 @@
       (h.badge ? '<span class="badge">' + I(h.badgeIcon || 'sparkles', 15) + esc(h.badge) + '</span>' : '') +
       '<h1>' + esc(st.name) + '</h1><p class="sub">' + esc(st.tagline) + '</p>' +
       '<div class="ctas">' + primaryCta('b-p') + sec + '</div><div class="facts">' + facts + '</div></div>' +
-      '<div class="art"><div class="disc"></div><div class="big">' + I(CFG.heroIcon || 'sparkles', 120) + '</div>' + chips + '</div></div></section>';
+      (CFG.heroImage ? '<div class="art photo"><img src="' + esc(CFG.heroImage) + '" alt="' + esc(st.name) + '">' + chips + '</div>' : '<div class="art"><div class="disc"></div><div class="big">' + I(CFG.heroIcon || 'sparkles', 120) + '</div>' + chips + '</div>') + '</div></section>';
   };
   R.strip = function () {
     var s = (CFG.strip || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
@@ -146,14 +156,14 @@
         var key = activeTab + '|' + j;
         return '<div class="prod"><div class="pi">' + I(it.icon || tab.icon || 'bag', 64) + '</div><div class="pb">' + (it.tag ? '<span class="tagx">' + esc(it.tag) + '</span>' : '') +
           '<h3>' + esc(it.name) + '</h3>' + (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') +
-          '<div class="row"><span class="price">' + money(it.price) + '</span>' + (CFG.cart ? '<button class="add' + (cart[key] ? ' has' : '') + '" data-add="' + key + '" aria-label="' + T.add + '">' + (cart[key] ? '<b>' + cart[key] + '</b>' : I('plus', 18)) + '</button>' : '') + '</div></div></div>';
+          '<div class="row"><span class="price">' + price(it) + '</span>' + (canAdd(it) ? '<button class="add' + (cart[key] ? ' has' : '') + '" data-add="' + key + '" aria-label="' + T.add + '">' + (cart[key] ? '<b>' + cart[key] + '</b>' : I('plus', 18)) + '</button>' : '') + '</div></div></div>';
       }).join('') + '</div>';
     } else {
       list = '<div class="items">' + tab.items.map(function (it, j) {
         var key = activeTab + '|' + j;
         return '<div class="item"><div class="thumb">' + I(it.icon || tab.icon || CFG.heroIcon, 32) + '</div><div class="it-b">' + (it.tag ? '<span class="tagx">' + esc(it.tag) + '</span>' : '') +
-          '<h3>' + esc(it.name) + '</h3>' + (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') + '</div><div class="it-r"><span class="price">' + (typeof it.price === 'number' ? money(it.price) : esc(it.price)) + (it.unit ? '<small>' + esc(it.unit) + '</small>' : '') + '</span>' +
-          (CFG.cart ? '<button class="add' + (cart[key] ? ' has' : '') + '" data-add="' + key + '" aria-label="' + T.add + '">' + (cart[key] ? '<b>' + cart[key] + '</b>' : I('plus', 18)) + '</button>' : '') + '</div></div>';
+          '<h3>' + esc(it.name) + '</h3>' + (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') + '</div><div class="it-r"><span class="price">' + price(it) + (it.unit ? '<small>' + esc(it.unit) + '</small>' : '') + '</span>' +
+          (canAdd(it) ? '<button class="add' + (cart[key] ? ' has' : '') + '" data-add="' + key + '" aria-label="' + T.add + '">' + (cart[key] ? '<b>' + cart[key] + '</b>' : I('plus', 18)) + '</button>' : '') + '</div></div>';
       }).join('') + '</div>';
     }
     var note = m.sampleNote === false ? '' : '<div class="sample">' + I('sparkles', 14) + esc(m.sampleNote || T.sample) + '</div>';
@@ -174,6 +184,7 @@
   R.gallery = function () {
     var g = CFG.gallery; if (!g) return '';
     return '<section class="sec" id="gallery"><div class="w">' + head(g) + '<div class="gal">' + g.items.map(function (t) {
+      if (t[2]) return '<div class="tile ph reveal"><img src="' + esc(t[2]) + '" alt="' + esc(t[1] || '') + '" loading="lazy">' + (t[1] ? '<b>' + esc(t[1]) + '</b>' : '') + '</div>';
       return '<div class="tile reveal">' + I(t[0], 56) + '<b>' + esc(t[1]) + '</b>' + (g.badge ? '<small>' + esc(g.badge) + '</small>' : '') + '</div>';
     }).join('') + '</div></div></section>';
   };
@@ -185,12 +196,12 @@
   };
   R.info = function () {
     var h = CFG.hours || [], loc = CFG.location || {};
-    var mq = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc.mapQuery || loc.address || st.name);
+    var mq = /^https:\/\//.test(loc.mapUrl || '') ? loc.mapUrl : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc.mapQuery || loc.address || st.name);
     return '<section class="sec alt" id="visit"><div class="w">' + head(CFG.visit || {}, T.find) + '<div class="info">' +
-      '<div class="box reveal"><h3>' + I('clock', 20) + T.hours + '</h3><table class="hrs">' + h.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' + (CFG.hoursNote ? '<p class="sample" style="margin-top:14px">' + esc(CFG.hoursNote) + '</p>' : '') + '</div>' +
+      (h.length ? '<div class="box reveal"><h3>' + I('clock', 20) + T.hours + '</h3><table class="hrs">' + h.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' + (CFG.hoursNote ? '<p class="sample" style="margin-top:14px">' + esc(CFG.hoursNote) + '</p>' : '') + '</div>' : '') +
       '<div class="box reveal"><h3>' + I('pin', 20) + esc(loc.label || T.find) + '</h3><p class="addr">' + esc(loc.address || '') + '</p>' + (loc.note ? '<p style="color:var(--m);margin:0 0 14px">' + esc(loc.note) + '</p>' : '') +
       (CFG.areas ? '<b style="font-size:14px">' + T.areas + '</b><div class="areas">' + CFG.areas.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="b b-p b-s" href="' + mq + '" target="_blank" rel="noopener">' + I('pin', 16) + T.dir + '</a><a class="b b-o b-s" href="' + tel() + '">' + I('phone', 16) + esc(st.phone) + '</a></div></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="b b-p b-s" href="' + mq + '" target="_blank" rel="noopener">' + I('pin', 16) + T.dir + '</a>' + (st.phone ? '<a class="b b-o b-s" href="' + tel() + '">' + I('phone', 16) + '<span dir="ltr">' + esc(st.phone) + '</span></a>' : '') + '</div></div>' +
       '</div></div></section>';
   };
   R.cta = function () {
@@ -200,7 +211,7 @@
   };
   R.footer = function () {
     var home = CFG.qunabSite || ('https://' + (Q.domain || 'qunabdigital.com'));
-    return '<footer class="ft"><div class="w"><span class="brand"><span class="mono">' + (CFG.logoIcon ? I(CFG.logoIcon, 20) : esc(initials(st.name))) + '</span><span>' + esc(st.name) + '</span></span>' +
+    return '<footer class="ft"><div class="w"><span class="brand">' + mark() + '<span>' + esc(st.name) + '</span></span>' +
       '<span>' + esc(st.tagline) + '</span><span dir="ltr">' + esc(st.phone) + '</span>' +
       (CFG.footerNote ? '<span style="opacity:.7;font-size:12.5px">' + esc(CFG.footerNote) + '</span>' : '') +
       '<a class="by" href="' + home + '" target="_blank" rel="noopener">' + T.by + ' <b>QuNab Digital</b></a></div></footer>';
