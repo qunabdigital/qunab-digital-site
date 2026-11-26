@@ -30,6 +30,7 @@
 <main>
 <!-- HERO -->
 <section class="hero">
+  <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><i data-icon="sparkles" data-size="15"></i><span data-i18n="home.eyebrow">مواقع إلكترونية للأعمال الصغيرة</span></span>
@@ -37,7 +38,7 @@
       <p class="lead" data-i18n="home.lead">نصمم مواقع سريعة وجميلة للمطاعم وعربات الطعام والصالونات والمخابز والمقاولين والمدربين — بالعربية والإنجليزية. شاهد معاينة مجانية لموقعك قبل أن تدفع أي شيء.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="/ar/templates"><span data-i18n="cta.seeTemplates">شاهد القوالب الحية</span><i data-icon="arrow" data-size="18" class="flip"></i></a>
-        <a class="btn btn-ghost" data-wa="Hi QuNab Digital! I'd like a free website preview for my business." data-wa-ar="مرحباً QuNab Digital! أريد معاينة مجانية لموقع نشاطي التجاري."><i data-icon="wa" data-size="19"></i><span data-i18n="cta.freePreview">احصل على معاينة مجانية</span></a>
+        <a class="btn btn-ghost pulse" data-wa="Hi QuNab Digital! I'd like a free website preview for my business." data-wa-ar="مرحباً QuNab Digital! أريد معاينة مجانية لموقع نشاطي التجاري."><i data-icon="wa" data-size="19"></i><span data-i18n="cta.freePreview">احصل على معاينة مجانية</span></a>
       </div>
       <div class="chips">
         <span><i data-icon="eye" data-size="18"></i><span data-i18n="chip.preview">معاينة مجانية أولاً</span></span>
@@ -72,13 +73,14 @@
       <a href="/templates/shop/" class="card feature reveal"><div class="ic-box"><i data-icon="bag" data-size="24"></i></div><h3 data-i18n="b.shop">المتاجر الإلكترونية</h3><p data-i18n="b.shopP">كتالوج منتجات مع سلة شراء. العميل يرسل طلبه على واتساب — بدون رسوم شهرية.</p></a>
     </div>
   </div>
+  <a class="scroll-hint" href="#featured" aria-label="مرر للأسفل" data-i18n-aria="hero.scroll"><span class="mouse"><span class="wheel"></span></span></a>
 </section>
 
 <!-- FEATURED TEMPLATES -->
 <section id="featured">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="feat.eyebrow">قوالب حية</span>
+      <span class="eyebrow"><span class="eb-num">01</span><span class="eb-dot">·</span><span data-i18n="nav.templates">القوالب</span></span>
       <h2 data-i18n="feat.h2">افتح موقعاً حقيقياً وضع اسمك عليه.</h2>
       <p data-i18n="feat.p">هذه مواقع تعمل فعلاً وليست صوراً. افتح أي قالب على جوالك واضغط «جرّب باسمك».</p>
     </div>
@@ -157,7 +159,7 @@
 <section id="how">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="how.eyebrow">كيف نعمل</span>
+      <span class="eyebrow"><span class="eb-num">02</span><span class="eb-dot">·</span><span data-i18n="how.eyebrow">كيف نعمل</span></span>
       <h2 data-i18n="how.h2">من الفكرة إلى موقع منشور في أربع خطوات</h2>
       <p data-i18n="how.p">تشاهد موقعك قبل أن تدفع. بدون مخاطرة وبدون عقود طويلة.</p>
     </div>
@@ -166,6 +168,18 @@
       <div class="card step reveal"><div class="step-n">2</div><h3 data-i18n="how.2">معاينة مجانية</h3><p data-i18n="how.2p">نرسل لك فيديو قصيراً ورابطاً حياً لموقع تجريبي مصمم لنشاطك.</p></div>
       <div class="card step reveal"><div class="step-n">3</div><h3 data-i18n="how.3">اجعله خاصاً بك</h3><p data-i18n="how.3p">أعجبك؟ أرسل قائمتك أو خدماتك الحقيقية والصور والشعار. نبدأ بدفعة مقدمة 50٪.</p></div>
       <div class="card step reveal"><div class="step-n">4</div><h3 data-i18n="how.4">انطلق</h3><p data-i18n="how.4p">يُنشر موقعك على نطاقك الخاص، وتدفع الباقي عند الإطلاق.</p></div>
+    </div>
+    <div class="includes card reveal">
+      <h3 data-i18n="inc.h">كل موقع يشمل</h3>
+      <ul class="inc-list">
+        <li><i data-icon="mobile" data-size="18"></i><span data-i18n="inc.1">مصمم للجوال أولاً</span></li>
+        <li><i data-icon="zap" data-size="18"></i><span data-i18n="inc.2">تحميل سريع، حتى على بيانات الجوال</span></li>
+        <li><i data-icon="wa" data-size="18"></i><span data-i18n="inc.3">أزرار واتساب واتصال بلمسة واحدة</span></li>
+        <li><i data-icon="search" data-size="18"></i><span data-i18n="inc.4">أساسيات Google (العناوين والأوصاف ورابط خرائط Google)</span></li>
+        <li><i data-icon="link" data-size="18"></i><span data-i18n="inc.5">إعداد النطاق مشمول، والنطاق باسمك</span></li>
+        <li><i data-icon="eye" data-size="18"></i><span data-i18n="inc.6">معاينة مجانية قبل أن تدفع</span></li>
+        <li><i data-icon="shield" data-size="18"></i><span data-i18n="inc.7">النطاق وملفات الموقع ملكك</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -193,7 +207,7 @@
 <section id="packages">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="pk.eyebrow">الباقات</span>
+      <span class="eyebrow"><span class="eb-num">03</span><span class="eb-dot">·</span><span data-i18n="nav.pricing">الأسعار</span></span>
       <h2 data-i18n="pk.h2">أسعار بداية بسيطة</h2>
       <p data-i18n="pk.p">السعر النهائي يعتمد على ما تحتاجه. ودائماً تشاهد معاينة مجانية أولاً.</p>
     </div>
@@ -202,6 +216,7 @@
       <div class="card price-card reveal">
         <h3 data-i18n="pk.s">البداية</h3><p class="for" data-i18n="pk.sFor">موقع من صفحة واحدة لعربة طعام أو صالون أو متجر صغير.</p>
         <div class="price" data-price="starter"><span class="from" data-i18n="pk.from">يبدأ من</span><span class="amt">749</span><span class="cur">ر.س</span></div>
+        <p class="deliv"><i data-icon="clock" data-size="16"></i><span data-days="starter">التسليم خلال 5–7 يوم</span></p>
         <ul class="ticks"><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.s1">صفحة واحدة بتصميم للجوال أولاً</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.s2">أزرار الاتصال وواتساب</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.s3">القائمة أو الخدمات، ساعات العمل ورابط الخريطة</span></li></ul>
         <a class="btn btn-ghost" href="/ar/pricing" data-i18n="btn.details">التفاصيل</a>
       </div>
@@ -209,12 +224,14 @@
         <span class="pop-badge" data-i18n="pk.popular">الأكثر طلباً</span>
         <h3 data-i18n="pk.b">الأعمال</h3><p class="for" data-i18n="pk.bFor">موقع كامل بالعربية والإنجليزية مع الطلب أو الحجز.</p>
         <div class="price" data-price="business"><span class="from" data-i18n="pk.from">يبدأ من</span><span class="amt">1,119</span><span class="cur">ر.س</span></div>
+        <p class="deliv"><i data-icon="clock" data-size="16"></i><span data-days="business">التسليم خلال 7–10 يوم</span></p>
         <ul class="ticks"><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.b1">كل ما في باقة البداية</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.b2">عربي + إنجليزي (من اليمين لليسار)</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.b3">طلب أو حجز عبر واتساب</span></li></ul>
         <a class="btn btn-primary" href="/ar/pricing" data-i18n="btn.details">التفاصيل</a>
       </div>
       <div class="card price-card reveal">
         <h3 data-i18n="pk.p3">الاحتراف</h3><p class="for" data-i18n="pk.pFor">متجر إلكتروني أو موقع دورات مع كتالوج منتجات.</p>
         <div class="price" data-price="pro"><span class="from" data-i18n="pk.from">يبدأ من</span><span class="amt">1,499</span><span class="cur">ر.س</span></div>
+        <p class="deliv"><i data-icon="clock" data-size="16"></i><span data-days="pro">التسليم خلال 10–14 يوم</span></p>
         <ul class="ticks"><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.p1">كل ما في باقة الأعمال</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.p2">منتجات أو دورات مع سلة شراء</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.p3b">قوالب بريد إلكتروني مشمولة</span></li></ul>
         <a class="btn btn-ghost" href="/ar/pricing" data-i18n="btn.details">التفاصيل</a>
       </div>
@@ -225,14 +242,18 @@
 <!-- FAQ -->
 <section class="section-tight" id="faq">
   <div class="wrap">
-    <div class="section-head reveal"><span class="eyebrow" data-i18n="faq.eyebrow">أسئلة</span><h2 data-i18n="faq.h2">معلومات مفيدة</h2></div>
+    <div class="section-head reveal"><span class="eyebrow"><span class="eb-num">04</span><span class="eb-dot">·</span><span data-i18n="faq.eyebrow">أسئلة</span></span><h2 data-i18n="faq.h2">معلومات مفيدة</h2></div>
     <div class="faq">
       <details class="reveal"><summary><span data-i18n="faq.q1">هل يجب أن أدفع قبل أن أرى أي شيء؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a1">لا. نصمم لك معاينة مجانية لموقعك أولاً. تدفع مقدماً 50٪ فقط إذا أعجبك وأردت أن نكمل.</p></details>
       <details class="reveal"><summary><span data-i18n="faq.q2">كم يستغرق الأمر؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a2">المعاينة تصل عادةً خلال يوم أو يومين. وبعد أن نستلم قائمتك أو خدماتك والصور والشعار، يكون الموقع البسيط جاهزاً عادةً خلال أيام قليلة.</p></details>
-      <details class="reveal"><summary><span data-i18n="faq.q3">هل أحتاج إلى اسم نطاق (دومين)؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a3">نعم. نساعدك في شرائه باسمك (حوالي 10–15 دولاراً في السنة، تدفعها أنت) وربطه بموقعك. الاستضافة غالباً مجانية.</p></details>
+      <details class="reveal"><summary><span data-i18n="faq.q3">هل أحتاج إلى اسم نطاق (دومين)؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a3">نعم. نحن نقوم بإعداده لك، وأنت تشتريه باسمك وببطاقتك (حوالي 10–15 دولاراً في السنة)، فيبقى ملكك دائماً. الاستضافة غالباً مجانية.</p></details>
       <details class="reveal"><summary><span data-i18n="faq.q4">هل أستطيع تغيير القائمة أو الأسعار لاحقاً؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a4">نعم. التعديلات الصغيرة سهلة. ويمكنك اختيار خطة رعاية سنوية ونحن نُحدّث موقعك لك.</p></details>
       <details class="reveal"><summary><span data-i18n="faq.q5">كيف أدفع؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a5">عبر PayPal أو Wise أو Payoneer. 50٪ للبدء و50٪ عند إطلاق موقعك.</p></details>
       <details class="reveal"><summary><span data-i18n="faq.q6">هل تستخدمون صوراً من الإنترنت؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a6">لا. نستخدم صورك أنت، أو تصاميم أنيقة بدون صور. ولا نضيف أبداً تقييمات مزيفة أو صور أشخاص بدون إذن.</p></details>
+      <details class="reveal"><summary><span data-i18n="faq.q8">لست خبيراً في التقنية أبداً. هل هذه مشكلة؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a8">لا. نحن نقوم بكل شيء. أرسل لنا فقط قائمتك أو خدماتك والصور عبر واتساب.</p></details>
+      <details class="reveal"><summary><span data-i18n="faq.q9">ماذا تحتاجون مني للبدء؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a9">اسم نشاطك فقط لنبدأ المعاينة المجانية. لاحقاً: القائمة أو الخدمات، وشعارك، وبعض الصور.</p></details>
+      <details class="reveal"><summary><span data-i18n="faq.q10">لدي موقع قديم. هل يمكنكم إعادة تصميمه؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a10">نعم. نعيد بناءه بتصميم حديث مناسب للجوال أولاً ونحافظ على محتواك.</p></details>
+      <details class="reveal"><summary><span data-i18n="faq.q11">من يملك الموقع؟</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a11">أنت. النطاق وملفات الموقع باسمك. وإذا انتقلت يوماً إلى جهة أخرى، ينتقل كل شيء معك.</p></details>
     </div>
   </div>
 </section>

@@ -78,8 +78,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:0;font-size:14px}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;padding:64px 0 90px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-200px -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(112,85,201,.20),transparent);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:auto auto -260px -200px;width:620px;height:620px;background:radial-gradient(closest-side,rgba(214,183,122,.20),transparent);pointer-events:none}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .hero h1{font-size:clamp(42px,6.4vw,76px);font-weight:800;letter-spacing:-.035em;margin-bottom:22px}
 html[dir="rtl"] .hero h1{font-size:clamp(38px,5.6vw,66px)}
@@ -98,9 +96,9 @@ html[dir="rtl"] .hero h1{font-size:clamp(38px,5.6vw,66px)}
 .float-card small{display:block;font-weight:500;color:var(--muted);font-size:12px}
 .float-card .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff}
 .fc-1{top:90px;inset-inline-start:-10px}
-.fc-2{bottom:110px;inset-inline-end:-18px;animation-delay:-3s}
-.fc-3{bottom:24px;inset-inline-start:10px;animation-delay:-1.5s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fc-2{bottom:110px;inset-inline-end:-18px;animation-delay:-2s}
+.fc-3{bottom:24px;inset-inline-start:10px;animation-delay:-4.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (max-width:980px){
   .hero{padding-top:36px}
   .hero-grid{grid-template-columns:1fr;gap:48px}
@@ -289,9 +287,9 @@ html[dir="rtl"] .site-footer h4{letter-spacing:0}
 .wa-float:hover{transform:scale(1.06)}
 
 /* Reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.float-card{animation:none}html{scroll-behavior:auto}}
+
 
 .center{text-align:center}
 .mt-24{margin-top:24px}.mt-40{margin-top:40px}
@@ -341,3 +339,101 @@ body.nav-open .wa-float{display:none}
 .prose p,.prose li{color:var(--text);font-size:17px;line-height:1.75}
 .prose ul{padding-inline-start:22px}
 .prose .updated{color:var(--muted);font-size:15px}
+
+/* =========================================================
+   Motion (round 2) — light, GPU-friendly (transform/opacity only).
+   All of it is switched off for "reduce motion" at the end.
+   ========================================================= */
+:root{--mx:1}
+html[dir="rtl"]{--mx:-1}
+
+/* 1. Aurora blobs behind the hero */
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aurora span{position:absolute;border-radius:50%;will-change:transform}
+.aurora .a1{width:760px;height:760px;top:-260px;inset-inline-end:-180px;background:radial-gradient(closest-side,rgba(112,85,201,.24),rgba(112,85,201,0));animation:drift1 18s ease-in-out infinite alternate}
+.aurora .a2{width:640px;height:640px;bottom:-300px;inset-inline-start:-200px;background:radial-gradient(closest-side,rgba(214,183,122,.22),rgba(214,183,122,0));animation:drift2 20s ease-in-out infinite alternate}
+.aurora .a3{width:560px;height:560px;top:10%;inset-inline-start:30%;background:radial-gradient(closest-side,rgba(241,238,252,.95),rgba(241,238,252,0));animation:drift3 16s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(calc(var(--mx) * -90px),60px,0) scale(1.12)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(calc(var(--mx) * 110px),-70px,0) scale(1.08)}}
+@keyframes drift3{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(calc(var(--mx) * -70px),40px,0) scale(1.1)}}
+@media (max-width:640px){.aurora .a1{width:480px;height:480px;top:-160px}.aurora .a2{width:420px;height:420px}.aurora .a3{width:360px;height:360px;top:30%;inset-inline-start:10%}}
+
+/* 4. Pop-in for primary buttons and the MOST POPULAR badge */
+.btn-primary,.pop-badge{animation:popIn .8s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
+/* 5. Hover lift for cards (only on devices with a mouse) */
+.card{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}
+.card.reveal{transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){
+  .card:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(23,33,58,.14)}
+  .price-card.pop:hover{box-shadow:0 30px 70px rgba(112,85,201,.26)}
+  .note:hover,.honest:hover{transform:none}
+}
+
+/* 6. Soft glow pulse on the main "Get a free preview" button (every 4s) */
+.btn.pulse{position:relative;isolation:isolate}
+.btn.pulse::after{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 0 0 rgba(31,175,90,.55);z-index:-1;animation:pulse 4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,175,90,.45)}35%{box-shadow:0 0 0 12px rgba(31,175,90,0)}100%{box-shadow:0 0 0 12px rgba(31,175,90,0)}}
+
+/* 7. Scroll-down hint under the hero */
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:grid;place-items:center;width:44px;height:44px;opacity:.75}
+.scroll-hint:hover{opacity:1}
+.scroll-hint .mouse{width:24px;height:38px;border:2px solid var(--navy);border-radius:14px;display:flex;justify-content:center;padding-top:7px;opacity:.55}
+.scroll-hint .wheel{width:4px;height:8px;border-radius:2px;background:var(--purple);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@media (max-width:980px){.scroll-hint{display:none}}
+
+/* Numbered section labels: "01 · Templates" */
+.eb-num{font-variant-numeric:tabular-nums;color:var(--navy);opacity:.75}
+.eb-dot{opacity:.5}
+.eyebrow.gold .eb-num{color:#6b5220}
+
+/* "Every website includes" box */
+.includes{margin:40px auto 0;max-width:920px;padding:30px 32px}
+.includes h3{font-size:21px;margin:0 0 18px}
+.inc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px}
+.inc-list li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#3b4160}
+.inc-list .qi{flex:none;color:var(--purple);background:var(--lav);border-radius:10px;padding:7px;width:32px;height:32px;margin-top:-4px}
+@media (max-width:700px){.inc-list{grid-template-columns:1fr}.includes{padding:24px 20px}}
+
+/* Delivery time on price cards */
+.deliv{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#2f6b45;background:#EAF7EF;border-radius:999px;padding:6px 12px;width:max-content;max-width:100%;margin:0 0 18px}
+.deliv .qi{color:#1FAF5A}
+
+/* Care plans + add-ons */
+.extras{align-items:stretch}
+.extra-box{padding:28px;display:flex;flex-direction:column;gap:16px}
+.extra-head{display:flex;gap:14px;align-items:flex-start}
+.extra-head h3{font-size:20px;margin:0 0 4px}
+.extra-head p{margin:0;color:var(--muted);font-size:14.5px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#FBFBFE}
+.plan-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.plan-top b{color:var(--navy);font-size:16.5px}
+.plan-price{font-family:var(--head);font-weight:800;font-size:22px;color:var(--navy)}
+.plan-price small{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);margin-inline-start:4px}
+.plan p{margin:6px 0 8px;color:#3b4160;font-size:14.5px}
+.plan-year{font-size:14px;color:var(--muted)}
+.plan-year b{color:var(--navy)}
+.save{display:inline-block;margin-inline-start:6px;background:#F7EFDF;color:#7a5a1e;font-weight:700;font-size:12px;border-radius:999px;padding:3px 9px}
+.addon-list{list-style:none;margin:0;padding:0;display:grid}
+.addon-list li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:#3b4160}
+.addon-list li:last-child{border-bottom:0}
+.addon-list small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.addon-list b{font-family:var(--head);color:var(--navy);font-size:17px;white-space:nowrap}
+.addon-list b.free{color:#1FAF5A}
+
+/* About: our story */
+.story{max-width:820px;margin:0 auto;padding:32px 36px;text-align:center}
+.story p{font-size:19px;line-height:1.7;color:#3b4160;margin:0}
+@media (max-width:640px){.story{padding:26px 22px}.story p{font-size:17px}}
+
+/* 8. Reduce motion: everything off */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.card.reveal{opacity:1;transform:none;transition:none}
+  .float-card,.aurora span,.btn-primary,.pop-badge,.btn.pulse::after,.scroll-hint .wheel{animation:none!important}
+  .card,.tpl-thumb img{transition:none}
+  .card:hover{transform:none}
+  .tpl-card:hover .tpl-thumb img{transform:none}
+}

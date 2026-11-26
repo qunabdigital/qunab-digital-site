@@ -27,13 +27,28 @@ window.QUNAB = {
   },
 
   // Pricing (starting prices). Change numbers here.
+  // 1 USD = 3.75 SAR. The home page and the pricing page both read these numbers.
+  // days = how long until the website is live (shown on each pricing card).
   pricing: {
-    // 1 USD = 3.75 SAR. The home page and the pricing page both read these numbers.
-    starter:  { usd: 199, sar: 749 },
-    business: { usd: 299, sar: 1119 },
-    pro:      { usd: 399, sar: 1499 },
-    care:     { usd: "50–100", sar: "190–375" }
+    starter:  { usd: 199, sar: 749,  days: "5–7" },
+    business: { usd: 299, sar: 1119, days: "7–10" },
+    pro:      { usd: 399, sar: 1499, days: "10–14" }
   },
+
+  // Care plans (optional, after launch). Yearly = 2 months free.
+  carePlans: {
+    basic: { month: { usd: 19, sar: 71 },  year: { usd: 180, sar: 675 } },
+    full:  { month: { usd: 39, sar: 146 }, year: { usd: 360, sar: 1350 } }
+  },
+
+  // Add-ons (extra, one-time). usd: 0 shows "Free".
+  addons: [
+    { name: "Extra language (for Starter)", nameAr: "لغة إضافية (لباقة البداية)", usd: 49, sar: 184 },
+    { name: "Extra page", nameAr: "صفحة إضافية", usd: 39, sar: 149 },
+    { name: "Logo design", nameAr: "تصميم شعار", usd: 79, sar: 299 },
+    { name: "Professional email setup", nameAr: "إعداد بريد إلكتروني احترافي", usd: 0, sar: 0,
+      note: "Any mailbox plan fee is paid by you", noteAr: "رسوم اشتراك البريد، إن وُجدت، يدفعها العميل" }
+  ],
 
   // Testimonials — REAL client quotes only. While this list is empty, the
   // "What clients say" section on the home page stays hidden.

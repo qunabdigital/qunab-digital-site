@@ -29,6 +29,7 @@
 <main>
 <!-- HERO -->
 <section class="hero">
+  <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><i data-icon="sparkles" data-size="15"></i><span data-i18n="home.eyebrow">Websites for small businesses</span></span>
@@ -36,7 +37,7 @@
       <p class="lead" data-i18n="home.lead">We design fast, beautiful websites for restaurants, food trucks, salons, bakeries, contractors and coaches — in English and Arabic. See a free preview of your website before you pay anything.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="/templates"><span data-i18n="cta.seeTemplates">See live templates</span><i data-icon="arrow" data-size="18" class="flip"></i></a>
-        <a class="btn btn-ghost" data-wa="Hi QuNab Digital! I'd like a free website preview for my business." data-wa-ar="مرحباً QuNab Digital! أريد معاينة مجانية لموقع نشاطي التجاري."><i data-icon="wa" data-size="19"></i><span data-i18n="cta.freePreview">Get a free preview</span></a>
+        <a class="btn btn-ghost pulse" data-wa="Hi QuNab Digital! I'd like a free website preview for my business." data-wa-ar="مرحباً QuNab Digital! أريد معاينة مجانية لموقع نشاطي التجاري."><i data-icon="wa" data-size="19"></i><span data-i18n="cta.freePreview">Get a free preview</span></a>
       </div>
       <div class="chips">
         <span><i data-icon="eye" data-size="18"></i><span data-i18n="chip.preview">Free preview first</span></span>
@@ -71,13 +72,14 @@
       <a href="/templates/shop/" class="card feature reveal"><div class="ic-box"><i data-icon="bag" data-size="24"></i></div><h3 data-i18n="b.shop">Online shops</h3><p data-i18n="b.shopP">A product catalogue with a cart. Customers send their order on WhatsApp — no monthly shop fees.</p></a>
     </div>
   </div>
+  <a class="scroll-hint" href="#featured" aria-label="Scroll down" data-i18n-aria="hero.scroll"><span class="mouse"><span class="wheel"></span></span></a>
 </section>
 
 <!-- FEATURED TEMPLATES -->
 <section id="featured">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="feat.eyebrow">Live templates</span>
+      <span class="eyebrow"><span class="eb-num">01</span><span class="eb-dot">·</span><span data-i18n="nav.templates">Templates</span></span>
       <h2 data-i18n="feat.h2">Open a real website. Put your name on it.</h2>
       <p data-i18n="feat.p">These are working websites, not pictures. Open one on your phone and press "Try with your name".</p>
     </div>
@@ -156,7 +158,7 @@
 <section id="how">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="how.eyebrow">How it works</span>
+      <span class="eyebrow"><span class="eb-num">02</span><span class="eb-dot">·</span><span data-i18n="how.eyebrow">How it works</span></span>
       <h2 data-i18n="how.h2">From idea to live website in four steps</h2>
       <p data-i18n="how.p">You see your website before you pay. No risk, no long contracts.</p>
     </div>
@@ -165,6 +167,18 @@
       <div class="card step reveal"><div class="step-n">2</div><h3 data-i18n="how.2">Free preview</h3><p data-i18n="how.2p">We send you a short video and a live link of a sample website made for your business.</p></div>
       <div class="card step reveal"><div class="step-n">3</div><h3 data-i18n="how.3">Make it yours</h3><p data-i18n="how.3p">Like it? Send your real menu or services, photos and logo. We start with a 50% advance.</p></div>
       <div class="card step reveal"><div class="step-n">4</div><h3 data-i18n="how.4">Go live</h3><p data-i18n="how.4p">Your website goes live on your own domain. You pay the rest at launch.</p></div>
+    </div>
+    <div class="includes card reveal">
+      <h3 data-i18n="inc.h">Every website includes</h3>
+      <ul class="inc-list">
+        <li><i data-icon="mobile" data-size="18"></i><span data-i18n="inc.1">Designed for phones first</span></li>
+        <li><i data-icon="zap" data-size="18"></i><span data-i18n="inc.2">Fast loading, even on mobile data</span></li>
+        <li><i data-icon="wa" data-size="18"></i><span data-i18n="inc.3">One-tap WhatsApp and call buttons</span></li>
+        <li><i data-icon="search" data-size="18"></i><span data-i18n="inc.4">Google basics (titles, descriptions, Google Maps link)</span></li>
+        <li><i data-icon="link" data-size="18"></i><span data-i18n="inc.5">Domain setup included, domain in your name</span></li>
+        <li><i data-icon="eye" data-size="18"></i><span data-i18n="inc.6">Free preview before you pay</span></li>
+        <li><i data-icon="shield" data-size="18"></i><span data-i18n="inc.7">You own your domain and website files</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -192,7 +206,7 @@
 <section id="packages">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="pk.eyebrow">Packages</span>
+      <span class="eyebrow"><span class="eb-num">03</span><span class="eb-dot">·</span><span data-i18n="nav.pricing">Pricing</span></span>
       <h2 data-i18n="pk.h2">Simple starting prices</h2>
       <p data-i18n="pk.p">The final price depends on what you need. You always see a free preview first.</p>
     </div>
@@ -201,6 +215,7 @@
       <div class="card price-card reveal">
         <h3 data-i18n="pk.s">Starter</h3><p class="for" data-i18n="pk.sFor">A one-page website for a food truck, salon or small shop.</p>
         <div class="price" data-price="starter"><span class="from" data-i18n="pk.from">from</span><span class="amt">199</span><span class="cur">USD</span></div>
+        <p class="deliv"><i data-icon="clock" data-size="16"></i><span data-days="starter">Live in 5–7 days</span></p>
         <ul class="ticks"><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.s1">One-page, mobile-first design</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.s2">Call &amp; WhatsApp buttons</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.s3">Menu or services, hours, map link</span></li></ul>
         <a class="btn btn-ghost" href="/pricing" data-i18n="btn.details">See details</a>
       </div>
@@ -208,12 +223,14 @@
         <span class="pop-badge" data-i18n="pk.popular">MOST POPULAR</span>
         <h3 data-i18n="pk.b">Business</h3><p class="for" data-i18n="pk.bFor">A full website in English and Arabic with ordering or booking.</p>
         <div class="price" data-price="business"><span class="from" data-i18n="pk.from">from</span><span class="amt">299</span><span class="cur">USD</span></div>
+        <p class="deliv"><i data-icon="clock" data-size="16"></i><span data-days="business">Live in 7–10 days</span></p>
         <ul class="ticks"><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.b1">Everything in Starter</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.b2">English + Arabic (right-to-left)</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.b3">WhatsApp ordering or booking</span></li></ul>
         <a class="btn btn-primary" href="/pricing" data-i18n="btn.details">See details</a>
       </div>
       <div class="card price-card reveal">
         <h3 data-i18n="pk.p3">Pro</h3><p class="for" data-i18n="pk.pFor">An online shop or course website with a product catalogue.</p>
         <div class="price" data-price="pro"><span class="from" data-i18n="pk.from">from</span><span class="amt">399</span><span class="cur">USD</span></div>
+        <p class="deliv"><i data-icon="clock" data-size="16"></i><span data-days="pro">Live in 10–14 days</span></p>
         <ul class="ticks"><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.p1">Everything in Business</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.p2">Products or courses with a cart</span></li><li><i data-icon="check" data-size="18"></i><span data-i18n="pk.p3b">Email templates included</span></li></ul>
         <a class="btn btn-ghost" href="/pricing" data-i18n="btn.details">See details</a>
       </div>
@@ -224,14 +241,18 @@
 <!-- FAQ -->
 <section class="section-tight" id="faq">
   <div class="wrap">
-    <div class="section-head reveal"><span class="eyebrow" data-i18n="faq.eyebrow">Questions</span><h2 data-i18n="faq.h2">Good to know</h2></div>
+    <div class="section-head reveal"><span class="eyebrow"><span class="eb-num">04</span><span class="eb-dot">·</span><span data-i18n="faq.eyebrow">Questions</span></span><h2 data-i18n="faq.h2">Good to know</h2></div>
     <div class="faq">
       <details class="reveal"><summary><span data-i18n="faq.q1">Do I have to pay before I see anything?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a1">No. We make a free preview of your website first. You only pay a 50% advance if you like it and want us to continue.</p></details>
       <details class="reveal"><summary><span data-i18n="faq.q2">How long does it take?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a2">The preview usually comes within a day or two. Once we have your menu or services, photos and logo, a simple website is usually ready within a few days.</p></details>
-      <details class="reveal"><summary><span data-i18n="faq.q3">Do I need a domain name?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a3">Yes. We help you buy it in your own name (about $10–15 a year, paid by you) and connect it to your website. Hosting is usually free.</p></details>
+      <details class="reveal"><summary><span data-i18n="faq.q3">Do I need a domain name?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a3">Yes. We set it up for you. You buy it in your own name with your own card (about $10–15 a year), so it always stays yours. Hosting is usually free.</p></details>
       <details class="reveal"><summary><span data-i18n="faq.q4">Can I change my menu or prices later?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a4">Yes. Small changes are easy. You can also choose a yearly care plan and we keep your website up to date for you.</p></details>
       <details class="reveal"><summary><span data-i18n="faq.q5">How do I pay?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a5">PayPal, Wise or Payoneer. 50% to start, 50% when your website goes live.</p></details>
       <details class="reveal"><summary><span data-i18n="faq.q6">Will you use photos from the internet?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a6">No. We use your own photos, or clean designs without photos. We never add fake reviews or photos of people without permission.</p></details>
+      <details class="reveal"><summary><span data-i18n="faq.q8">I'm not technical at all. Is that a problem?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a8">No. We do everything for you. You just send your menu or services and photos on WhatsApp.</p></details>
+      <details class="reveal"><summary><span data-i18n="faq.q9">What do you need from me to start?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a9">Just your business name to start the free preview. Later: your menu or services, your logo and a few photos.</p></details>
+      <details class="reveal"><summary><span data-i18n="faq.q10">I already have an old website. Can you redesign it?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a10">Yes. We can rebuild it with a modern, mobile-first design and keep your content.</p></details>
+      <details class="reveal"><summary><span data-i18n="faq.q11">Who owns the website?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a11">You do. The domain and website files are in your name. If you ever move to someone else, everything goes with you.</p></details>
     </div>
   </div>
 </section>

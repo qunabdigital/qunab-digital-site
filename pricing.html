@@ -38,26 +38,28 @@
   <div class="wrap">
     <div class="center"><div class="cur-toggle" role="group" aria-label="Currency"><button data-cur="usd">USD $</button><button data-cur="sar" data-i18n="cur.sarBtn">SAR ﷼</button></div></div>
     <div class="grid g-3">
-      <div class="card price-card">
+      <div class="card price-card reveal">
         <h3 data-i18n="pk.s">Starter</h3><p class="for" data-i18n="pk.sFor">A one-page website for a food truck, salon or small shop.</p>
         <div class="price" data-price="starter"><span class="from" data-i18n="pk.from">from</span><span class="amt">199</span><span class="cur">USD</span></div>
         <p class="price-note" data-i18n="pr.once">One-time payment</p>
+        <p class="deliv"><i data-icon="clock" data-size="16"></i><span data-days="starter">Live in 5–7 days</span></p>
         <ul class="ticks">
           <li><i data-icon="check" data-size="18"></i><span data-i18n="pk.s1">One-page, mobile-first design</span></li>
           <li><i data-icon="check" data-size="18"></i><span data-i18n="pk.s2">Call &amp; WhatsApp buttons</span></li>
           <li><i data-icon="check" data-size="18"></i><span data-i18n="pk.s3">Menu or services, hours, map link</span></li>
           <li><i data-icon="check" data-size="18"></i><span data-i18n="pr.s4">One language (English or Arabic)</span></li>
           <li><i data-icon="check" data-size="18"></i><span data-i18n="pr.s5">Google basics (SEO)</span></li>
-          <li><i data-icon="check" data-size="18"></i><span data-i18n="pr.s6">Domain setup help (domain fee paid by you, about $12/yr)</span></li>
+          <li><i data-icon="check" data-size="18"></i><span data-i18n="pr.s6">Domain setup included, domain in your name</span></li>
           <li><i data-icon="check" data-size="18"></i><span data-i18n="pr.s7">1 round of changes</span></li>
         </ul>
         <a class="btn btn-ghost" data-wa="Hi QuNab Digital! I'm interested in the Starter website." data-wa-ar="مرحباً QuNab Digital! أنا مهتم بباقة البداية."><span data-i18n="pr.choose">Choose Starter</span></a>
       </div>
-      <div class="card price-card pop">
+      <div class="card price-card pop reveal">
         <span class="pop-badge" data-i18n="pk.popular">MOST POPULAR</span>
         <h3 data-i18n="pk.b">Business</h3><p class="for" data-i18n="pk.bFor">A full website in English and Arabic with ordering or booking.</p>
         <div class="price" data-price="business"><span class="from" data-i18n="pk.from">from</span><span class="amt">299</span><span class="cur">USD</span></div>
         <p class="price-note" data-i18n="pr.once">One-time payment</p>
+        <p class="deliv"><i data-icon="clock" data-size="16"></i><span data-days="business">Live in 7–10 days</span></p>
         <ul class="ticks">
           <li><i data-icon="check" data-size="18"></i><span data-i18n="pk.b1">Everything in Starter</span></li>
           <li><i data-icon="check" data-size="18"></i><span data-i18n="pr.b2">Up to 5 pages or sections</span></li>
@@ -69,10 +71,11 @@
         </ul>
         <a class="btn btn-primary" data-wa="Hi QuNab Digital! I'm interested in the Business website." data-wa-ar="مرحباً QuNab Digital! أنا مهتم بباقة الأعمال."><span data-i18n="pr.chooseB">Choose Business</span></a>
       </div>
-      <div class="card price-card">
+      <div class="card price-card reveal">
         <h3 data-i18n="pk.p3">Pro</h3><p class="for" data-i18n="pk.pFor">An online shop or course website with a product catalogue.</p>
         <div class="price" data-price="pro"><span class="from" data-i18n="pk.from">from</span><span class="amt">399</span><span class="cur">USD</span></div>
         <p class="price-note" data-i18n="pr.once">One-time payment</p>
+        <p class="deliv"><i data-icon="clock" data-size="16"></i><span data-days="pro">Live in 10–14 days</span></p>
         <ul class="ticks">
           <li><i data-icon="check" data-size="18"></i><span data-i18n="pk.p1">Everything in Business</span></li>
           <li><i data-icon="check" data-size="18"></i><span data-i18n="pk.p2">Products or courses with a cart</span></li>
@@ -88,7 +91,28 @@
     <div class="notes">
       <div class="card note"><div class="ic-box gold"><i data-icon="eye" data-size="22"></i></div><div><b data-i18n="pr.n1">Free preview first</b><span data-i18n="pr.n1p">You see a sample of your website before you pay anything.</span></div></div>
       <div class="card note"><div class="ic-box gold"><i data-icon="card" data-size="22"></i></div><div><b data-i18n="pr.n2">50% to start, 50% at launch</b><span data-i18n="pr.n2p">Pay by PayPal, Wise or Payoneer.</span></div></div>
-      <div class="card note"><div class="ic-box gold"><i data-icon="refresh" data-size="22"></i></div><div><b data-i18n="pr.n3">Optional yearly care</b><span><span data-care="">$50–100</span> <span data-i18n="pr.n3p">a year for updates and support. Hosting is usually free.</span></span></div></div>
+      <div class="card note"><div class="ic-box gold"><i data-icon="shield" data-size="22"></i></div><div><b data-i18n="pr.ownH">You own it</b><span data-i18n="pr.ownP">The domain and website files are in your name. If you ever move to someone else, everything goes with you.</span></div></div>
+    </div>
+
+    <!-- CARE PLANS + ADD-ONS (numbers come from assets/config.js) -->
+    <div class="grid g-2 extras mt-40">
+      <div class="card extra-box reveal" id="care">
+        <div class="extra-head"><div class="ic-box"><i data-icon="refresh" data-size="22"></i></div><div><h3 data-i18n="care.h">Care plans (optional)</h3><p data-i18n="care.p">After launch, we keep your website up to date. Hosting is usually free.</p></div></div>
+        <div class="plan">
+          <div class="plan-top"><b data-i18n="care.basic">Basic Care</b><span class="plan-price"><span data-cp="basic.month">$19</span><small data-i18n="care.mo">/ month</small></span></div>
+          <p data-i18n="care.basicP">Up to 3 small text, price or photo edits a month, plus a regular site check.</p>
+          <div class="plan-year"><span data-i18n="care.orYear">or yearly</span> <b data-cp="basic.year">$180</b> <span class="save" data-i18n="care.save">save 2 months</span></div>
+        </div>
+        <div class="plan">
+          <div class="plan-top"><b data-i18n="care.full">Full Care</b><span class="plan-price"><span data-cp="full.month">$39</span><small data-i18n="care.mo">/ month</small></span></div>
+          <p data-i18n="care.fullP">Everything in Basic, plus menu or product updates and priority WhatsApp support.</p>
+          <div class="plan-year"><span data-i18n="care.orYear">or yearly</span> <b data-cp="full.year">$360</b> <span class="save" data-i18n="care.save">save 2 months</span></div>
+        </div>
+      </div>
+      <div class="card extra-box reveal" id="addons">
+        <div class="extra-head"><div class="ic-box gold"><i data-icon="plus" data-size="22"></i></div><div><h3 data-i18n="ad.h">Add-ons</h3><p data-i18n="ad.p">Extras you can add to any package. One-time prices.</p></div></div>
+        <ul class="addon-list" id="addon-list"><li><span>Extra language (for Starter)</span><b>$49</b></li><li><span>Extra page</span><b>$39</b></li><li><span>Logo design</span><b>$79</b></li><li><span>Professional email setup<small>Any mailbox plan fee is paid by you</small></span><b class="free">Free</b></li></ul>
+      </div>
     </div>
     <div class="honest mt-24"><i data-icon="gift" data-size="20"></i><span data-i18n="pr.first">Special discount for our first clients. Prices shown are starting prices; the final price depends on pages, languages and features.</span></div>
     <div class="honest" style="margin-top:12px"><i data-icon="link" data-size="20"></i><span data-i18n="pr.own">Domain and email fees are paid by the client and stay in the client's name.</span></div>
@@ -100,8 +124,9 @@
     <div class="section-head"><h2 data-i18n="faq.h2">Good to know</h2></div>
     <div class="faq">
       <details><summary><span data-i18n="faq.q1">Do I have to pay before I see anything?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a1">No. We make a free preview of your website first. You only pay a 50% advance if you like it and want us to continue.</p></details>
-      <details><summary><span data-i18n="faq.q3">Do I need a domain name?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a3">Yes. We help you buy it in your own name (about $10–15 a year, paid by you) and connect it to your website. Hosting is usually free.</p></details>
-      <details><summary><span data-i18n="faq.q7">Are there monthly fees?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a7">No monthly fees from us. You only renew your domain each year (about $10–15). The care plan is optional.</p></details>
+      <details><summary><span data-i18n="faq.q3">Do I need a domain name?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a3">Yes. We set it up for you. You buy it in your own name with your own card (about $10–15 a year), so it always stays yours. Hosting is usually free.</p></details>
+      <details><summary><span data-i18n="faq.q7">Are there monthly fees?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a7">No required monthly fees. You renew your domain once a year (about $10–15). A care plan is optional.</p></details>
+      <details><summary><span data-i18n="faq.q11">Who owns the website?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a11">You do. The domain and website files are in your name. If you ever move to someone else, everything goes with you.</p></details>
       <details><summary><span data-i18n="faq.q5">How do I pay?</span><i data-icon="chevron" data-size="20"></i></summary><p data-i18n="faq.a5">PayPal, Wise or Payoneer. 50% to start, 50% when your website goes live.</p></details>
     </div>
   </div>

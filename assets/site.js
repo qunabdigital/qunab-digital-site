@@ -117,6 +117,10 @@
       if (el.__en === undefined) el.__en = el.innerHTML;
       el.innerHTML = lang === 'ar' && AR[k] ? AR[k] : el.__en;
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-aria');
+      if (lang === 'ar' && AR[k]) el.setAttribute('aria-label', AR[k]);
+    });
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
       var k = el.getAttribute('data-i18n-ph');
       if (el.__enph === undefined) el.__enph = el.placeholder;
@@ -157,10 +161,26 @@
       if (amt) amt.textContent = fmt(p[currency]);
       if (cur) cur.textContent = currency === 'usd' ? 'USD' : t('cur.sar', 'SAR');
     });
-    document.querySelectorAll('[data-care]').forEach(function (el) {
-      var c = P.care || {};
-      el.textContent = currency === 'usd' ? '$' + c.usd : c.sar + ' ' + t('cur.sar', 'SAR');
+    function money(v) {
+      if (!v) return '';
+      var n = v[currency];
+      if (n === 0) return t('ad.free', 'Free');
+      return currency === 'usd' ? '$' + fmt(n) : fmt(n) + ' ' + t('cur.sar', 'SAR');
+    }
+    document.querySelectorAll('[data-days]').forEach(function (el) {
+      var p = P[el.getAttribute('data-days')];
+      el.textContent = p && p.days ? t('pr.live', 'Live in {d} days').replace('{d}', p.days) : '';
     });
+    var CP = C.carePlans || {};
+    document.querySelectorAll('[data-cp]').forEach(function (el) {
+      var k = el.getAttribute('data-cp').split('.');
+      el.textContent = money((CP[k[0]] || {})[k[1]]);
+    });
+    var al = document.getElementById('addon-list');
+    if (al) al.innerHTML = (C.addons || []).map(function (a) {
+      var ar = lang === 'ar', note = ar ? (a.noteAr || a.note) : a.note;
+      return '<li><span>' + esc(ar ? (a.nameAr || a.name) : a.name) + (note ? '<small>' + esc(note) + '</small>' : '') + '</span><b' + (a.usd === 0 ? ' class="free"' : '') + '>' + money(a) + '</b></li>';
+    }).join('');
     document.querySelectorAll('.cur-toggle button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-cur') === currency); });
   }
   document.addEventListener('click', function (e) {
@@ -179,8 +199,8 @@
     var btn = p.link
       ? '<span class="btn btn-ghost btn-sm pf-btn">' + t('pf.visit', 'Visit website') + QIcon('arrow', 16, 'flip') + '</span>'
       : '<span class="btn btn-ghost btn-sm pf-btn">' + QIcon('eye', 16) + t('pf.view', 'View screenshot') + '</span>';
-    var open = p.link ? '<a class="card pf reveal in has-img pf-link" href="' + p.link + '" target="_blank" rel="noopener">'
-                      : '<a class="card pf reveal in has-img pf-link" href="#" data-pf="' + i + '">';
+    var open = p.link ? '<a class="card pf has-img pf-link" href="' + p.link + '" target="_blank" rel="noopener">'
+                      : '<a class="card pf has-img pf-link" href="#" data-pf="' + i + '">';
     return open + top +
       '<span class="kind">' + esc(ar ? p.kindAr || p.kind : p.kind) + '</span><h3>' + esc(ar ? p.titleAr || p.title : p.title) + '</h3>' +
       '<p>' + esc(ar ? p.textAr || p.text : p.text) + '</p><div class="tags">' + (p.tags || []).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' +
@@ -221,7 +241,7 @@
     box.className = 'grid ' + (items.length >= 3 ? 'g-3' : items.length === 2 ? 'g-2' : 'g-1') + ' quotes';
     box.innerHTML = items.map(function (x) {
       var q = lang === 'ar' ? (x.quoteAr || x.quote) : (x.quote || x.quoteAr);
-      return '<figure class="card quote reveal in"><blockquote>“' + esc(q) + '”</blockquote><figcaption><b>' + esc(x.name) + '</b>' +
+      return '<figure class="card quote"><blockquote>“' + esc(q) + '”</blockquote><figcaption><b>' + esc(x.name) + '</b>' +
         (x.business ? '<span>' + esc(x.business) + '</span>' : '') + '</figcaption></figure>';
     }).join('');
   }
@@ -283,12 +303,26 @@
     });
   }
 
-  /* ---------- reveal on scroll ---------- */
+  /* ---------- reveal on scroll ----------
+     Fades items up as they come into view (once). Items that appear together
+     get a small 80ms stagger. After the animation the class is removed so
+     hover effects stay quick. */
   function initReveal() {
-    var els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var els = [].slice.call(document.querySelectorAll('.reveal'));
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function done(el) { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; }
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(done); return; }
     var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+      var batch = en.filter(function (x) { return x.isIntersecting; });
+      batch.forEach(function (x, i) {
+        var el = x.target;
+        el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
+        el.classList.add('in');
+        io.unobserve(el);
+        var end = function (ev) { if (ev.target === el && ev.propertyName === 'transform') { el.removeEventListener('transitionend', end); done(el); } };
+        el.addEventListener('transitionend', end);
+        setTimeout(function () { done(el); }, 1600 + Math.min(i, 6) * 80);
+      });
     }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (e) { io.observe(e); });
   }
