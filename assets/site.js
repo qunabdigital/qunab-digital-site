@@ -171,6 +171,10 @@
       var p = P[el.getAttribute('data-days')];
       el.textContent = p && p.days ? t('pr.live', 'Live in {d} days').replace('{d}', p.days) : '';
     });
+    document.querySelectorAll('[data-faq-days]').forEach(function (el) {
+      var d = function (k) { return (P[k] && P[k].days) || ''; };
+      el.textContent = t('faq.a2', 'The free preview usually comes within a day or two. After we get your menu or services, photos and logo: Starter is live in {s} days, Business in {b} days and Pro in {p} days.').replace('{s}', d('starter')).replace('{b}', d('business')).replace('{p}', d('pro'));
+    });
     var CP = C.carePlans || {};
     document.querySelectorAll('[data-cp]').forEach(function (el) {
       var k = el.getAttribute('data-cp').split('.');
