@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2A1622">
+<title>Salon & Beauty Template — QuNab Digital</title>
+<meta name="description" content="Live salon & beauty website template by QuNab Digital. Sample content and sample prices.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../engine.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/icons.js"></script>
+<script>
+/* ===================== CONFIG — change only this block ===================== */
+window.CONFIG = {
+  demo: true,
+  templateName: "Salon & Beauty",
+  style: "elegant",
+  lang: "en",
+  name: "Velvet Rose Beauty Lounge",
+  tagline: "Hair, nails and bridal beauty in a calm, ladies-only space",
+  phone: "+966 12 000 0000",
+  whatsapp: "",
+  currency: "SAR", currencyAfter: true,
+  colors: { primary: "#BE185D", accent: "#F4C9A8", dark: "#2A1622", light: "#FDF2F6" },
+  heroIcon: "scissors",
+  nav: [["menu", "Services"], ["about", "About"], ["visit", "Visit"]],
+  hero: {
+    badge: "Ladies only · Jeddah", badgeIcon: "sparkles", cta: "book",
+    secondaryLabel: "See services",
+    facts: [["clock", "Sat – Thu · 10 AM – 10 PM"], ["pin", "Sample address, Jeddah"]],
+    chips: [["calendar", "Book on WhatsApp"], ["heart", "Bridal packages"]]
+  },
+  rating: null,
+  strip: ["Ladies only", "Bridal & party makeup", "Hair colour specialists", "Clean, private rooms", "Book on WhatsApp"],
+  cart: false,
+  menu: {
+    kicker: "Services", title: "Our services",
+    sampleNote: "Sample prices — your real price list goes here",
+    tabs: [
+      { name: "Hair", icon: "scissors", items: [
+        { name: "Haircut & blow-dry", desc: "Wash, cut and styling", price: 150, unit: "45 min" },
+        { name: "Hair colour", desc: "Full colour, ammonia-free options", price: 350, unit: "from · 2 hrs", tag: "Popular" },
+        { name: "Keratin treatment", desc: "Smooth, frizz-free hair for months", price: 600, unit: "from · 3 hrs" },
+        { name: "Hair styling", desc: "Curls, waves or updo for events", price: 200, unit: "1 hr" }
+      ]},
+      { name: "Nails", icon: "sparkles", items: [
+        { name: "Classic manicure", desc: "Shape, cuticle care and polish", price: 80, unit: "40 min" },
+        { name: "Gel manicure", desc: "Long-lasting shine", price: 120, unit: "1 hr" },
+        { name: "Spa pedicure", desc: "Soak, scrub, massage and polish", price: 140, unit: "1 hr" }
+      ]},
+      { name: "Makeup", icon: "brush", items: [
+        { name: "Party makeup", desc: "Soft glam or full glam", price: 300, unit: "1 hr" },
+        { name: "Bridal package", desc: "Makeup, hair and trial session", price: 1500, unit: "from", tag: "Bridal" }
+      ]},
+      { name: "Skin", icon: "drop", items: [
+        { name: "Hydrating facial", desc: "Deep cleanse and glow", price: 250, unit: "1 hr" },
+        { name: "Henna", desc: "Hands and feet, simple or bridal", price: 100, unit: "from" }
+      ]}
+    ]
+  },
+  about: {
+    kicker: "About us", title: "Beauty, with care",
+    body: "A warm, private salon where you can relax. Our team takes time to listen, so you leave looking and feeling like yourself — only better.",
+    points: ["Private, ladies-only rooms", "Clean tools for every client", "Products you can trust"], icon: "heart"
+  },
+  why: {
+    kicker: "Why choose us", title: "A salon you'll come back to",
+    items: [
+      ["calendar", "Easy booking", "Pick a service and send us a WhatsApp message. We confirm your time."],
+      ["shield", "Hygiene first", "Fresh towels and cleaned tools for every appointment."],
+      ["award", "Experienced team", "Hair, nails and makeup specialists under one roof."]
+    ]
+  },
+  gallery: { kicker: "Gallery", title: "Our work", badge: "Your photo here",
+    items: [["scissors", "Hair"], ["sparkles", "Nails"], ["brush", "Bridal makeup"], ["drop", "Skin care"]] },
+  hours: [["Saturday – Thursday", "10 AM – 10 PM"], ["Friday", "4 PM – 11 PM"]],
+  location: { label: "Visit us", address: "Sample address, Al Rawdah, Jeddah", note: "Free parking at the entrance.", mapQuery: "Al Rawdah Jeddah" },
+  cta: { title: "Ready for your glow-up?", text: "Send us the service you want and your preferred time. We'll confirm on WhatsApp." },
+  sections: ["hero", "strip", "menu", "about", "why", "gallery", "info", "cta"]
+};
+/* ========================================================================== */
+</script>
+<script src="../engine.js"></script>
+</body>
+</html>

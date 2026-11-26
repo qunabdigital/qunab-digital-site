@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F172A">
+<title>Contractor & Workshop Template — QuNab Digital</title>
+<meta name="description" content="Live contractor & workshop website template by QuNab Digital. Sample content and sample prices.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../engine.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/icons.js"></script>
+<script>
+/* ===================== CONFIG — change only this block ===================== */
+window.CONFIG = {
+  demo: true,
+  templateName: "Contractor & Workshop",
+  style: "strong",
+  lang: "en",
+  name: "Prime Build Aluminium & Glass",
+  tagline: "Aluminium, glass and steel work for homes, shops and offices",
+  phone: "+966 12 000 0000",
+  whatsapp: "",
+  currency: "SAR", currencyAfter: true,
+  colors: { primary: "#D97706", accent: "#FCD34D", dark: "#0F172A", light: "#F5F7FA" },
+  heroIcon: "hammer",
+  logoIcon: "building",
+  nav: [["menu", "Services"], ["gallery", "Projects"], ["how", "How we work"], ["visit", "Contact"]],
+  hero: {
+    badge: "Jeddah · Makkah · Taif", badgeIcon: "shield", cta: "quote",
+    secondaryLabel: "Our services",
+    facts: [["clock", "Sat – Thu · 8 AM – 8 PM"], ["ruler", "Free site visit"]],
+    chips: [["ruler", "Free measurement"], ["shield", "Quality guaranteed"]]
+  },
+  rating: null,
+  strip: ["Aluminium windows & doors", "Glass partitions", "Steel structures", "Shop fronts", "Free site visit"],
+  cart: false,
+  menu: {
+    kicker: "Services", title: "What we build",
+    sampleNote: "Prices depend on size — ask for a free quote",
+    tabs: [
+      { name: "Aluminium", icon: "building", items: [
+        { name: "Aluminium windows", desc: "Sliding and hinged, thermal-break options", price: "Free quote", icon: "layout" },
+        { name: "Aluminium doors", desc: "Entrance, kitchen and balcony doors", price: "Free quote", icon: "home" },
+        { name: "Kitchen cabinets", desc: "Aluminium kitchens that never rust", price: "Free quote", icon: "package" }
+      ]},
+      { name: "Glass", icon: "layout", items: [
+        { name: "Glass partitions", desc: "Offices and showrooms", price: "Free quote", icon: "layout" },
+        { name: "Shower enclosures", desc: "Tempered safety glass", price: "Free quote", icon: "drop" },
+        { name: "Shop fronts", desc: "Frameless glass and signage frames", price: "Free quote", icon: "bag" }
+      ]},
+      { name: "Steel", icon: "hammer", items: [
+        { name: "Steel structures", desc: "Sheds, canopies and mezzanines", price: "Free quote", icon: "building" },
+        { name: "Gates & railings", desc: "Custom designs, painted or galvanised", price: "Free quote", icon: "shield" },
+        { name: "Repairs & maintenance", desc: "Fast fixes for doors, windows and locks", price: "Free quote", icon: "wrench" }
+      ]}
+    ]
+  },
+  gallery: { kicker: "Projects", title: "Recent work", badge: "Your project photo",
+    items: [["building", "Villa windows"], ["layout", "Office partitions"], ["bag", "Shop front"], ["hammer", "Steel canopy"]] },
+  steps: {
+    kicker: "How we work", title: "Simple from start to finish",
+    items: [["Send a message", "Tell us what you need on WhatsApp, with a photo if you can."], ["Free site visit", "We measure, advise on materials and send a clear quote."], ["We build & install", "Clean, on-time work with a warranty on every job."]]
+  },
+  why: {
+    kicker: "Why us", title: "Built to last",
+    items: [
+      ["ruler", "Exact measurements", "We measure on site, so everything fits the first time."],
+      ["shield", "Warranty on work", "We stand behind every window, door and frame we install."],
+      ["clock", "On time", "Clear dates, and we keep them."]
+    ]
+  },
+  hours: [["Saturday – Thursday", "8 AM – 8 PM"], ["Friday", "Closed"]],
+  location: { label: "Workshop", address: "Sample industrial area, Jeddah", mapQuery: "Jeddah industrial area" },
+  areas: ["Jeddah", "Makkah", "Taif", "Rabigh"],
+  cta: { title: "Get a free quote today", text: "Send a photo and rough size on WhatsApp. We'll reply with a price and a time for a site visit." },
+  sections: ["hero", "strip", "menu", "gallery", "steps", "why", "info", "cta"]
+};
+/* ========================================================================== */
+</script>
+<script src="../engine.js"></script>
+</body>
+</html>

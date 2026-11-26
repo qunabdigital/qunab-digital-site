@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13293D">
+<title>Coach, Tutor & Courses Template — QuNab Digital</title>
+<meta name="description" content="Live coach, tutor & courses website template by QuNab Digital. Sample content and sample prices.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../engine.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/icons.js"></script>
+<script>
+/* ===================== CONFIG — change only this block ===================== */
+window.CONFIG = {
+  demo: true,
+  templateName: "Coach, Tutor & Courses",
+  style: "calm",
+  lang: "en",
+  name: "Bright Path Learning",
+  tagline: "One-to-one coaching and small online classes that fit your week",
+  phone: "(281) 555-0163",
+  whatsapp: "",
+  currency: "$",
+  colors: { primary: "#0F766E", accent: "#F2C14E", dark: "#13293D", light: "#F0F7F6" },
+  heroIcon: "cap",
+  nav: [["menu", "Programs"], ["about", "About"], ["how", "How it works"]],
+  hero: {
+    badge: "Online & in person", badgeIcon: "globe", cta: "book",
+    secondaryLabel: "See programs",
+    facts: [["video", "Live on Zoom or Meet"], ["users", "Kids, teens & adults"]],
+    chips: [["calendar", "Free 15-min call"], ["award", "Certificate on completion"]]
+  },
+  rating: null,
+  strip: ["Free first call", "Small groups", "Flexible times", "Kids & adults", "Online worldwide"],
+  cart: false,
+  menu: {
+    kicker: "Programs", title: "Choose your program",
+    sampleNote: "Sample programs and prices",
+    tabs: [
+      { name: "Coaching", icon: "sparkles", items: [
+        { name: "1-to-1 Coaching Session", desc: "Goals, habits and a clear plan", price: 60, unit: "50 min" },
+        { name: "4-Week Fresh Start", desc: "Weekly sessions + WhatsApp support", price: 199, unit: "4 sessions", tag: "Popular" }
+      ]},
+      { name: "Tutoring", icon: "book", items: [
+        { name: "Maths & English Tutoring", desc: "Grades 1–10, homework help and test prep", price: 30, unit: "per hour" },
+        { name: "Quran & Arabic Reading", desc: "With tajweed, for kids and adults", price: 25, unit: "per hour" }
+      ]},
+      { name: "Courses", icon: "cap", items: [
+        { name: "Watercolour for Beginners", desc: "6 live classes, small group", price: 120, unit: "6 weeks" },
+        { name: "Confident Public Speaking", desc: "4 live classes + recordings", price: 89, unit: "4 weeks" }
+      ]}
+    ]
+  },
+  about: {
+    kicker: "About", title: "Learning that feels good",
+    body: "Patient, friendly teaching with a clear plan for every learner. Classes are small, so every student gets attention and real progress.",
+    points: ["Clear goals from the first session", "Progress notes after every class", "Flexible times across time zones"], icon: "book"
+  },
+  steps: {
+    kicker: "How it works", title: "Start in three steps",
+    items: [["Book a free call", "A short chat to understand your goals."], ["Get your plan", "We suggest the right program and schedule."], ["Start learning", "Join live online, or in person where available."]]
+  },
+  why: {
+    kicker: "Why learn with us", title: "Small classes. Big progress.",
+    items: [
+      ["users", "Small groups", "Never more than 6 students in a class."],
+      ["calendar", "Flexible schedule", "Morning, evening and weekend slots."],
+      ["message", "Support between classes", "Questions answered on WhatsApp."]
+    ]
+  },
+  hours: [["Monday – Friday", "9 AM – 8 PM"], ["Saturday", "10 AM – 2 PM"], ["Sunday", "Closed"]],
+  hoursNote: "Times shown in US Central time",
+  location: { label: "Where", address: "Online worldwide · Sample studio, Houston, TX", mapQuery: "Houston TX" },
+  cta: { title: "Book your free 15-minute call", text: "No pressure. Just a friendly chat to see how we can help." },
+  sections: ["hero", "strip", "menu", "about", "steps", "why", "info", "cta"]
+};
+/* ========================================================================== */
+</script>
+<script src="../engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E1B2E">
+<title>Online Shop Template — QuNab Digital</title>
+<meta name="description" content="Live online shop website template by QuNab Digital. Sample content and sample prices.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../engine.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/icons.js"></script>
+<script>
+/* ===================== CONFIG — change only this block ===================== */
+window.CONFIG = {
+  demo: true,
+  templateName: "Online Shop",
+  style: "clean",
+  lang: "en",
+  name: "Dar Noor Boutique",
+  tagline: "Modest fashion, prayer essentials and thoughtful gifts",
+  phone: "+966 12 000 0000",
+  whatsapp: "",
+  currency: "SAR", currencyAfter: true,
+  colors: { primary: "#4F46E5", accent: "#D6B77A", dark: "#1E1B2E", light: "#F4F3FF" },
+  heroIcon: "bag",
+  nav: [["menu", "Shop"], ["why", "Why us"], ["visit", "Delivery"]],
+  hero: {
+    badge: "Delivery across Saudi Arabia", badgeIcon: "truck", cta: "order",
+    secondaryLabel: "Browse products",
+    facts: [["truck", "2–4 day delivery"], ["shield", "Cash on delivery"]],
+    chips: [["gift", "Gift wrapping"], ["wa", "Order on WhatsApp"]]
+  },
+  rating: null,
+  strip: ["New arrivals weekly", "Gift wrapping", "Cash on delivery", "Easy exchanges", "Order on WhatsApp"],
+  cart: true,
+  menu: {
+    kicker: "Shop", title: "Our collection", layout: "grid",
+    tabs: [
+      { name: "Abayas", icon: "bag", items: [
+        { name: "Classic Black Abaya", desc: "Soft crepe, sizes 52–60", price: 249, tag: "Best seller" },
+        { name: "Embroidered Abaya", desc: "Gold thread details", price: 389 },
+        { name: "Open Kimono Abaya", desc: "Light, for everyday", price: 219 }
+      ]},
+      { name: "Scarves", icon: "sparkles", items: [
+        { name: "Silk Touch Hijab", desc: "8 colours", price: 59, icon: "sparkles" },
+        { name: "Jersey Hijab", desc: "Stretchy, no-pin", price: 45, icon: "sparkles" },
+        { name: "Chiffon Set of 3", desc: "Pastel colours", price: 119, tag: "Set", icon: "sparkles" }
+      ]},
+      { name: "Gifts", icon: "gift", items: [
+        { name: "Prayer Mat Gift Box", desc: "Mat, tasbeeh and card", price: 149, icon: "gift" },
+        { name: "Oud Perfume Oil", desc: "12 ml roll-on", price: 89, icon: "drop" },
+        { name: "Ramadan Gift Set", desc: "Dates, mat and journal", price: 199, tag: "Seasonal", icon: "gift" }
+      ]}
+    ]
+  },
+  why: {
+    kicker: "Why shop with us", title: "Simple, honest shopping",
+    items: [
+      ["truck", "Fast delivery", "2–4 days to most cities in Saudi Arabia."],
+      ["shield", "Pay on delivery", "Pay cash or by transfer when your order arrives."],
+      ["refresh", "Easy exchange", "Wrong size? Exchange within 7 days."]
+    ]
+  },
+  hours: [["Orders", "24/7 on WhatsApp"], ["Replies", "Daily · 10 AM – 11 PM"], ["Delivery", "2–4 working days"]],
+  location: { label: "Delivery", address: "Delivering across Saudi Arabia from Jeddah", mapQuery: "Jeddah" },
+  cta: { title: "Need help choosing?", text: "Send us a message — we'll help with sizes, colours and gift ideas." },
+  sections: ["hero", "strip", "menu", "why", "info", "cta"]
+};
+/* ========================================================================== */
+</script>
+<script src="../engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3B2418">
+<title>Home Bakery Template — QuNab Digital</title>
+<meta name="description" content="Live home bakery website template by QuNab Digital. Sample content and sample prices.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../engine.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/icons.js"></script>
+<script>
+/* ===================== CONFIG — change only this block ===================== */
+window.CONFIG = {
+  demo: true,
+  templateName: "Home Bakery",
+  style: "warm",
+  lang: "en",
+  name: "Sugar & Saffron",
+  tagline: "Home-baked cakes, cookies and dessert boxes made to order",
+  phone: "(346) 555-0187",
+  whatsapp: "",
+  currency: "$",
+  colors: { primary: "#B45309", accent: "#F9C784", dark: "#3B2418", light: "#FFF8EE" },
+  heroIcon: "cake",
+  nav: [["menu", "Order"], ["how", "How to order"], ["visit", "Pickup"]],
+  hero: {
+    badge: "Home bakery · Order 2 days ahead", badgeIcon: "heart", cta: "order",
+    secondaryLabel: "How to order", secondaryTarget: "how",
+    facts: [["calendar", "Order 48 hours ahead"], ["truck", "Pickup or local delivery"]],
+    chips: [["cake", "Custom cakes"], ["gift", "Gift boxes"]]
+  },
+  rating: null,
+  strip: ["Baked fresh to order", "Eggless options", "Custom birthday cakes", "Eid & party boxes", "Pickup or delivery"],
+  cart: true,
+  menu: {
+    kicker: "Order online", title: "Fresh from our oven",
+    tabs: [
+      { name: "Cakes", icon: "cake", items: [
+        { name: "Pistachio Rose Cake", desc: "6 inch, serves 8–10", price: 45, tag: "Best seller" },
+        { name: "Chocolate Fudge Cake", desc: "6 inch, rich and moist", price: 40 },
+        { name: "Saffron Milk Cake", desc: "Tres leches with saffron and cardamom", price: 42 },
+        { name: "Custom Birthday Cake", desc: "Your design — message us for a quote", price: 65, tag: "From" }
+      ]},
+      { name: "Cookies & Bites", icon: "cookie", items: [
+        { name: "Brown Butter Cookies", desc: "Box of 6", price: 15 },
+        { name: "Date & Walnut Bites", desc: "Box of 12", price: 18 },
+        { name: "Nankhatai", desc: "Classic desi shortbread, box of 12", price: 12 }
+      ]},
+      { name: "Boxes", icon: "gift", items: [
+        { name: "Eid Dessert Box", desc: "Mixed cookies, bites and mini cakes", price: 35, tag: "Seasonal" },
+        { name: "Cupcake Box", desc: "Six cupcakes, choose 2 flavours", price: 24 }
+      ]}
+    ]
+  },
+  steps: {
+    kicker: "How to order", title: "Three easy steps",
+    items: [["Choose your treats", "Tap + on anything you'd like."], ["Send on WhatsApp", "Your order is written for you — just press send."], ["Pick up or delivery", "We confirm the time and payment on WhatsApp."]]
+  },
+  why: {
+    kicker: "Why us", title: "Baked like it's for family",
+    items: [
+      ["heart", "Small batches", "Every order is baked fresh, never frozen."],
+      ["leaf", "Good ingredients", "Real butter, real saffron, real pistachios."],
+      ["gift", "Pretty packaging", "Ready to gift for birthdays, Eid and parties."]
+    ]
+  },
+  gallery: { kicker: "Gallery", title: "Made in our kitchen", badge: "Your photo here",
+    items: [["cake", "Birthday cakes"], ["cookie", "Cookies"], ["gift", "Gift boxes"], ["coffee", "Tea-time treats"]] },
+  hours: [["Orders", "Every day on WhatsApp"], ["Pickup", "Tue – Sun · 12 – 8 PM"], ["Delivery", "Within 10 miles"]],
+  location: { label: "Pickup", address: "Sample area, Katy, TX", note: "Exact pickup address is shared after your order is confirmed.", mapQuery: "Katy TX" },
+  cta: { title: "Something sweet for your next party?", text: "Tell us the date and how many people. We'll suggest the perfect cake or box." },
+  sections: ["hero", "strip", "menu", "steps", "why", "gallery", "info", "cta"]
+};
+/* ========================================================================== */
+</script>
+<script src="../engine.js"></script>
+</body>
+</html>

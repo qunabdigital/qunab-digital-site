@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1C1917">
+<title>Food Truck Template — QuNab Digital</title>
+<meta name="description" content="Live food truck & restaurant website template by QuNab Digital. Sample content and sample prices.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../engine.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/icons.js"></script>
+<script>
+/* ===================== CONFIG — change only this block ===================== */
+window.CONFIG = {
+  demo: true,                         // demo = shows "sample website" ribbon + Try panel
+  templateName: "Food Truck & Restaurant",
+  style: "bold",                      // bold | elegant | strong | warm | calm | clean
+  lang: "en",
+  name: "Smoky Tandoor",
+  tagline: "Charcoal grill & Karachi street food, fresh from our truck",
+  phone: "(713) 555-0142",
+  whatsapp: "",                       // digits only, e.g. "17135550142" ("" = QuNab number for demos)
+  currency: "$",
+  colors: { primary: "#C2410C", accent: "#FBBF24", dark: "#1C1917", light: "#FFF7ED" },
+  heroIcon: "truck",
+  nav: [["menu", "Menu"], ["why", "Why us"], ["visit", "Find us"]],
+  hero: {
+    badge: "Halal · Houston, TX", badgeIcon: "flame", cta: "call",
+    facts: [["clock", "Open today 4 – 11 PM"], ["pin", "Sample spot, Houston"]],
+    chips: [["flame", "Fresh off the grill"], ["phone", "Call to Order"]]
+  },
+  rating: null,                        // real clients: { value: 4.8, count: 212, source: "Google" }
+  strip: ["Halal", "Charcoal grilled", "Made fresh to order", "Family recipes", "Catering available"],
+  cart: true,
+  menu: {
+    kicker: "Fresh daily", title: "Our Menu",
+    tabs: [
+      { name: "Grill", icon: "flame", items: [
+        { name: "Chicken Tikka", desc: "Charcoal grilled, marinated overnight in yogurt and spices", price: 10.99, tag: "Best seller" },
+        { name: "Seekh Kabab Plate", desc: "Two beef seekh kababs, naan, salad and chutney", price: 12.99 },
+        { name: "Malai Boti", desc: "Creamy, mild chicken pieces from the grill", price: 11.99 },
+        { name: "Mixed Grill Platter", desc: "Tikka, seekh and malai boti — feeds two", price: 24.99, tag: "Share" }
+      ]},
+      { name: "Rolls", icon: "utensils", items: [
+        { name: "Chicken Tikka Roll", desc: "Paratha roll with chutney and onions", price: 8.49, tag: "Spicy" },
+        { name: "Beef Seekh Roll", desc: "Seekh kabab, mint chutney, pickled onions", price: 8.99 },
+        { name: "Paneer Roll", desc: "Grilled paneer with peppers", price: 7.99 }
+      ]},
+      { name: "Biryani & Karahi", icon: "utensils", items: [
+        { name: "Chicken Biryani", desc: "Karachi-style, with raita", price: 11.49 },
+        { name: "Chicken Karahi", desc: "Tomato, ginger and green chilli, with naan", price: 13.99 },
+        { name: "Daal Fry", desc: "Yellow lentils with a garlic tarka", price: 8.99 }
+      ]},
+      { name: "Drinks", icon: "coffee", items: [
+        { name: "Mango Lassi", desc: "", price: 4.49 },
+        { name: "Doodh Patti Chai", desc: "", price: 2.99 },
+        { name: "Mint Lemonade", desc: "", price: 3.49 }
+      ]}
+    ]
+  },
+  why: {
+    kicker: "Why us", title: "Made fresh. Made with love.",
+    items: [
+      ["flame", "Real charcoal grill", "Every kabab is cooked over charcoal the moment you order."],
+      ["leaf", "100% halal", "Halal meat from trusted local suppliers."],
+      ["users", "Catering for events", "Weddings, office lunches and family dinners."]
+    ]
+  },
+  gallery: { kicker: "Gallery", title: "From our grill", badge: "Your photo here",
+    items: [["flame", "Tikka on the grill"], ["utensils", "Biryani"], ["truck", "Our truck"], ["coffee", "Chai time"]] },
+  hours: [["Monday", "Closed"], ["Tue – Thu", "4 PM – 10 PM"], ["Fri – Sat", "4 PM – 12 AM"], ["Sunday", "2 PM – 10 PM"]],
+  location: { label: "Find the truck", address: "Sample location, Houston, TX", note: "We post our spot every day on WhatsApp status.", mapQuery: "Houston TX food truck" },
+  cta: { title: "Hungry? Call to order.", text: "Order ahead and skip the line. Pick up hot and fresh." },
+  sections: ["hero", "strip", "menu", "why", "gallery", "info", "cta"]
+};
+/* ========================================================================== */
+</script>
+<script src="../engine.js"></script>
+</body>
+</html>
