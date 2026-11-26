@@ -1,16 +1,139 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://qunabdigital.com/</loc></url>
-  <url><loc>https://qunabdigital.com/templates.html</loc></url>
-  <url><loc>https://qunabdigital.com/services.html</loc></url>
-  <url><loc>https://qunabdigital.com/pricing.html</loc></url>
-  <url><loc>https://qunabdigital.com/portfolio.html</loc></url>
-  <url><loc>https://qunabdigital.com/about.html</loc></url>
-  <url><loc>https://qunabdigital.com/contact.html</loc></url>
-  <url><loc>https://qunabdigital.com/templates/food-truck/</loc></url>
-  <url><loc>https://qunabdigital.com/templates/salon/</loc></url>
-  <url><loc>https://qunabdigital.com/templates/contractor/</loc></url>
-  <url><loc>https://qunabdigital.com/templates/bakery/</loc></url>
-  <url><loc>https://qunabdigital.com/templates/coach/</loc></url>
-  <url><loc>https://qunabdigital.com/templates/shop/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://qunabdigital.com/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/ar/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/templates</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/templates"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/templates"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/templates"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/ar/templates</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/templates"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/templates"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/templates"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/services</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/services"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/ar/services</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/services"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/pricing</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/pricing"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/pricing"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/ar/pricing</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/pricing"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/pricing"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/portfolio</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/portfolio"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/ar/portfolio</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/portfolio"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/about</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/about"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/ar/about</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/about"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/contact</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/contact"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/ar/contact</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/contact"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/privacy</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/ar/privacy</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qunabdigital.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qunabdigital.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qunabdigital.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/templates/food-truck/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/templates/salon/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/templates/contractor/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/templates/bakery/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/templates/coach/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://qunabdigital.com/templates/shop/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
 </urlset>

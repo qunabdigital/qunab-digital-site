@@ -12,8 +12,13 @@ window.QUNAB = {
   whatsapp: "966556929516",
 
   email: "info@qunabdigital.com",
-  instagram: "",                          // e.g. "https://instagram.com/qunabdigital" (leave "" to hide)
-  facebook: "",
+  // Social links: paste the full link. Leave "" to hide. They show in the footer automatically.
+  instagram: "",                          // e.g. "https://instagram.com/qunabdigital"
+  facebook: "",                           // e.g. "https://facebook.com/qunabdigital"
+
+  // Google Analytics 4 "Measurement ID", e.g. "G-ABC123XYZ". Leave "" = no analytics loaded.
+  // WhatsApp button clicks are sent to Analytics as the event "whatsapp_click".
+  analyticsId: "",
 
   // About page — leave names "" to show only the roles (no names on the site)
   team: {
@@ -23,11 +28,19 @@ window.QUNAB = {
 
   // Pricing (starting prices). Change numbers here.
   pricing: {
-    starter:  { usd: 199, sar: 999 },
-    business: { usd: 299, sar: 1799 },
-    pro:      { usd: 399, sar: 2499 },
-    care:     { usd: "50–100", sar: "200–400" }
+    // 1 USD = 3.75 SAR. The home page and the pricing page both read these numbers.
+    starter:  { usd: 199, sar: 749 },
+    business: { usd: 299, sar: 1119 },
+    pro:      { usd: 399, sar: 1499 },
+    care:     { usd: "50–100", sar: "190–375" }
   },
+
+  // Testimonials — REAL client quotes only. While this list is empty, the
+  // "What clients say" section on the home page stays hidden.
+  // Example (copy, remove the // and fill in):
+  // { show: true, name: "Ahmed", business: "AM Contracting", quote: "English quote here", quoteAr: "النص العربي هنا" },
+  testimonials: [
+  ],
 
   // Portfolio — only real work. Set show:false to hide an item.
   // link: "" means no button is shown.

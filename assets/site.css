@@ -312,3 +312,32 @@ a.pf-link:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
 .lb-in img{display:block;width:100%;max-height:80vh;object-fit:contain;background:#F3F4F8}
 .lb-in p{margin:0;padding:14px 18px;font-weight:600;color:var(--navy)}
 .lb-x{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;border-radius:12px;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+
+/* Recent work + testimonials (home) */
+.g-1{grid-template-columns:1fr;max-width:720px;margin-inline:auto}
+.recent-grid.g-2{max-width:960px;margin-inline:auto}
+.quote{padding:28px;margin:0;display:flex;flex-direction:column;gap:18px}
+.quote blockquote{margin:0;font-size:18px;line-height:1.6;color:var(--text)}
+.quote figcaption{display:flex;flex-direction:column;gap:2px;font-size:15px;color:var(--muted)}
+.quote figcaption b{color:var(--navy);font-size:16px}
+[hidden]{display:none!important}
+
+/* Language button is a link now */
+a.lang-btn{text-decoration:none}
+
+/* Floating WhatsApp: bottom-right in English, bottom-left in Arabic (inset-inline-end).
+   Leave room at the bottom of the page so it never sits on top of the last buttons/links. */
+.wa-float{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.site-footer{padding-bottom:96px}
+@media (max-width:640px){
+  .wa-float{width:52px;height:52px;bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:14px}
+  .wa-float svg{width:25px;height:25px}
+}
+body.nav-open .wa-float{display:none}
+
+/* Privacy page */
+.prose{max-width:760px;margin:0 auto}
+.prose h2{font-size:24px;margin:36px 0 10px}
+.prose p,.prose li{color:var(--text);font-size:17px;line-height:1.75}
+.prose ul{padding-inline-start:22px}
+.prose .updated{color:var(--muted);font-size:15px}

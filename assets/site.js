@@ -6,33 +6,43 @@
   var base = root.getAttribute('data-base') || '';            // "" on root pages, "../" in sub folders
   var page = root.getAttribute('data-page') || '';
 
-  /* ---------- language ---------- */
-  function getLang() {
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'ar' || q === 'en') { try { localStorage.setItem('qunab-lang', q); } catch (e) {} return q; }
-    try { var s = localStorage.getItem('qunab-lang'); if (s) return s; } catch (e) {}
-    return (navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
-  }
-  var lang = getLang();
+  /* ---------- language ----------
+     English pages live at /, /pricing ...  Arabic pages at /ar/, /ar/pricing ...
+     The page's own <html lang> decides the language. */
+  var lang = (root.getAttribute('lang') || 'en').indexOf('ar') === 0 ? 'ar' : 'en';
+  var onWeb = /^https?:/.test(location.protocol);
+  function pageUrl(slug, l) { return (l === 'ar' ? '/ar/' : '/') + (slug === 'home' || !slug ? '' : slug); }
+  window.QPageUrl = pageUrl;
+  (function langRedirect() {
+    if (!page || !onWeb) return;
+    var q = new URLSearchParams(location.search).get('lang'), saved = null;
+    if (q === 'ar' || q === 'en') { try { localStorage.setItem('qunab-lang', q); } catch (e) {} }
+    try { saved = localStorage.getItem('qunab-lang'); } catch (e) {}
+    var want = q || null;
+    // Only English pages auto-switch (saved choice, or an Arabic phone/browser on first visit).
+    if (!want && lang === 'en') want = saved || ((navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : null);
+    if (want && want !== lang) location.replace(pageUrl(page, want) + location.hash);
+  })();
   function t(key, en) { return lang === 'ar' && AR[key] ? AR[key] : en; }
   window.QT = t;
 
   /* ---------- header & footer ---------- */
   var NAV = [
-    ['index.html', 'nav.home', 'Home', 'home'],
-    ['templates.html', 'nav.templates', 'Templates', 'templates'],
-    ['services.html', 'nav.services', 'Services', 'services'],
-    ['pricing.html', 'nav.pricing', 'Pricing', 'pricing'],
-    ['portfolio.html', 'nav.portfolio', 'Portfolio', 'portfolio'],
-    ['about.html', 'nav.about', 'About', 'about'],
-    ['contact.html', 'nav.contact', 'Contact', 'contact']
+    ['home', 'nav.home', 'Home'],
+    ['templates', 'nav.templates', 'Templates'],
+    ['services', 'nav.services', 'Services'],
+    ['pricing', 'nav.pricing', 'Pricing'],
+    ['portfolio', 'nav.portfolio', 'Portfolio'],
+    ['about', 'nav.about', 'About'],
+    ['contact', 'nav.contact', 'Contact']
   ];
+  function href(slug) { return pageUrl(slug, lang); }
   var logoSvg =
     '<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E0"/><stop offset="1" stop-color="#5B43B5"/></linearGradient></defs>' +
     '<rect width="40" height="40" rx="12" fill="#17213A"/><circle cx="19" cy="19" r="9.5" fill="none" stroke="url(#lg)" stroke-width="4.2"/>' +
     '<path d="M23 23l7.5 7.5" stroke="#D6B77A" stroke-width="4.2" stroke-linecap="round"/><circle cx="30.5" cy="9.5" r="2.4" fill="#D6B77A"/></svg>';
   function logo() {
-    return '<a class="logo" href="' + base + 'index.html" aria-label="QuNab Digital home">' + logoSvg + '<span>QuNab<small>Digital</small></span></a>';
+    return '<a class="logo" href="' + href('home') + '" aria-label="QuNab Digital home">' + logoSvg + '<span>QuNab<small>Digital</small></span></a>';
   }
   function waUrl(msg) {
     return 'https://wa.me/' + (C.whatsapp || '') + (msg ? '?text=' + encodeURIComponent(msg) : '');
@@ -44,22 +54,24 @@
     var h = document.getElementById('site-header');
     if (!h) return;
     var links = NAV.map(function (n) {
-      return '<a href="' + base + n[0] + '"' + (page === n[3] ? ' class="active"' : '') + '>' + t(n[1], n[2]) + '</a>';
+      return '<a href="' + href(n[0]) + '"' + (page === n[0] ? ' class="active"' : '') + '>' + t(n[1], n[2]) + '</a>';
     }).join('');
-    var other = lang === 'ar' ? 'English' : '<span class="ar-font">العربية</span>';
+    var to = lang === 'ar' ? 'en' : 'ar';
+    var other = lang === 'ar' ? 'English' : '<span class="ar-font" lang="ar">العربية</span>';
     h.className = 'site-header';
     h.innerHTML =
       '<div class="wrap nav">' + logo() +
       '<nav class="nav-links" aria-label="Main">' + links + '</nav>' +
       '<div class="nav-actions">' +
-      '<button class="lang-btn" type="button" data-lang-toggle aria-label="Change language">' + QIcon('globe', 17) + other + '</button>' +
+      '<a class="lang-btn" href="' + pageUrl(page || 'home', to) + '" hreflang="' + to + '" data-lang-to="' + to + '" aria-label="' + (to === 'ar' ? 'Arabic' : 'English') + '">' + QIcon('globe', 17) + other + '</a>' +
       '<a class="btn btn-primary btn-sm" href="' + waUrl(defaultMsg()) + '" target="_blank" rel="noopener">' + t('cta.preview', 'Free preview') + '</a>' +
       '<button class="menu-btn" type="button" aria-label="Menu" data-menu>' + QIcon('menu', 22) + '</button>' +
       '</div></div>' +
       '<div class="mobile-nav" id="mobile-nav">' + links +
       '<a class="btn btn-wa btn-block" href="' + waUrl(defaultMsg()) + '" target="_blank" rel="noopener">' + QIcon('wa', 19) + t('cta.waUs', 'Message us on WhatsApp') + '</a></div>';
     h.querySelector('[data-menu]').addEventListener('click', function () {
-      document.getElementById('mobile-nav').classList.toggle('open');
+      var open = document.getElementById('mobile-nav').classList.toggle('open');
+      document.body.classList.toggle('nav-open', open);
     });
     window.addEventListener('scroll', function () { h.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
   }
@@ -68,18 +80,19 @@
     var f = document.getElementById('site-footer');
     if (!f) return;
     var social = '';
-    if (C.instagram) social += '<li><a href="' + C.instagram + '" target="_blank" rel="noopener">Instagram</a></li>';
-    if (C.facebook) social += '<li><a href="' + C.facebook + '" target="_blank" rel="noopener">Facebook</a></li>';
+    if (C.instagram) social += '<li><a href="' + C.instagram + '" target="_blank" rel="noopener me">Instagram</a></li>';
+    if (C.facebook) social += '<li><a href="' + C.facebook + '" target="_blank" rel="noopener me">Facebook</a></li>';
     f.className = 'site-footer';
     f.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
       '<div>' + logo() + '<p class="foot-tag">' + (C.tagline || '') + '</p><p style="max-width:320px;font-size:15px">' +
       t('foot.about', 'Websites for small businesses — restaurants, food trucks, salons, bakeries, contractors, coaches and shops. In English and Arabic.') + '</p></div>' +
       '<div><h4>' + t('foot.site', 'Website') + '</h4><ul>' +
-      NAV.slice(0, 4).map(function (n) { return '<li><a href="' + base + n[0] + '">' + t(n[1], n[2]) + '</a></li>'; }).join('') + '</ul></div>' +
+      NAV.slice(0, 4).map(function (n) { return '<li><a href="' + href(n[0]) + '">' + t(n[1], n[2]) + '</a></li>'; }).join('') + '</ul></div>' +
       '<div><h4>' + t('foot.company', 'Studio') + '</h4><ul>' +
-      NAV.slice(4).map(function (n) { return '<li><a href="' + base + n[0] + '">' + t(n[1], n[2]) + '</a></li>'; }).join('') +
-      '<li><a href="' + base + 'services.html#email-templates">' + t('nav.emails', 'Email templates') + '</a></li></ul></div>' +
+      NAV.slice(4).map(function (n) { return '<li><a href="' + href(n[0]) + '">' + t(n[1], n[2]) + '</a></li>'; }).join('') +
+      '<li><a href="' + href('services') + '#email-templates">' + t('nav.emails', 'Email templates') + '</a></li>' +
+      '<li><a href="' + href('privacy') + '">' + t('foot.privacy', 'Privacy policy') + '</a></li></ul></div>' +
       '<div><h4>' + t('foot.talk', 'Talk to us') + '</h4><ul>' +
       '<li><a href="' + waUrl(defaultMsg()) + '" target="_blank" rel="noopener">WhatsApp</a></li>' +
       '<li><a href="mailto:' + C.email + '">' + C.email + '</a></li>' + social +
@@ -91,14 +104,13 @@
     wa.className = 'wa-float';
     wa.href = waUrl(defaultMsg());
     wa.target = '_blank'; wa.rel = 'noopener';
-    wa.setAttribute('aria-label', 'WhatsApp');
+    wa.setAttribute('aria-label', t('cta.waUs', 'Message us on WhatsApp'));
     wa.innerHTML = QIcon('wa', 28);
     document.body.appendChild(wa);
   }
 
   /* ---------- apply language to page ---------- */
   function applyLang() {
-    root.lang = lang;
     root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
@@ -125,16 +137,13 @@
     // keep ?lang on template demo links so demos open in the same language as the site
     buildHeader(); buildFooter();
     QIconsHydrate();
-    renderPricing(); renderPortfolio(); renderTeam();
+    renderPricing(); renderPortfolio(); renderRecent(); renderTestimonials(); renderTeam();
   }
 
+  // remember the visitor's language choice when they press the language button
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-lang-toggle]');
-    if (!b) return;
-    lang = lang === 'ar' ? 'en' : 'ar';
-    try { localStorage.setItem('qunab-lang', lang); } catch (err) {}
-    var old = document.querySelector('.wa-float'); if (old) old.remove();
-    applyLang();
+    var b = e.target.closest('[data-lang-to]');
+    if (b) { try { localStorage.setItem('qunab-lang', b.getAttribute('data-lang-to')); } catch (err) {} }
   });
 
   /* ---------- pricing ---------- */
@@ -162,32 +171,59 @@
   });
 
   /* ---------- portfolio (from config) ---------- */
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pfCard(p, i) {
+    var ar = lang === 'ar';
+    var top = p.image ? '<span class="pf-img"><img src="' + base + p.image + '" alt="' + esc(p.title) + ' website" loading="lazy"></span>'
+                      : '<div class="ic-box">' + QIcon(p.icon || 'layout', 24) + '</div>';
+    var btn = p.link
+      ? '<span class="btn btn-ghost btn-sm pf-btn">' + t('pf.visit', 'Visit website') + QIcon('arrow', 16, 'flip') + '</span>'
+      : '<span class="btn btn-ghost btn-sm pf-btn">' + QIcon('eye', 16) + t('pf.view', 'View screenshot') + '</span>';
+    var open = p.link ? '<a class="card pf reveal in has-img pf-link" href="' + p.link + '" target="_blank" rel="noopener">'
+                      : '<a class="card pf reveal in has-img pf-link" href="#" data-pf="' + i + '">';
+    return open + top +
+      '<span class="kind">' + esc(ar ? p.kindAr || p.kind : p.kind) + '</span><h3>' + esc(ar ? p.titleAr || p.title : p.title) + '</h3>' +
+      '<p>' + esc(ar ? p.textAr || p.text : p.text) + '</p><div class="tags">' + (p.tags || []).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' +
+      btn + '</a>';
+  }
   function renderPortfolio() {
     var box = document.getElementById('portfolio-list'); if (!box) return;
     var items = (C.portfolio || []).filter(function (p) { return p.show; });
-    box.innerHTML = items.map(function (p, i) {
-      var ar = lang === 'ar';
-      var top = p.image ? '<span class="pf-img"><img src="' + base + p.image + '" alt="' + p.title + ' website" loading="lazy"></span>'
-                        : '<div class="ic-box">' + QIcon(p.icon || 'layout', 24) + '</div>';
-      var btn = p.link
-        ? '<span class="btn btn-ghost btn-sm pf-btn">' + t('pf.visit', 'Visit website') + QIcon('arrow', 16, 'flip') + '</span>'
-        : '<span class="btn btn-ghost btn-sm pf-btn">' + QIcon('eye', 16) + t('pf.view', 'View screenshot') + '</span>';
-      var open = p.link ? '<a class="card pf reveal in has-img pf-link" href="' + p.link + '" target="_blank" rel="noopener">'
-                        : '<a class="card pf reveal in has-img pf-link" href="#" data-pf="' + i + '">';
-      return open + top +
-        '<span class="kind">' + (ar ? p.kindAr || p.kind : p.kind) + '</span><h3>' + (ar ? p.titleAr || p.title : p.title) + '</h3>' +
-        '<p>' + (ar ? p.textAr || p.text : p.text) + '</p><div class="tags">' + (p.tags || []).map(function (x) { return '<span class="tag">' + x + '</span>'; }).join('') + '</div>' +
-        btn + '</a>';
-    }).join('');
+    box.innerHTML = items.map(pfCard).join('');
     box.onclick = function (e) {
       var a = e.target.closest('[data-pf]'); if (!a) return;
       e.preventDefault();
       var p = items[+a.getAttribute('data-pf')];
       var lb = document.createElement('div'); lb.className = 'lightbox';
-      lb.innerHTML = '<div class="lb-in"><button class="lb-x" aria-label="Close">' + QIcon('x', 20) + '</button><img src="' + base + p.image + '" alt=""><p>' + (lang === 'ar' ? (p.titleAr || p.title) : p.title) + ' · ' + t('pf.soon', 'Live link coming soon') + '</p></div>';
+      lb.innerHTML = '<div class="lb-in"><button class="lb-x" aria-label="Close">' + QIcon('x', 20) + '</button><img src="' + base + p.image + '" alt=""><p>' + esc(lang === 'ar' ? (p.titleAr || p.title) : p.title) + ' · ' + t('pf.soon', 'Live link coming soon') + '</p></div>';
       lb.addEventListener('click', function (ev) { if (ev.target === lb || ev.target.closest('.lb-x')) lb.remove(); });
       document.body.appendChild(lb);
     };
+  }
+
+  /* ---------- home: recent work (only real, live websites from config) ---------- */
+  function renderRecent() {
+    var box = document.getElementById('recent-list'); if (!box) return;
+    var items = (C.portfolio || []).filter(function (p) { return p.show && p.link; }).slice(0, 3);
+    var sec = box.closest('section');
+    if (!items.length) { if (sec) sec.hidden = true; return; }
+    box.className = 'grid ' + (items.length === 3 ? 'g-3' : 'g-2') + ' recent-grid';
+    box.innerHTML = items.map(pfCard).join('');
+  }
+
+  /* ---------- home: testimonials (REAL quotes only, from config) ---------- */
+  function renderTestimonials() {
+    var box = document.getElementById('testimonial-list'); if (!box) return;
+    var sec = box.closest('section');
+    var items = (C.testimonials || []).filter(function (x) { return x && x.show !== false && (x.quote || x.quoteAr); });
+    if (!items.length) { if (sec) sec.hidden = true; return; }
+    if (sec) sec.hidden = false;
+    box.className = 'grid ' + (items.length >= 3 ? 'g-3' : items.length === 2 ? 'g-2' : 'g-1') + ' quotes';
+    box.innerHTML = items.map(function (x) {
+      var q = lang === 'ar' ? (x.quoteAr || x.quote) : (x.quote || x.quoteAr);
+      return '<figure class="card quote reveal in"><blockquote>“' + esc(q) + '”</blockquote><figcaption><b>' + esc(x.name) + '</b>' +
+        (x.business ? '<span>' + esc(x.business) + '</span>' : '') + '</figcaption></figure>';
+    }).join('');
   }
 
   /* ---------- team names (optional) ---------- */
@@ -218,7 +254,7 @@
     function upd() {
       var n = input.value.trim() || 'Your Business';
       out.textContent = n;
-      go.href = base + 'templates/food-truck/index.html?name=' + encodeURIComponent(n) + '&p=' + encodeURIComponent(color) + '&try=1';
+      go.href = '/templates/food-truck/?name=' + encodeURIComponent(n) + '&p=' + encodeURIComponent(color) + '&try=1';
     }
     input.addEventListener('input', upd);
     document.querySelectorAll('.swatch').forEach(function (s) {
@@ -242,6 +278,7 @@
         var v = (d.get(k[0]) || '').toString().trim();
         if (v) lines.push(k[1] + ': ' + v);
       });
+      if (window.QTrack) window.QTrack('whatsapp_click', { button: 'contact_form' });
       window.open(waUrl(lines.join('\n')), '_blank', 'noopener');
     });
   }

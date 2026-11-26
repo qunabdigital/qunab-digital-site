@@ -102,7 +102,7 @@
       return '<div class="ribbon"><span>' + (lang === 'ar' ? 'معاينة مجانية مصممة لـ ' : 'Free website preview made for ') + '<b>' + esc(CFG.name) + '</b> ' + (lang === 'ar' ? 'من QuNab Digital. القائمة والأسعار تجريبية.' : 'by QuNab Digital. Menu & prices are samples.') + '</span></div>';
     }
     if (!DEMO || EMBED) return '';
-    var home = CFG.qunabHome || '../../templates.html';
+    var home = CFG.qunabHome || '/templates';
     return '<div class="ribbon"><span>' + T.ribbon + ' <b>QuNab Digital</b>. ' + T.ribbon2 + '</span><a href="' + home + '">' + T.back + '</a></div>';
   };
   R.header = function () {

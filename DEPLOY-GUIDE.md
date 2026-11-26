@@ -46,3 +46,14 @@ Yeh poori website sirf HTML/CSS/JS hai. Isay chalane ke liye Lovable ke credits 
 - Demos mein naam, menu aur prices namoone ke hain, aur site par yeh likha hua hai.
 - Rating sirf client ki asli Google rating ho to lagayein, warna `rating: null`.
 - Kisi ki photo bina ijazat ke na lagayein.
+
+## 7. Nayi settings (assets/config.js)
+- `pricing`: USD aur SAR yahan badlein. Home page aur Pricing page dono yahin se parhte hain.
+- `testimonials`: sirf ASLI client ki baat. Jab tak list khaali hai, "What clients say" hissa chhupa rehta hai.
+- `analyticsId`: Google Analytics ka "G-..." ID. Khaali ho to analytics load nahi hota. WhatsApp clicks ka event naam `whatsapp_click` hai.
+- `instagram`, `facebook`: link daalte hi footer mein khud aa jate hain.
+
+## 8. Arabic pages (/ar/)
+`ar/` folder ke pages khud bante hain (English page + `assets/i18n-ar.js` se).
+English text ya Arabic text badlein to Claude se kahein "Arabic pages dobara build kar do".
+Script: project files mein `qunab-digital/tools/build-ar.js` (`node build-ar.js <site folder>`).

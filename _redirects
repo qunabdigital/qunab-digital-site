@@ -1,0 +1,17 @@
+# QuNab Digital — Netlify redirects
+# Old ".html" addresses go to the clean address (301 = permanent, good for Google).
+# The "!" makes the rule work even though the .html file exists.
+/templates.html      /templates      301!
+/services.html       /services       301!
+/pricing.html        /pricing        301!
+/portfolio.html      /portfolio      301!
+/about.html          /about          301!
+/contact.html        /contact        301!
+/privacy.html        /privacy        301!
+/ar/templates.html   /ar/templates   301!
+/ar/services.html    /ar/services    301!
+/ar/pricing.html     /ar/pricing     301!
+/ar/portfolio.html   /ar/portfolio   301!
+/ar/about.html       /ar/about       301!
+/ar/contact.html     /ar/contact     301!
+/ar/privacy.html     /ar/privacy     301!
