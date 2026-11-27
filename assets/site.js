@@ -37,10 +37,8 @@
     ['contact', 'nav.contact', 'Contact']
   ];
   function href(slug) { return pageUrl(slug, lang); }
-  var logoSvg =
-    '<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E0"/><stop offset="1" stop-color="#5B43B5"/></linearGradient></defs>' +
-    '<rect width="40" height="40" rx="12" fill="#17213A"/><circle cx="19" cy="19" r="9.5" fill="none" stroke="url(#lg)" stroke-width="4.2"/>' +
-    '<path d="M23 23l7.5 7.5" stroke="#D6B77A" stroke-width="4.2" stroke-linecap="round"/><circle cx="30.5" cy="9.5" r="2.4" fill="#D6B77A"/></svg>';
+  var logoBase = (function(){ var sc=document.querySelector('script[src*="site.js"]'); return sc ? sc.getAttribute('src').replace(/site\.js.*$/, '') : '/assets/'; })();
+  var logoSvg = '<img class="logo-mark" src="' + logoBase + 'logo-mark.png" width="38" height="38" alt="" aria-hidden="true">';
   function logo() {
     return '<a class="logo" href="' + href('home') + '" aria-label="QuNab Digital home">' + logoSvg + '<span>QuNab<small>Digital</small></span></a>';
   }
