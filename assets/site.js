@@ -84,7 +84,7 @@
     f.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
       '<div>' + logo() + '<p class="foot-tag">' + (C.tagline || '') + '</p><p style="max-width:320px;font-size:15px">' +
-      t('foot.about', 'Websites for small businesses — restaurants, food trucks, salons, bakeries, contractors, coaches and shops. In English and Arabic.') + '</p></div>' +
+      t('foot.about', 'Websites for any business or creative — restaurants, salons, shops, contractors, coaches, artists and more. In English and Arabic.') + '</p></div>' +
       '<div><h4>' + t('foot.site', 'Website') + '</h4><ul>' +
       NAV.slice(0, 4).map(function (n) { return '<li><a href="' + href(n[0]) + '">' + t(n[1], n[2]) + '</a></li>'; }).join('') + '</ul></div>' +
       '<div><h4>' + t('foot.company', 'Studio') + '</h4><ul>' +
