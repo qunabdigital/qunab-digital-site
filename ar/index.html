@@ -22,8 +22,8 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Tajawal:wght@400;500;700&amp;family=Cairo:wght@600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=20261126dL">
-<link rel="stylesheet" href="../assets/hero-orbit.css?v=20261126d">
+<link rel="stylesheet" href="../assets/site.css?v=20261128a">
+<link rel="stylesheet" href="../assets/hero-orbit.css?v=20261128a">
 </head>
 <body>
 <header id="site-header"></header>
@@ -47,7 +47,7 @@
     <i class="sheen"></i><i class="dots"></i>
   </div>
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <span class="eyebrow"><i data-icon="sparkles" data-size="15"></i><span data-i18n="home.eyebrow">مواقع إلكترونية للأعمال الصغيرة</span></span>
       <h1 data-i18n="home.h1">تخيّل. اصنع. <span class="grad-text">انطلق.</span></h1>
       <p class="lead" data-i18n="home.lead">نصمم مواقع سريعة وجميلة لأي نشاط تجاري أو موهبة: المطاعم والصالونات والمخابز والمقاولين والمدربين والفنانين والخطاطين وغيرهم — بالعربية والإنجليزية. شاهد معاينة مجانية لموقعك قبل أن تدفع أي شيء.</p>
@@ -100,6 +100,16 @@
   </div>
 </section>
 
+<!-- MOVING STRIP (items can later be swapped for real client logos: put an <img> inside .mq-item) -->
+<div class="marquee" aria-label="ما نقدمه" data-i18n-aria="mq.label">
+  <div class="mq-track">
+    <ul class="mq-set">
+      <li class="mq-item" data-i18n="mq.1">مطاعم</li><li class="mq-item" data-i18n="mq.2">صالونات</li><li class="mq-item" data-i18n="mq.3">عربات طعام</li><li class="mq-item" data-i18n="mq.4">عيادات</li>
+      <li class="mq-item" data-i18n="mq.5">عربي وإنجليزي</li><li class="mq-item" data-i18n="mq.6">معاينة مجانية</li><li class="mq-item" data-i18n="mq.7">جاهز لواتساب</li><li class="mq-item" data-i18n="mq.8">مناسب للجوال</li>
+    </ul>
+  </div>
+</div>
+
 <!-- WHAT WE BUILD -->
 <section class="section-tight" id="what">
   <div class="wrap">
@@ -128,7 +138,8 @@
       <h2 data-i18n="feat.h2">افتح موقعاً حقيقياً وضع اسمك عليه.</h2>
       <p data-i18n="feat.p">هذه مواقع تعمل فعلاً وليست صوراً. افتح أي قالب على جوالك واضغط «جرّب باسمك».</p>
     </div>
-    <div class="grid g-3">
+    <div class="showcase" id="showcase" aria-roledescription="carousel" aria-label="قوالب المواقع" data-i18n-aria="sc.label">
+    <div class="grid g-3 sc-fallback">
       <article class="card tpl-card reveal">
         <a class="tpl-thumb" href="/templates/food-truck/"><img src="../assets/thumbs/food-truck.jpg" alt="Food truck website template" loading="lazy"><span class="tpl-badge"><i data-icon="truck" data-size="14"></i><span data-i18n="cat.food">طعام</span></span></a>
         <div class="tpl-body"><h3 data-i18n="tpl.food">عربة طعام ومطعم</h3><p data-i18n="tpl.foodP">قائمة بتبويبات، ساعات العمل، الموقع وطلبات واتساب.</p>
@@ -144,6 +155,7 @@
         <div class="tpl-body"><h3 data-i18n="tpl.trade">مقاول وورشة</h3><p data-i18n="tpl.tradeP">الخدمات والمشاريع وطلب عرض سعر مجاني.</p>
           <div class="tpl-actions"><a class="btn btn-ghost btn-sm" href="/templates/contractor/" data-i18n="btn.demo">عرض حي</a><a class="btn btn-primary btn-sm" href="/templates/contractor/?try=1" data-i18n="btn.try">جرّب باسمك</a></div></div>
       </article>
+    </div>
     </div>
     <div class="center mt-40"><a class="btn btn-dark" href="/ar/templates"><span data-i18n="btn.allTemplates">شاهد القوالب الستة</span><i data-icon="arrow" data-size="18" class="flip"></i></a></div>
   </div>
@@ -318,9 +330,9 @@
 </main>
 
 <footer id="site-footer"></footer>
-<script src="../assets/config.js?v=20261126d"></script>
-<script src="../assets/analytics.js?v=20261126d"></script>
-<script src="../assets/icons.js?v=20261126d"></script>
+<script src="../assets/config.js?v=20261128a"></script>
+<script src="../assets/analytics.js?v=20261128a"></script>
+<script src="../assets/icons.js?v=20261128a"></script>
 <script src="../assets/i18n-ar.js?v=20261127niche"></script>
 <script src="../assets/site.js?v=20261127logo"></script>
 
