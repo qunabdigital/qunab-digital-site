@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports Booking | Cricket Nets, Padel &amp; Football</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#07150f;--deep:#0c2a1d;--turf:#13402b;--lime:#c6f432;--lime2:#9fd61a;--ink:#0f1f17;--mute:#5d6f65;--line:#e1e9e4;--soft:#f3f7f4;--wa:#25d366;--busy:#e9eeeb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden}
+[dir=rtl] body,[dir=rtl] button,[dir=rtl] input{font-family:"Tajawal",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1140px;margin:auto;padding:0 18px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(7,21,15,.88);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{flex:none;width:40px;height:40px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:var(--night)}
+.mark svg{width:24px;height:24px}
+.bname{font-weight:800;font-size:16px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsub{font-size:11px;color:#a9c2b4;font-weight:600}
+nav.desk{display:flex;gap:26px;font-weight:600;font-size:14px;color:#d5e4db}
+nav.desk a:hover{color:var(--lime)}
+.acts{display:flex;align-items:center;gap:8px;flex:none}
+.lang{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px}
+.bookbtn{background:var(--lime);color:var(--night);border-radius:999px;padding:8px 15px;font-weight:800;font-size:13px}
+@media(max-width:860px){nav.desk{display:none}}
+/* hero */
+.hero{position:relative;background:radial-gradient(900px 480px at 85% 0,#1f6b45 0,transparent 60%),linear-gradient(180deg,var(--night),var(--deep));color:#fff;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hgrid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:64px 18px 84px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr;padding-top:34px;padding-bottom:60px;gap:34px}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(198,244,50,.12);border:1px solid rgba(198,244,50,.35);color:var(--lime);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(198,244,50,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(198,244,50,0)}100%{box-shadow:0 0 0 0 rgba(198,244,50,0)}}
+h1{font-size:clamp(34px,5.6vw,60px);line-height:1.05;font-weight:800;margin:16px 0 14px;letter-spacing:-.02em}
+[dir=rtl] h1{letter-spacing:0;line-height:1.2}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{font-size:17px;color:#c5d8cd;max-width:520px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:14px;padding:14px 22px;font-weight:800;font-size:15px;transition:.2s}
+.btn.lime{background:var(--lime);color:var(--night);box-shadow:0 12px 30px rgba(198,244,50,.25)}
+.btn.ghost{border:1px solid rgba(255,255,255,.25);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:30px}
+.stats b{display:block;font-size:24px;color:#fff}
+.stats span{font-size:13px;color:#a9c2b4;font-weight:600}
+/* hero art: court card */
+.art{position:relative;max-width:430px;width:100%;justify-self:center}
+.court{position:relative;aspect-ratio:4/5;border-radius:26px;background:linear-gradient(160deg,#1d7a4c,#0f4d30);box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden}
+.court:before{content:"";position:absolute;inset:22px;border:3px solid rgba(255,255,255,.55);border-radius:6px}
+.court:after{content:"";position:absolute;left:22px;right:22px;top:50%;border-top:3px solid rgba(255,255,255,.55)}
+.pitch{position:absolute;left:50%;top:18%;bottom:18%;width:22%;transform:translateX(-50%);background:linear-gradient(180deg,#d9c48f,#c4ab70);border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.stump{position:absolute;left:50%;width:30px;height:6px;transform:translateX(-50%);display:flex;justify-content:space-between}
+.stump i{width:5px;height:22px;background:#fff;border-radius:2px;margin-top:-16px}
+.stump.t{top:20%}.stump.b{bottom:calc(20% + 16px)}
+.ball{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b5b,#b3121f);box-shadow:0 6px 12px rgba(0,0,0,.35);left:50%;top:24%;animation:bowl 3.2s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes bowl{0%{transform:translate(-50%,0) scale(.8)}55%{transform:translate(-20%,180px) scale(1.1)}100%{transform:translate(-50%,300px) scale(.9);opacity:.2}}
+.net{position:absolute;inset:0;background-image:linear-gradient(45deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(-45deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:18px 18px}
+.float{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 16px 36px rgba(0,0,0,.3);font-size:13px;font-weight:700;display:flex;gap:10px;align-items:center}
+.float i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);font-size:17px}
+.float small{display:block;color:var(--mute);font-weight:600;font-size:11.5px}
+.f1{left:-16px;bottom:44px;animation:bob 4s ease-in-out infinite}
+.f2{right:-12px;top:34px;animation:bob 4s ease-in-out 1.6s infinite}
+[dir=rtl] .f1{left:auto;right:-16px}[dir=rtl] .f2{right:auto;left:-12px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:480px){.f1{left:-4px}.f2{right:-4px}[dir=rtl] .f1{right:-4px}[dir=rtl] .f2{left:-4px}}
+/* sections */
+section{padding:80px 0}
+.kick{color:var(--lime2);font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+[dir=rtl] .kick{letter-spacing:0}
+h2{font-size:clamp(28px,3.8vw,42px);line-height:1.12;margin:8px 0 10px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mute);max-width:620px}
+/* sport tabs */
+.tabs{display:flex;gap:8px;margin-top:30px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14.5px;background:#fff;transition:.2s}
+.tab.on{background:var(--night);color:#fff;border-color:var(--night)}
+.tab span{font-size:18px}
+.courts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:860px){.courts{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.courts{grid-template-columns:1fr}}
+.ccard{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;transition:.25s;animation:fadeup .45s ease both}
+.ccard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(12,42,29,.12)}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cimg{height:130px;position:relative;display:grid;place-items:center;font-size:46px}
+.cimg .tag{position:absolute;top:12px;left:12px;background:rgba(7,21,15,.75);color:#fff;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700}
+[dir=rtl] .cimg .tag{left:auto;right:12px}
+.cbody{padding:18px}
+.cbody h3{font-size:17.5px}
+.cbody p{font-size:14px;color:var(--mute);margin:4px 0 12px}
+.feats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.feats span{background:var(--soft);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:#33473c}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price b{font-size:20px}.price small{color:var(--mute);font-size:12.5px;font-weight:600}
+.pick{background:var(--lime);color:var(--night);border-radius:12px;padding:10px 15px;font-weight:800;font-size:14px}
+/* booking */
+.book{background:linear-gradient(180deg,var(--soft),#fff)}
+.bgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:34px;align-items:start}
+.bgrid>*{min-width:0}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(12,42,29,.05)}
+.lbl{font-weight:800;font-size:14px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.lbl i{font-style:normal;width:24px;height:24px;border-radius:7px;background:var(--night);color:var(--lime);display:grid;place-items:center;font-size:12px}
+.blk+.blk{margin-top:22px}
+select{width:100%;font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:62px;border:1.5px solid var(--line);border-radius:14px;padding:9px 0;text-align:center;background:#fff;transition:.2s}
+.day small{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.day b{font-size:19px}
+.day.on{background:var(--night);border-color:var(--night);color:#fff}
+.day.on small{color:var(--lime)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:480px){.slots{grid-template-columns:repeat(3,1fr)}}
+.slot{border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;font-weight:700;font-size:13.5px;background:#fff;transition:.15s;direction:ltr}
+.slot:hover:not([disabled]){border-color:var(--lime2)}
+.slot.on{background:var(--lime);border-color:var(--lime);color:var(--night)}
+.slot[disabled]{background:var(--busy);color:#9aaba1;text-decoration:line-through;cursor:not-allowed;border-color:var(--busy)}
+.legend{display:flex;gap:14px;margin-top:10px;font-size:12px;color:var(--mute);font-weight:600}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:#fff;border:1.5px solid var(--line)}
+.legend .l2:before{background:var(--lime);border-color:var(--lime)}
+.legend .l3:before{background:var(--busy);border-color:var(--busy)}
+.dur{display:flex;gap:8px}
+.dur button{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-weight:700;background:#fff}
+.dur button.on{border-color:var(--night);background:var(--night);color:#fff}
+.sum{position:sticky;top:84px;background:var(--night);color:#fff;border-radius:22px;padding:24px;overflow:hidden}
+.sum:after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:rgba(198,244,50,.13)}
+.sum h3{font-size:19px;margin-bottom:14px;position:relative}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-size:14px;position:relative}
+.srow span{color:#a9c2b4}
+.srow b{text-align:end}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 18px;position:relative}
+.total b{font-size:30px;color:var(--lime)}
+.confirm{width:100%;display:flex;justify-content:center;align-items:center;gap:9px;background:var(--wa);color:#fff;border-radius:14px;padding:15px;font-weight:800;font-size:15.5px;position:relative;transition:.2s}
+.confirm[aria-disabled=true]{background:#3b4a42;color:#93a69b;pointer-events:none}
+.note{font-size:12px;color:#a9c2b4;margin-top:12px;position:relative}
+/* facilities */
+.fac{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+@media(max-width:860px){.fac{grid-template-columns:1fr 1fr}}
+.fitem{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}
+.fitem i{font-style:normal;font-size:26px;display:block;margin-bottom:10px}
+.fitem b{display:block;font-size:15.5px}
+.fitem span{font-size:13.5px;color:var(--mute)}
+/* packages */
+.dark{background:linear-gradient(180deg,var(--deep),var(--night));color:#fff}
+.dark .sub{color:#a9c2b4}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media(max-width:860px){.packs{grid-template-columns:1fr}}
+.pack{border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:24px;background:rgba(255,255,255,.04)}
+.pack.hot{border-color:var(--lime);background:rgba(198,244,50,.07)}
+.pack .ptag{display:inline-block;background:var(--lime);color:var(--night);font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.pack h3{font-size:18px}
+.pack .pp{font-size:30px;font-weight:800;margin:8px 0 4px;color:var(--lime)}
+.pack .pp small{font-size:13px;color:#a9c2b4;font-weight:600}
+.pack ul{list-style:none;margin:12px 0 18px;display:grid;gap:8px;font-size:14px;color:#d5e4db}
+.pack li:before{content:"✓";color:var(--lime);font-weight:800;margin-inline-end:8px}
+.pack a{display:block;text-align:center;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:11px;font-weight:800;font-size:14px}
+.pack.hot a{background:var(--lime);color:var(--night);border-color:var(--lime)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{border:1px solid var(--line);border-radius:18px;padding:20px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--lime);color:var(--night);font-weight:800;margin-bottom:12px}
+.step b{display:block}.step span{font-size:13.5px;color:var(--mute)}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.cbox{border:1px solid var(--line);border-radius:22px;padding:26px}
+.cbox.dk{background:var(--night);color:#fff;border:0}
+.row{display:flex;gap:12px;align-items:center;margin:12px 0;font-weight:600}
+.row i{flex:none;font-style:normal;width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hours div:last-child{border:0}
+.map{margin-top:16px;height:150px;border-radius:16px;background:linear-gradient(135deg,#dfe9e3,#c9dccf);position:relative;overflow:hidden}
+.map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%),linear-gradient(transparent 60%,#fff 60%,#fff 64%,transparent 64%);opacity:.8}
+.map:after{content:"📍";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:34px}
+footer{background:var(--night);color:#8fa79a;padding:28px 0 90px;font-size:13.5px;text-align:center}
+.fab{position:fixed;bottom:18px;right:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 28px rgba(37,211,102,.5);animation:pulse 2.2s infinite}
+[dir=rtl] .fab{right:auto;left:18px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--night);color:#fff;border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:700;opacity:0;transition:.3s;z-index:50;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="qn-rib" style="background:#17213A;color:#D9DCEA;font:500 12.5px/1.4 system-ui,sans-serif;padding:8px 14px;text-align:center;position:relative;z-index:60">Free website preview made for <b style="color:#D6B77A" id="rib-name">your sports club</b> by <a href="/" style="color:#fff;text-decoration:underline">QuNab Digital</a> · sample courts, prices &amp; times</div>
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get("video")==="1"){var r=document.getElementById("qn-rib");r&&r.remove();}if(q.get("taps")==="1"){var st=document.createElement("style");st.textContent="@keyframes qtap{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}";document.head.appendChild(st);document.addEventListener("pointerdown",function(e){var d=document.createElement("div");d.style.cssText="position:fixed;z-index:9999;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid rgba(23,33,58,.55);pointer-events:none;animation:qtap .7s ease-out forwards;left:"+e.clientX+"px;top:"+e.clientY+"px";document.body.appendChild(d);setTimeout(function(){d.remove()},750)},true);}})();</script>
+
+<header>
+ <div class="wrap bar">
+  <a href="#home" class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v14M10.5 3v14M14 3v14"/><path d="M5 3h11"/><circle cx="18.5" cy="18.5" r="2.5" fill="currentColor"/></svg></div><div style="min-width:0"><div class="bname" data-name></div><div class="bsub" data-t="brandsub"></div></div></a>
+  <nav class="desk"><a href="#courts" data-t="n1"></a><a href="#booking" data-t="n2"></a><a href="#packages" data-t="n3"></a><a href="#contact" data-t="n4"></a></nav>
+  <div class="acts"><button class="lang" id="lang">العربية</button><a class="bookbtn" href="#booking" data-t="bookNow"></a></div>
+ </div>
+</header>
+
+<section class="hero" id="home" style="padding:0">
+ <div class="wrap hgrid">
+  <div>
+   <div class="pill"><span class="dot"></span><span data-t="pill"></span></div>
+   <h1 data-t="h1"></h1>
+   <p class="lead" data-t="lead"></p>
+   <div class="ctas"><a class="btn lime" href="#booking" data-t="cta1"></a><a class="btn ghost" id="heroWa" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-t="cta2"></span></a></div>
+   <div class="stats"><div><b>3</b><span data-t="s1"></span></div><div><b>6</b><span data-t="s2"></span></div><div><b data-t="s3b"></b><span data-t="s3"></span></div></div>
+  </div>
+  <div class="art">
+   <div class="court"><div class="net"></div><div class="pitch"></div><div class="stump t"><i></i><i></i><i></i></div><div class="stump b"><i></i><i></i><i></i></div><div class="ball"></div></div>
+   <div class="float f1"><i>✅</i><div><span data-t="fl1"></span><small data-t="fl1s"></small></div></div>
+   <div class="float f2"><i>⏱️</i><div><span data-t="fl2"></span><small data-t="fl2s"></small></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="courts">
+ <div class="wrap">
+  <div class="kick reveal" data-t="ck"></div>
+  <h2 class="reveal" data-t="ch"></h2>
+  <p class="sub reveal" data-t="cs"></p>
+  <div class="tabs" id="tabs"></div>
+  <div class="courts" id="courtList"></div>
+ </div>
+</section>
+
+<section class="book" id="booking">
+ <div class="wrap">
+  <div class="kick reveal" data-t="bk"></div>
+  <h2 class="reveal" data-t="bh"></h2>
+  <p class="sub reveal" data-t="bs"></p>
+  <div class="bgrid">
+   <div class="panel">
+    <div class="blk"><div class="lbl"><i>1</i><span data-t="b1"></span></div><select id="courtSel"></select></div>
+    <div class="blk"><div class="lbl"><i>2</i><span data-t="b2"></span></div><div class="days" id="days"></div></div>
+    <div class="blk"><div class="lbl"><i>3</i><span data-t="b3"></span></div><div class="dur" id="dur"></div></div>
+    <div class="blk"><div class="lbl"><i>4</i><span data-t="b4"></span></div><div class="slots" id="slots"></div>
+     <div class="legend"><span data-t="lg1"></span><span class="l2" data-t="lg2"></span><span class="l3" data-t="lg3"></span></div></div>
+   </div>
+   <aside class="sum">
+    <h3 data-t="sumh"></h3>
+    <div class="srow"><span data-t="sc"></span><b id="sCourt">—</b></div>
+    <div class="srow"><span data-t="sd"></span><b id="sDate">—</b></div>
+    <div class="srow"><span data-t="st"></span><b id="sTime">—</b></div>
+    <div class="total"><span data-t="stot"></span><b id="sTotal">—</b></div>
+    <a class="confirm" id="confirm" target="_blank" rel="noopener" aria-disabled="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span id="confirmTxt"></span></a>
+    <p class="note" data-t="snote"></p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="kick reveal" data-t="fk"></div>
+  <h2 class="reveal" data-t="fh"></h2>
+  <div class="fac" id="fac"></div>
+ </div>
+</section>
+
+<section class="dark" id="packages">
+ <div class="wrap">
+  <div class="kick reveal" data-t="pk"></div>
+  <h2 class="reveal" data-t="ph"></h2>
+  <p class="sub reveal" data-t="ps"></p>
+  <div class="packs" id="packs"></div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="kick reveal" data-t="hk"></div>
+  <h2 class="reveal" data-t="hh"></h2>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="book" id="contact">
+ <div class="wrap">
+  <div class="kick reveal" data-t="tk"></div>
+  <h2 class="reveal" data-t="th"></h2>
+  <div class="contact">
+   <div class="cbox dk reveal">
+    <div class="row"><i>📍</i><span data-t="addr"></span></div>
+    <div class="row"><i>📞</i><a id="telLink" style="direction:ltr"></a></div>
+    <div class="row"><i>💬</i><a id="waLink" target="_blank" rel="noopener" data-t="waTxt"></a></div>
+    <div class="map"></div>
+   </div>
+   <div class="cbox reveal" style="background:#fff">
+    <h3 style="margin-bottom:8px" data-t="hrs"></h3>
+    <div class="hours" id="hours"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== CONFIG (change only this block) =====================
+   Name can also come from the link: ?name=Club%20Name&ar=اسم%20النادي&phone=9665xxxxxxx */
+const CONFIG={
+ name:{en:"Smash Arena",ar:"سماش أرينا"},          // sample name
+ city:{en:"Jeddah",ar:"جدة"},
+ phone:"966556929516",                               // WhatsApp / call number (country code, no +)
+ currency:{en:"SAR",ar:"ريال"},
+ open:16, close:24,                                   // booking hours (24h clock), slots are hourly
+ sports:[
+  {id:"cricket",icon:"🏏",en:"Cricket Nets",ar:"شبكات الكريكيت"},
+  {id:"padel",icon:"🎾",en:"Padel",ar:"بادل"},
+  {id:"football",icon:"⚽",en:"Football",ar:"كرة القدم"}],
+ courts:[
+  {sport:"cricket",price:120,bg:"linear-gradient(135deg,#1d7a4c,#0f4d30)",
+   en:["Net 1 · Turf Lane","Full-length synthetic turf lane, ideal for batting practice.",["Bowling machine","Floodlights","Bats & balls"]],
+   ar:["الشبكة 1 · عشب صناعي","ممر كامل الطول من العشب الصناعي، مثالي لتدريب الضرب.",["آلة رمي الكرة","إضاءة ليلية","مضارب وكرات"]]},
+  {sport:"cricket",price:100,bg:"linear-gradient(135deg,#2c8a58,#145c39)",
+   en:["Net 2 · Practice Lane","Lane for bowling and batting sessions with friends.",["Floodlights","Bats & balls"]],
+   ar:["الشبكة 2 · ممر التدريب","ممر للرمي والضرب مع الأصدقاء.",["إضاءة ليلية","مضارب وكرات"]]},
+  {sport:"cricket",price:150,bg:"linear-gradient(135deg,#0f5c3a,#073823)",
+   en:["Net 3 · Coaching Lane","Book together with a coach for juniors or adults.",["Coach available","Video replay","Floodlights"]],
+   ar:["الشبكة 3 · ممر التدريب مع مدرب","احجز مع مدرب للصغار أو الكبار.",["مدرب متاح","إعادة بالفيديو","إضاءة ليلية"]]},
+  {sport:"padel",price:200,bg:"linear-gradient(135deg,#1c6fb8,#0d3f73)",
+   en:["Padel Court A","Panoramic glass court with pro turf.",["Rackets for rent","Floodlights"]],
+   ar:["ملعب بادل A","ملعب زجاجي بانورامي بعشب احترافي.",["تأجير مضارب","إضاءة ليلية"]]},
+  {sport:"padel",price:180,bg:"linear-gradient(135deg,#2a86c9,#14548f)",
+   en:["Padel Court B","Indoor court, cool all year.",["Air-conditioned","Rackets for rent"]],
+   ar:["ملعب بادل B","ملعب داخلي مكيف طوال العام.",["مكيف","تأجير مضارب"]]},
+  {sport:"football",price:300,bg:"linear-gradient(135deg,#3a9a3a,#1d5f1d)",
+   en:["5-a-side Pitch","Fenced pitch for 10 players.",["Bibs & ball","Floodlights","Changing rooms"]],
+   ar:["ملعب خماسي","ملعب مسوّر لعشرة لاعبين.",["صدريات وكرة","إضاءة ليلية","غرف تبديل"]]}],
+ packages:[
+  {en:["Single session","per hour",["Any net or court","Pay at the venue","Free cancellation 6h before"]],ar:["حجز واحد","للساعة",["أي شبكة أو ملعب","الدفع في الموقع","إلغاء مجاني قبل 6 ساعات"]],price:"100+"},
+  {hot:true,en:["Monthly team pack","8 sessions",["Same day & time every week","Priority booking","Save 15%"]],ar:["باقة الفريق الشهرية","8 حجوزات",["نفس اليوم والوقت كل أسبوع","أولوية في الحجز","وفّر 15٪"]],price:"850"},
+  {en:["Junior coaching","per month",["Ages 7–15","2 sessions a week","Certified coach"]],ar:["تدريب الناشئين","شهرياً",["الأعمار 7–15","حصتان أسبوعياً","مدرب معتمد"]],price:"450"}]
+};
+/* =========================================================================== */
+const q=new URLSearchParams(location.search);
+if(q.get("name"))CONFIG.name.en=q.get("name");
+if(q.get("ar"))CONFIG.name.ar=q.get("ar");else if(q.get("name"))CONFIG.name.ar=q.get("name");
+if(q.get("phone"))CONFIG.phone=q.get("phone").replace(/\D/g,"");
+
+const T={
+en:{brandsub:"Cricket · Padel · Football",n1:"Courts",n2:"Book",n3:"Packages",n4:"Contact",bookNow:"Book now",
+pill:"Online booking open · {city}",h1:'Book your net.<br><em>Play tonight.</em>',
+lead:"Cricket nets, padel and football courts in {city}. See free slots, pick your time and confirm on WhatsApp in under a minute.",
+cta1:"See free slots",cta2:"Ask on WhatsApp",s1:"Sports",s2:"Courts & nets",s3b:"Daily",s3:"Open till midnight",
+fl1:"Booked: Net 1",fl1s:"Today · 8:00 PM",fl2:"Under 1 minute",fl2s:"to book a slot",
+ck:"Our courts",ch:"Pick your sport",cs:"Every net and court with its price, so players know exactly what they get.",
+perHour:"/ hour",pick:"Book",
+bk:"Online booking",bh:"Choose a day and time",bs:"Grey slots are already taken. Your booking is sent straight to our WhatsApp.",
+b1:"Court or net",b2:"Day",b3:"How long?",b4:"Start time",hr1:"1 hour",hr2:"2 hours",hr3:"3 hours",
+lg1:"Free",lg2:"Your pick",lg3:"Booked",
+sumh:"Your booking",sc:"Court",sd:"Day",st:"Time",stot:"Total",confirmOn:"Confirm on WhatsApp",confirmOff:"Pick a time first",
+snote:"No payment now. Pay at the venue, or online once the real site is live.",
+waMsg:"Hi {name}, I'd like to book:\n• {court}\n• {day}\n• {time} ({hrs})\nTotal: {total}\nMy name: ",
+toast:"Slot selected ✓",
+fk:"Facilities",fh:"Everything for a great session",
+fac:[["💡","Floodlights","Play late in cool evening air."],["🅿️","Free parking","Right next to the courts."],["🚿","Changing rooms","Showers and lockers."],["🥤","Snacks & drinks","Water, juice and snacks."]],
+pk:"Packages",ph:"Play more, pay less",ps:"Sample packages. The real ones are set by the club.",
+hk:"How it works",hh:"Booked in 4 taps",
+steps:[["Pick a sport","Cricket nets, padel or football."],["Choose a slot","See which times are free today."],["Confirm","Your booking opens in WhatsApp."],["Play","Show up and enjoy your game."]],
+tk:"Find us",th:"Visit or message us",addr:"{city}, Saudi Arabia (sample address)",waTxt:"Chat on WhatsApp",hrs:"Opening hours",
+days:[["Saturday – Thursday","4:00 PM – 12:00 AM"],["Friday","2:00 PM – 12:00 AM"]],
+foot:"© 2026 {name} · {city} · Sample courts, prices and times"},
+ar:{brandsub:"كريكيت · بادل · كرة قدم",n1:"الملاعب",n2:"احجز",n3:"الباقات",n4:"تواصل",bookNow:"احجز الآن",
+pill:"الحجز أونلاين متاح · {city}",h1:'احجز شبكتك.<br><em>والعب الليلة.</em>',
+lead:"شبكات كريكيت وملاعب بادل وكرة قدم في {city}. شاهد الأوقات المتاحة، اختر وقتك وأكّد عبر واتساب في أقل من دقيقة.",
+cta1:"الأوقات المتاحة",cta2:"اسأل عبر واتساب",s1:"رياضات",s2:"ملاعب وشبكات",s3b:"يومياً",s3:"حتى منتصف الليل",
+fl1:"تم الحجز: الشبكة 1",fl1s:"اليوم · 8:00 م",fl2:"أقل من دقيقة",fl2s:"لحجز موعد",
+ck:"ملاعبنا",ch:"اختر رياضتك",cs:"كل شبكة وملعب مع سعره، ليعرف اللاعب ما يحصل عليه بالضبط.",
+perHour:"/ ساعة",pick:"احجز",
+bk:"الحجز أونلاين",bh:"اختر اليوم والوقت",bs:"الأوقات الرمادية محجوزة. يصلنا حجزك مباشرة على واتساب.",
+b1:"الملعب أو الشبكة",b2:"اليوم",b3:"المدة",b4:"وقت البدء",hr1:"ساعة",hr2:"ساعتان",hr3:"3 ساعات",
+lg1:"متاح",lg2:"اختيارك",lg3:"محجوز",
+sumh:"حجزك",sc:"الملعب",sd:"اليوم",st:"الوقت",stot:"الإجمالي",confirmOn:"أكّد عبر واتساب",confirmOff:"اختر الوقت أولاً",
+snote:"لا دفع الآن. الدفع في الموقع، أو أونلاين عند إطلاق الموقع الحقيقي.",
+waMsg:"مرحباً {name}، أريد حجز:\n• {court}\n• {day}\n• {time} ({hrs})\nالإجمالي: {total}\nاسمي: ",
+toast:"تم اختيار الوقت ✓",
+fk:"المرافق",fh:"كل ما تحتاجه لحصة رائعة",
+fac:[["💡","إضاءة ليلية","العب في المساء والجو لطيف."],["🅿️","مواقف مجانية","بجوار الملاعب مباشرة."],["🚿","غرف تبديل","دُش وخزائن."],["🥤","وجبات ومشروبات","ماء وعصير ووجبات خفيفة."]],
+pk:"الباقات",ph:"العب أكثر وادفع أقل",ps:"باقات للعرض فقط. الباقات الحقيقية يحددها النادي.",
+hk:"طريقة الحجز",hh:"احجز في 4 خطوات",
+steps:[["اختر الرياضة","كريكيت أو بادل أو كرة قدم."],["اختر الوقت","شاهد الأوقات المتاحة اليوم."],["أكّد","يفتح حجزك في واتساب."],["العب","تعال واستمتع بمباراتك."]],
+tk:"موقعنا",th:"زرنا أو راسلنا",addr:"{city}، المملكة العربية السعودية (عنوان تجريبي)",waTxt:"تواصل عبر واتساب",hrs:"ساعات العمل",
+days:[["السبت – الخميس","4:00 م – 12:00 ص"],["الجمعة","2:00 م – 12:00 ص"]],
+foot:"© 2026 {name} · {city} · الملاعب والأسعار والأوقات للعرض فقط"}};
+
+let L="en",sport="cricket",courtIdx=0,dayIdx=0,dur=1,slot=null;
+const $=id=>document.getElementById(id);
+const fill=s=>s.replace(/\{name\}/g,CONFIG.name[L]).replace(/\{city\}/g,CONFIG.city[L]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const wa=msg=>"https://wa.me/"+CONFIG.phone+(msg?"?text="+encodeURIComponent(msg):"");
+const money=n=>L==="ar"?n+" "+CONFIG.currency.ar:CONFIG.currency.en+" "+n;
+function fmtH(h){h=h%24;if(L==="ar"){const p=h<12?"ص":"م";return((h%12)||12)+":00 "+p}return((h%12)||12)+":00 "+(h<12?"AM":"PM")}
+function dayDate(i){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);return d}
+function dayName(i,long){const d=dayDate(i);const loc=L==="ar"?"ar-SA-u-nu-latn-ca-gregory":"en-US";
+ if(i===0&&!long)return L==="ar"?"اليوم":"Today";
+ return d.toLocaleDateString(loc,long?{weekday:"long",day:"numeric",month:"short"}:{weekday:"short"})}
+/* sample "booked" slots: fixed pattern so the page looks real but never changes on reload */
+function busy(c,i,h){return((c*7+i*5+h*3)%5===0)||(i===0&&h<18&&h%2===0)}
+function isFree(h){for(let k=0;k<dur;k++){if(h+k>=CONFIG.close||busy(courtIdx,dayIdx,h+k))return false}return true}
+
+function render(){
+ const d=T[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+ document.title=CONFIG.name[L]+" | "+(L==="ar"?"حجز ملاعب في ":"Sports Booking in ")+CONFIG.city[L];
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=d[e.dataset.t];if(typeof v==="string")e.innerHTML=fill(v)});
+ document.querySelectorAll("[data-name]").forEach(e=>e.textContent=CONFIG.name[L]);
+ $("rib-name")&&($("rib-name").textContent=CONFIG.name.en);
+ $("lang").textContent=L==="en"?"العربية":"English";
+ const hello=L==="ar"?"مرحباً، عندي سؤال عن الحجز":"Hi, I have a question about booking";
+ $("heroWa").href=$("fab").href=$("waLink").href=wa(hello);
+ $("telLink").href="tel:+"+CONFIG.phone;$("telLink").textContent="+"+CONFIG.phone.replace(/^(\d{3})(\d{2})(\d{3})(\d+)/,"$1 $2 $3 $4");
+ $("fac").innerHTML=d.fac.map(([i,b,s])=>`<div class="fitem reveal in"><i>${i}</i><b>${b}</b><span>${s}</span></div>`).join("");
+ $("steps").innerHTML=d.steps.map(([b,s])=>`<div class="step reveal in"><b>${b}</b><span>${s}</span></div>`).join("");
+ $("hours").innerHTML=d.days.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+ $("packs").innerHTML=CONFIG.packages.map(p=>{const [t,u,li]=p[L];return`<div class="pack reveal in ${p.hot?"hot":""}">${p.hot?`<span class="ptag">${L==="ar"?"الأكثر طلباً":"Most popular"}</span>`:""}<h3>${t}</h3><div class="pp">${money(p.price)} <small>${u}</small></div><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul><a href="${wa((L==="ar"?"مرحباً، أريد ":"Hi, I'm interested in ")+t)}" target="_blank" rel="noopener">${L==="ar"?"اسأل عبر واتساب":"Ask on WhatsApp"}</a></div>`}).join("");
+ $("foot").textContent=fill(d.foot);
+ $("dur").innerHTML=[1,2,3].map(n=>`<button data-d="${n}" class="${n===dur?"on":""}">${d["hr"+n]}</button>`).join("");
+ $("dur").querySelectorAll("button").forEach(b=>b.onclick=()=>{dur=+b.dataset.d;if(slot!==null&&!isFree(slot))slot=null;render()});
+ $("courtSel").innerHTML=CONFIG.courts.map((c,i)=>`<option value="${i}" ${i===courtIdx?"selected":""}>${CONFIG.sports.find(s=>s.id===c.sport).icon} ${c[L][0]} · ${money(c.price)}${d.perHour}</option>`).join("");
+ renderTabs();renderDays();renderSlots();
+}
+function renderTabs(){
+ const d=T[L];
+ $("tabs").innerHTML=CONFIG.sports.map(s=>`<button class="tab ${s.id===sport?"on":""}" data-s="${s.id}"><span>${s.icon}</span>${s[L]}</button>`).join("");
+ $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{sport=b.dataset.s;renderTabs()});
+ $("courtList").innerHTML=CONFIG.courts.map((c,i)=>c.sport!==sport?"":`<div class="ccard"><div class="cimg" style="background:${c.bg}"><span class="tag">${CONFIG.sports.find(s=>s.id===c.sport)[L]}</span>${CONFIG.sports.find(s=>s.id===c.sport).icon}</div><div class="cbody"><h3>${c[L][0]}</h3><p>${c[L][1]}</p><div class="feats">${c[L][2].map(f=>`<span>${f}</span>`).join("")}</div><div class="crow"><div class="price"><b>${money(c.price)}</b> <small>${d.perHour}</small></div><button class="pick" data-c="${i}">${d.pick}</button></div></div></div>`).join("");
+ $("courtList").querySelectorAll(".pick").forEach(b=>b.onclick=()=>{courtIdx=+b.dataset.c;slot=null;$("courtSel").value=courtIdx;renderSlots();$("booking").scrollIntoView({behavior:"smooth"})});
+}
+function renderDays(){
+ $("days").innerHTML=[0,1,2,3,4,5,6].map(i=>`<button class="day ${i===dayIdx?"on":""}" data-i="${i}"><small>${dayName(i)}</small><b>${dayDate(i).getDate()}</b></button>`).join("");
+ $("days").querySelectorAll(".day").forEach(b=>b.onclick=()=>{dayIdx=+b.dataset.i;slot=null;renderDays();renderSlots()});
+}
+function renderSlots(){
+ const hrs=[];for(let h=CONFIG.open;h<CONFIG.close;h++)hrs.push(h);
+ $("slots").innerHTML=hrs.map(h=>`<button class="slot ${h===slot?"on":""}" data-h="${h}" ${isFree(h)?"":"disabled"}>${fmtH(h)}</button>`).join("");
+ $("slots").querySelectorAll(".slot:not([disabled])").forEach(b=>b.onclick=()=>{slot=+b.dataset.h;renderSlots();toast(T[L].toast)});
+ summary();
+}
+function summary(){
+ const d=T[L],c=CONFIG.courts[courtIdx];
+ $("sCourt").textContent=c[L][0];$("sDate").textContent=dayName(dayIdx,true);
+ const ok=slot!==null;
+ $("sTime").textContent=ok?fmtH(slot)+" – "+fmtH(slot+dur):"—";
+ $("sTotal").textContent=ok?money(c.price*dur):"—";
+ $("confirm").setAttribute("aria-disabled",ok?"false":"true");
+ $("confirmTxt").textContent=ok?d.confirmOn:d.confirmOff;
+ $("confirm").href=ok?wa(d.waMsg.replace("{name}",CONFIG.name[L]).replace("{court}",c[L][0]).replace("{day}",dayName(dayIdx,true)).replace("{time}",fmtH(slot)+" – "+fmtH(slot+dur)).replace("{hrs}",d["hr"+dur]).replace("{total}",money(c.price*dur))):"#booking";
+}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1300)}
+$("courtSel").onchange=e=>{courtIdx=+e.target.value;sport=CONFIG.courts[courtIdx].sport;slot=null;renderTabs();renderSlots()};
+$("lang").onclick=()=>{L=L==="en"?"ar":"en";render()};
+if(q.get("lang")==="ar")L="ar";
+render();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
