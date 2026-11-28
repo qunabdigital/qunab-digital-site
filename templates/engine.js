@@ -114,7 +114,8 @@
     }
     if (!DEMO || EMBED) return '';
     var home = CFG.qunabHome || '/templates';
-    return '<div class="ribbon"><span>' + T.ribbon + ' <b>QuNab Digital</b>. ' + T.ribbon2 + '</span><a href="' + home + '">' + T.back + '</a></div>';
+    var homeBtn = '<a class="rb-home" href="' + (lang === 'ar' ? '/ar/' : '/') + '"><span class="rb-arr" aria-hidden="true">' + (lang === 'ar' ? '→' : '←') + '</span>' + (lang === 'ar' ? 'الرئيسية QuNab Digital' : 'QuNab Digital home') + '</a>';
+    return '<div class="ribbon">' + homeBtn + '<span>' + T.ribbon + ' <b>QuNab Digital</b>. ' + T.ribbon2 + '</span><a href="' + home + '">' + T.back + '</a></div>';
   };
   R.header = function () {
     var nav = (CFG.nav || []).map(function (n) { return '<a href="#' + n[0] + '">' + esc(n[1]) + '</a>'; }).join('');

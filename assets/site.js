@@ -272,22 +272,43 @@
   function initTryBand() {
     var input = document.getElementById('try-name'); if (!input) return;
     var out = document.getElementById('try-out'), site = document.querySelector('.mini-site'), go = document.getElementById('try-go');
-    var color = '#C2410C';
+    var line = site.querySelector('.ms-top span');
+    var ar = lang === 'ar';
+    /* sample names only: [template, EN name, AR name, EN line, AR line, colour] */
+    var EX = [
+      ['salon', 'Bloom Beauty Studio', 'استوديو بلوم للتجميل', 'Beauty salon · Book on WhatsApp', 'صالون تجميل · احجز عبر واتساب', '#BE185D'],
+      ['contractor', 'Prime Build Contracting', 'برايم للمقاولات', 'Building & repairs · Free quote', 'بناء وصيانة · عرض سعر مجاني', '#D97706'],
+      ['shop', 'Noor Calligraphy', 'نور للخط العربي', 'Handmade art · Order online', 'فن يدوي · اطلب أونلاين', '#4F46E5'],
+      ['bakery', 'Golden Crumb Bakery', 'مخبز الكرمة الذهبية', 'Home bakery · Order on WhatsApp', 'مخبز منزلي · اطلب عبر واتساب', '#B45309'],
+      ['coach', 'Bright Minds Academy', 'أكاديمية العقول المشرقة', 'Classes & tutoring · Book a free call', 'دروس وتدريب · احجز مكالمة مجانية', '#0F766E'],
+      ['food-truck', 'Olive Grill House', 'مشويات الزيتون', 'Fresh food · Call to order', 'أكل طازج · اتصل للطلب', '#C2410C']
+    ];
+    var i = 0, picked = null, timer = null;
+    var eg = ar ? 'مثال: ' : 'e.g. ';
     function upd() {
-      var n = input.value.trim() || 'Your Business';
+      var x = EX[i];
+      var n = input.value.trim() || (ar ? 'اسم نشاطك' : 'Your Business');
       out.textContent = n;
-      go.href = '/templates/food-truck/?name=' + encodeURIComponent(n) + '&p=' + encodeURIComponent(color) + '&try=1';
+      line.textContent = ar ? x[4] : x[3];
+      var color = picked || x[5];
+      site.style.setProperty('--ms', color);
+      var typed = input.value.trim();
+      go.href = '/templates/' + x[0] + '/?' + (typed ? 'name=' + encodeURIComponent(typed) + '&' : '') + 'p=' + encodeURIComponent(color) + '&try=1';
     }
-    input.addEventListener('input', upd);
+    function show(k) { i = k; input.placeholder = eg + (ar ? EX[i][2] : EX[i][1]); upd(); }
+    function stop() { clearInterval(timer); timer = null; }
+    input.addEventListener('input', function () { stop(); upd(); });
+    input.addEventListener('focus', stop);
     document.querySelectorAll('.swatch').forEach(function (s) {
       s.addEventListener('click', function () {
-        color = s.getAttribute('data-c');
-        site.style.setProperty('--ms', color);
+        picked = s.getAttribute('data-c');
         document.querySelectorAll('.swatch').forEach(function (x) { x.classList.toggle('on', x === s); });
         upd();
       });
     });
-    upd();
+    show(0);
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) timer = setInterval(function () { if (!input.value) show((i + 1) % EX.length); }, 3000);
   }
 
   /* ---------- contact form -> WhatsApp ---------- */
@@ -345,6 +366,62 @@
       hc.style.opacity = (1 - k * 0.6).toFixed(3);
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+  }
+
+  /* ---------- hero phone: a different sample website every few seconds ---------- */
+  function initHeroPhone() {
+    var box = document.getElementById('heroPhone');
+    if (!box) return;
+    var ar = lang === 'ar';
+    /* [type, English name, Arabic name, primary, accent, dark] — sample businesses, not real clients */
+    var S = [
+      ['restaurant', 'Olive & Thyme', 'زيتون وزعتر', '#3F6212', '#E9C46A', '#1A2E05'],
+      ['salon', 'Velvet Rose', 'فيلفت روز', '#BE185D', '#F4C9A8', '#2A1622'],
+      ['clinic', 'CarePlus Clinic', 'عيادة كير بلس', '#0E7490', '#7DD3FC', '#0B2530'],
+      ['bakery', 'Sugar & Saffron', 'سكر وزعفران', '#B45309', '#F9C784', '#3B2418'],
+      ['artist', 'Ink & Gold', 'حبر وذهب', '#A16207', '#FDE68A', '#1C1917'],
+      ['contractor', 'Pro Build Works', 'برو بيلد', '#D97706', '#FCD34D', '#0F172A'],
+      ['coach', 'Bright Path Learning', 'طريق النور للتعليم', '#0F766E', '#F2C14E', '#13293D'],
+      ['shop', 'Noor Boutique', 'بوتيك نور', '#4F46E5', '#D6B77A', '#1E1B2E'],
+      ['food', 'Smoky Tandoor', 'سموكي تندور', '#DC2626', '#FBBF24', '#1C1917']
+    ];
+    function url(x) {
+      return '/preview/hero/?t=' + x[0] + '&n=' + encodeURIComponent(ar ? x[2] : x[1]) + '&l=' + (ar ? 'ar' : 'en') +
+        '&p=' + encodeURIComponent(x[3]) + '&a=' + encodeURIComponent(x[4]) + '&d=' + encodeURIComponent(x[5]) + '&embed=1';
+    }
+    function light(h) { /* very light tint of the main colour, same as the templates use */
+      var n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, k = .93;
+      return 'rgb(' + Math.round(r + (255 - r) * k) + ',' + Math.round(g + (255 - g) * k) + ',' + Math.round(b + (255 - b) * k) + ')';
+    }
+    var sw = document.getElementById('heroSw');
+    function swatch(x) { if (!sw) return; var c = [x[3], x[4], x[5], light(x[3])]; [].forEach.call(sw.children, function (el, i) { el.style.background = c[i]; }); }
+    var title = t('hero.phoneT', 'Sample website');
+    var cur = box.querySelector('iframe'), idx = 0;
+    cur.title = title; cur.src = url(S[0]); swatch(S[0]);
+    if (REDUCE) return;
+    var MS = window.innerWidth < 700 ? 5500 : 4500, timer = null, busy = false, visible = true;
+    function next() {
+      if (busy) return;
+      if (!visible || document.hidden) { timer = setTimeout(next, 1000); return; }
+      busy = true;
+      var i = (idx + 1) % S.length, f = document.createElement('iframe');
+      f.title = title; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+      var done = false;
+      function show() {
+        if (done) return; done = true;
+        setTimeout(function () {   /* give fonts a moment, then crossfade */
+          f.classList.add('on'); swatch(S[i]);
+          var old = cur; cur = f; idx = i;
+          setTimeout(function () { old.remove(); busy = false; timer = setTimeout(next, MS); }, 900);
+        }, 350);
+      }
+      f.addEventListener('load', show);
+      setTimeout(show, 6000);
+      f.src = url(S[i]);
+      box.appendChild(f);
+    }
+    timer = setTimeout(next, MS);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(box);
   }
 
   /* ---------- moving strip: copy the list once so the loop has no gap ---------- */
@@ -472,6 +549,7 @@
   applyLang();
   initTryBand();
   initForm();
+  initHeroPhone();
   initMarquee();
   initShowcase();
   initHeroParallax();

@@ -16,6 +16,9 @@ h1,h2,h3{font-family:var(--hf);font-weight:var(--hw);text-transform:var(--ht);le
 .ribbon{background:#17213A;color:#D9DCEA;font-size:12.5px;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:center;text-align:center;flex-wrap:wrap}
 .ribbon b{color:#D6B77A;font-weight:700}
 .ribbon a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.ribbon a.rb-home{display:inline-flex;align-items:center;gap:6px;background:#D6B77A;color:#17213A;text-decoration:none;font-weight:800;padding:5px 13px;border-radius:999px;white-space:nowrap}
+.ribbon a.rb-home:hover{background:#fff}
+.rb-arr{font-size:14px;line-height:1}
 
 /* header */
 .hd{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -271,7 +274,7 @@ html[dir="rtl"] .try{font-family:"Tajawal",sans-serif}
 .tile.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%)}
 .tile.ph b{z-index:1}
 .ribbon a[target]{display:inline-flex;align-items:center;gap:4px;background:#D6B77A;color:#17213A;text-decoration:none;font-weight:800;padding:5px 12px;border-radius:999px}
-@media(max-width:480px){.lsw~.call .ct{display:none}.lsw~.call{padding:10px 12px}.ribbon{font-size:12px;padding:7px 12px;gap:6px}}
+@media(max-width:480px){.ribbon>span{flex-basis:100%;order:3}.lsw~.call .ct{display:none}.lsw~.call{padding:10px 12px}.ribbon{font-size:12px;padding:7px 12px;gap:6px}}
 
 /* =====================================================================
    LOOKS (Preview Maker): classic = default above · bold · elegant
