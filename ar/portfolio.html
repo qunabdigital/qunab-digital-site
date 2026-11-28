@@ -22,7 +22,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Tajawal:wght@400;500;700&amp;family=Cairo:wght@600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=20261128b">
+<link rel="stylesheet" href="../assets/site.css?v=20261128c">
 </head>
 <body>
 <header id="site-header"></header>
@@ -32,6 +32,11 @@
     <span class="eyebrow"><i data-icon="award" data-size="15"></i><span data-i18n="pf.eyebrow">أعمالنا</span></span>
     <h1 data-i18n="pf.h1">أعمالنا</h1>
     <p class="lead" data-i18n="pf.lead">نحن استوديو صغير وجديد. هذه أعمال حقيقية قمنا ببنائها — والقوالب التي نفخر بها.</p>
+    <div class="stats">
+      <div class="stat"><b data-count-from="portfolio">3</b><span data-i18n="pf.sSites">مواقع قمنا ببنائها</span></div>
+      <div class="stat"><b data-count="6">6</b><span data-i18n="pf.sTpl">قوالب جاهزة</span></div>
+      <div class="stat"><b data-count="2">2</b><span data-i18n="pf.sLang">لغتان: العربية والإنجليزية</span></div>
+    </div>
   </div>
 </section>
 
@@ -41,15 +46,35 @@
     <div class="grid g-3" id="portfolio-list"></div>
 
     <h2 class="reveal mt-40" style="font-size:26px;padding-top:24px" data-i18n="pf.tpl">تصاميم القوالب</h2>
-    <div class="grid g-3">
-      <a class="card tpl-card reveal" href="/templates/food-truck/"><span class="tpl-thumb"><img src="../assets/thumbs/food-truck.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.food">عربة طعام ومطعم</h3></div></a>
-      <a class="card tpl-card reveal" href="/templates/salon/"><span class="tpl-thumb"><img src="../assets/thumbs/salon.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.salon">صالون وتجميل</h3></div></a>
-      <a class="card tpl-card reveal" href="/templates/contractor/"><span class="tpl-thumb"><img src="../assets/thumbs/contractor.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.trade">مقاول وورشة</h3></div></a>
-      <a class="card tpl-card reveal" href="/templates/bakery/"><span class="tpl-thumb"><img src="../assets/thumbs/bakery.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.bakery">مخبز منزلي</h3></div></a>
-      <a class="card tpl-card reveal" href="/templates/coach/"><span class="tpl-thumb"><img src="../assets/thumbs/coach.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.coach">مدرب ومعلم ودورات</h3></div></a>
-      <a class="card tpl-card reveal" href="/templates/shop/"><span class="tpl-thumb"><img src="../assets/thumbs/shop.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.shop">متجر إلكتروني</h3></div></a>
+    <p class="xp-hint reveal" data-i18n="pf.tplHint">اضغط على أي تصميم لفتحه، واضغط على الصورة لعرضها بملء الشاشة.</p>
+    <div id="tpl-panels">
+      <div class="grid g-3 xp-fallback">
+        <a class="card tpl-card reveal" href="/templates/food-truck/"><span class="tpl-thumb"><img src="../assets/thumbs/food-truck.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.food">عربة طعام ومطعم</h3></div></a>
+        <a class="card tpl-card reveal" href="/templates/salon/"><span class="tpl-thumb"><img src="../assets/thumbs/salon.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.salon">صالون وتجميل</h3></div></a>
+        <a class="card tpl-card reveal" href="/templates/contractor/"><span class="tpl-thumb"><img src="../assets/thumbs/contractor.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.trade">مقاول وورشة</h3></div></a>
+        <a class="card tpl-card reveal" href="/templates/bakery/"><span class="tpl-thumb"><img src="../assets/thumbs/bakery.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.bakery">مخبز منزلي</h3></div></a>
+        <a class="card tpl-card reveal" href="/templates/coach/"><span class="tpl-thumb"><img src="../assets/thumbs/coach.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.coach">مدرب ومعلم ودورات</h3></div></a>
+        <a class="card tpl-card reveal" href="/templates/shop/"><span class="tpl-thumb"><img src="../assets/thumbs/shop.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.shop">متجر إلكتروني</h3></div></a>
+      </div>
     </div>
     <div class="honest mt-40"><i data-icon="shield" data-size="20"></i><span data-i18n="pf.honest">لا نعرض أعمال العملاء إلا بإذنهم، ولا ننشر تقييمات مزيفة أبداً. تريد أن يكون نشاطك التالي؟ أوائل عملائنا يحصلون على خصم خاص.</span></div>
+  </div>
+</section>
+
+<!-- MOVING CARD STRIP: template cards slide slowly and loop; pauses on hover -->
+<section class="strip-sec" aria-labelledby="strip-h">
+  <div class="wrap"><h2 id="strip-h" class="reveal" style="font-size:26px" data-i18n="pf.strip">اختر تصميماً لتبدأ منه</h2></div>
+  <div class="cstrip">
+    <div class="mq-track">
+      <ul class="mq-set">
+        <li><a class="cs-card" href="/templates/food-truck/"><img src="../assets/thumbs/food-truck.jpg" alt="" loading="lazy"><span data-i18n="tpl.food">عربة طعام ومطعم</span></a></li>
+        <li><a class="cs-card" href="/templates/salon/"><img src="../assets/thumbs/salon.jpg" alt="" loading="lazy"><span data-i18n="tpl.salon">صالون وتجميل</span></a></li>
+        <li><a class="cs-card" href="/templates/contractor/"><img src="../assets/thumbs/contractor.jpg" alt="" loading="lazy"><span data-i18n="tpl.trade">مقاول وورشة</span></a></li>
+        <li><a class="cs-card" href="/templates/bakery/"><img src="../assets/thumbs/bakery.jpg" alt="" loading="lazy"><span data-i18n="tpl.bakery">مخبز منزلي</span></a></li>
+        <li><a class="cs-card" href="/templates/coach/"><img src="../assets/thumbs/coach.jpg" alt="" loading="lazy"><span data-i18n="tpl.coach">مدرب ومعلم ودورات</span></a></li>
+        <li><a class="cs-card" href="/templates/shop/"><img src="../assets/thumbs/shop.jpg" alt="" loading="lazy"><span data-i18n="tpl.shop">متجر إلكتروني</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -65,7 +90,7 @@
 <script src="../assets/config.js?v=20261128b"></script>
 <script src="../assets/analytics.js?v=20261128b"></script>
 <script src="../assets/icons.js?v=20261128b"></script>
-<script src="../assets/i18n-ar.js?v=20261127niche"></script>
-<script src="../assets/site.js?v=20261127logo"></script>
+<script src="../assets/i18n-ar.js?v=20261128c"></script>
+<script src="../assets/site.js?v=20261128c"></script>
 
 </body></html>

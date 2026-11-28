@@ -216,10 +216,8 @@
       var a = e.target.closest('[data-pf]'); if (!a) return;
       e.preventDefault();
       var p = items[+a.getAttribute('data-pf')];
-      var lb = document.createElement('div'); lb.className = 'lightbox';
-      lb.innerHTML = '<div class="lb-in"><button class="lb-x" aria-label="Close">' + QIcon('x', 20) + '</button><img src="' + base + p.image + '" alt=""><p>' + esc(lang === 'ar' ? (p.titleAr || p.title) : p.title) + ' · ' + t('pf.soon', 'Live link coming soon') + '</p></div>';
-      lb.addEventListener('click', function (ev) { if (ev.target === lb || ev.target.closest('.lb-x')) lb.remove(); });
-      document.body.appendChild(lb);
+      var shots = items.filter(function (x) { return x.image; });
+      openLightbox(shots.map(function (x) { var nm = lang === 'ar' ? (x.titleAr || x.title) : x.title; return { src: base + x.image, cap: nm + (x.link ? '' : ' · ' + t('pf.soon', 'Live link coming soon')) }; }), shots.indexOf(p));
     };
   }
 
@@ -431,23 +429,83 @@
       if (!set || tr.children.length > 1) return;
       var c = set.cloneNode(true);
       c.setAttribute('aria-hidden', 'true');
+      [].forEach.call(c.querySelectorAll('a,button'), function (a) { a.tabIndex = -1; });
       tr.appendChild(c);
     });
   }
 
-  /* ---------- templates gallery: one big template at a time ---------- */
-  function initShowcase() {
-    var root = document.getElementById('showcase');
-    if (!root) return;
-    var base = logoBase + 'thumbs/';
-    var T = [
+  /* ---------- the 6 templates (used by the home gallery, portfolio panels and lightbox) ---------- */
+  function tplData() {
+    var tb = logoBase + 'thumbs/';
+    return [
       ['food-truck', 'tpl.food', 'Food Truck & Restaurant', 'tpl.foodLong', "Bold design with menu tabs, today's location, opening hours, a \"Call to Order\" button and WhatsApp ordering."],
       ['salon', 'tpl.salon', 'Salon & Beauty', 'tpl.salonLong', 'Soft, elegant design. Services grouped by category with price and time, plus booking on WhatsApp.'],
       ['contractor', 'tpl.trade', 'Contractor & Workshop', 'tpl.tradeLong', 'Strong, trustworthy design for aluminium, glass, steel, AC, car workshops and building work. Services, projects and a free quote.'],
       ['bakery', 'tpl.bakery', 'Home Bakery', 'tpl.bakeryLong', 'Warm, sweet design for home bakers. Cakes and boxes with a cart that sends the order on WhatsApp.'],
       ['coach', 'tpl.coach', 'Coach, Tutor & Courses', 'tpl.coachLong', 'Calm, professional design for coaches, tutors and art or Quran teachers. Programs, session prices and "Book a free call".'],
       ['shop', 'tpl.shop', 'Online Shop', 'tpl.shopLong', 'Clean product catalogue with categories and a cart. Orders arrive on WhatsApp — no monthly platform fees.']
-    ].map(function (r) { return { slug: r[0], name: t(r[1], r[2]), text: t(r[3], r[4]), img: base + r[0] + '.jpg' }; });
+    ].map(function (r) { return { slug: r[0], name: t(r[1], r[2]), text: t(r[3], r[4]), img: tb + r[0] + '.jpg' }; });
+  }
+
+  /* ---------- portfolio: expanding template panels ----------
+     One template is open and big, the others are narrow strips. Tap a strip
+     to open it; tap the open picture to see it full screen. */
+  function initTplPanels() {
+    var root = document.getElementById('tpl-panels');
+    if (!root) return;
+    var T = tplData(), idx = 0;
+    function esc2(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+    var zoom = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>';
+    var html = '<div class="xp reveal" role="list">' + T.map(function (x, i) {
+      return '<div class="xp-item' + (i === 0 ? ' open' : '') + '" role="listitem" data-i="' + i + '">' +
+        '<button type="button" class="xp-pic" aria-expanded="' + (i === 0) + '" aria-label="' + esc2(x.name) + '"><img src="' + x.img + '" alt="' + esc2(x.name) + '"' + (i ? ' loading="lazy"' : '') + '>' +
+        '<span class="xp-zoom">' + zoom + '</span><span class="xp-name">' + esc2(x.name) + '</span></button>' +
+        '<div class="xp-body"><h3>' + esc2(x.name) + '</h3><p>' + esc2(x.text) + '</p><div class="tpl-actions">' +
+        '<a class="btn btn-primary btn-sm" href="/templates/' + x.slug + '/">' + esc2(t('sc.live', 'View live')) + '</a>' +
+        '<a class="btn btn-ghost btn-sm" href="/templates/' + x.slug + '/?try=1">' + esc2(t('btn.try', 'Try with your name')) + '</a></div></div></div>';
+    }).join('') + '</div>';
+    var fb = root.querySelector('.xp-fallback'); if (fb) fb.remove();
+    root.insertAdjacentHTML('afterbegin', html);
+    var items = root.querySelectorAll('.xp-item');
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('.xp-pic'); if (!b) return;
+      var i = +b.parentNode.dataset.i;
+      if (i === idx) { openLightbox(T.map(function (x) { return { src: x.img, cap: x.name }; }), i); return; }
+      items[idx].classList.remove('open'); items[idx].querySelector('.xp-pic').setAttribute('aria-expanded', 'false');
+      items[i].classList.add('open'); b.setAttribute('aria-expanded', 'true');
+      idx = i;
+      if (window.innerWidth < 760 && !REDUCE) setTimeout(function () {
+        var r = items[i].getBoundingClientRect();
+        if (r.top < 80 || r.bottom > innerHeight) window.scrollBy({ top: r.top - 90, behavior: 'smooth' });
+      }, 420);
+    });
+  }
+
+  /* ---------- numbers that count up when they come into view ---------- */
+  function initCountUp() {
+    var pfN = (C.portfolio || []).filter(function (p) { return p.show; }).length;
+    [].forEach.call(document.querySelectorAll('[data-count-from="portfolio"]'), function (el) { el.setAttribute('data-count', pfN); el.textContent = pfN; });
+    var els = [].slice.call(document.querySelectorAll('[data-count]'));
+    if (!els.length || REDUCE || !('IntersectionObserver' in window)) return;
+    function run(el) {
+      var end = parseInt(el.getAttribute('data-count'), 10) || 0, t0 = performance.now(), dur = 1200;
+      (function f(now) {
+        var k = Math.min((now - t0) / dur, 1);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(f);
+      })(t0);
+    }
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); run(x.target); } });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { el.textContent = '0'; io.observe(el); });
+  }
+
+  /* ---------- templates gallery: one big template at a time ---------- */
+  function initShowcase() {
+    var root = document.getElementById('showcase');
+    if (!root) return;
+    var T = tplData();
     function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
     var MS = 3200, idx = 0, timer = null, hold = 0, rtl = document.documentElement.dir === 'rtl';
     var prevL = t('sc.prev', 'Previous template'), nextL = t('sc.next', 'Next template'), openL = t('sc.open', 'View larger');
@@ -521,29 +579,61 @@
     }, { passive: true });
     var swiped = 0, visible = true;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(sc);
-    sc.querySelector('.sc-media').addEventListener('click', function () { if (Date.now() - swiped > 500) openLightbox(T[idx].img, T[idx].name); });
+    sc.querySelector('.sc-media').addEventListener('click', function () { if (Date.now() - swiped > 500) openLightbox(T.map(function (x) { return { src: x.img, cap: x.name }; }), idx); });
     schedule();
   }
 
-  /* ---------- lightbox ---------- */
-  function openLightbox(src, cap) {
-    var last = document.activeElement;
+  /* ---------- lightbox gallery ----------
+     openLightbox(src, caption)  or  openLightbox([{src, cap}, ...], startIndex)
+     Arrows, swipe and keyboard move between pictures; "2 / 6" shows where you are. */
+  function openLightbox(list, start) {
+    if (typeof list === 'string') list = [{ src: list, cap: start || '' }], start = 0;
+    var n = list.length, i = start || 0, last = document.activeElement, rtl = root.dir === 'rtl';
+    var arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
     var lb = document.createElement('div');
-    lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', cap);
-    lb.innerHTML = '<img alt=""><button type="button" class="lb-close" aria-label="' + t('sc.close', 'Close') + '">&times;</button><div class="lb-cap"></div>';
-    lb.querySelector('img').src = src; lb.querySelector('img').alt = cap; lb.querySelector('.lb-cap').textContent = cap;
+    lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<img alt=""><button type="button" class="lb-close" aria-label="' + t('sc.close', 'Close') + '">&times;</button>' +
+      (n > 1 ? '<button type="button" class="lb-nav lb-prev" aria-label="' + t('lb.prev', 'Previous picture') + '">' + arrow + '</button>' +
+               '<button type="button" class="lb-nav lb-next" aria-label="' + t('lb.next', 'Next picture') + '">' + arrow + '</button>' : '') +
+      '<div class="lb-cap"><span class="lb-t"></span>' + (n > 1 ? '<span class="lb-n" dir="ltr"></span>' : '') + '</div>';
+    var img = lb.querySelector('img'), cap = lb.querySelector('.lb-t'), cnt = lb.querySelector('.lb-n');
+    function show(k, dir) {
+      i = (k + n) % n;
+      var x = list[i];
+      if (dir && !REDUCE) { img.classList.remove('slide-l', 'slide-r'); void img.offsetWidth; img.classList.add(dir > 0 ? 'slide-l' : 'slide-r'); }
+      img.src = x.src; img.alt = x.cap || ''; cap.textContent = x.cap || '';
+      lb.setAttribute('aria-label', x.cap || '');
+      if (cnt) cnt.textContent = (i + 1) + ' / ' + n;
+      if (n > 1) { var nx = new Image(); nx.src = list[(i + 1) % n].src; }
+    }
+    show(i);
     document.body.appendChild(lb);
     var ov = document.body.style.overflow; document.body.style.overflow = 'hidden';
     requestAnimationFrame(function () { lb.classList.add('open'); });
     var btn = lb.querySelector('.lb-close'); btn.focus();
+    var btns = [].slice.call(lb.querySelectorAll('button'));
     function close() {
       document.removeEventListener('keydown', key); document.body.style.overflow = ov;
       lb.classList.remove('open'); setTimeout(function () { lb.remove(); }, REDUCE ? 0 : 300);
       if (last && last.focus) last.focus();
     }
-    function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'Tab') { e.preventDefault(); btn.focus(); } }
+    function key(e) {
+      if (e.key === 'Escape') close();
+      else if (n > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { var f = (e.key === 'ArrowRight') !== rtl ? 1 : -1; show(i + f, f); }
+      else if (e.key === 'Tab') { e.preventDefault(); var k = btns.indexOf(document.activeElement); btns[(k + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus(); }
+    }
     document.addEventListener('keydown', key);
-    lb.addEventListener('click', function (e) { if (e.target !== lb.querySelector('img')) close(); });
+    lb.addEventListener('click', function (e) {
+      if (e.target.closest('.lb-prev')) return show(i - 1, -1);
+      if (e.target.closest('.lb-next')) return show(i + 1, 1);
+      if (e.target !== img) close();
+    });
+    var sx = 0, sy = 0;
+    lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      var c = e.changedTouches[0], dx = c.clientX - sx, dy = c.clientY - sy;
+      if (n > 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { var f = (dx < 0) !== rtl ? 1 : -1; show(i + f, f); }
+    }, { passive: true });
   }
 
   applyLang();
@@ -552,6 +642,8 @@
   initHeroPhone();
   initMarquee();
   initShowcase();
+  initTplPanels();
+  initCountUp();
   initHeroParallax();
   initReveal();
 })();

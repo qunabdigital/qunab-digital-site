@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Tajawal:wght@400;500;700&amp;family=Cairo:wght@600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261128b">
+<link rel="stylesheet" href="assets/site.css?v=20261128c">
 </head>
 <body>
 <header id="site-header"></header>
@@ -31,6 +31,11 @@
     <span class="eyebrow"><i data-icon="award" data-size="15"></i><span data-i18n="pf.eyebrow">Portfolio</span></span>
     <h1 data-i18n="pf.h1">Our work</h1>
     <p class="lead" data-i18n="pf.lead">We're a new, small studio. Here is real work we've built — and the templates we're proud of.</p>
+    <div class="stats">
+      <div class="stat"><b data-count-from="portfolio">3</b><span data-i18n="pf.sSites">Websites built</span></div>
+      <div class="stat"><b data-count="6">6</b><span data-i18n="pf.sTpl">Ready templates</span></div>
+      <div class="stat"><b data-count="2">2</b><span data-i18n="pf.sLang">Languages: English &amp; Arabic</span></div>
+    </div>
   </div>
 </section>
 
@@ -40,15 +45,35 @@
     <div class="grid g-3" id="portfolio-list"></div>
 
     <h2 class="reveal mt-40" style="font-size:26px;padding-top:24px" data-i18n="pf.tpl">Template designs</h2>
-    <div class="grid g-3">
-      <a class="card tpl-card reveal" href="/templates/food-truck/"><span class="tpl-thumb"><img src="assets/thumbs/food-truck.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.food">Food Truck &amp; Restaurant</h3></div></a>
-      <a class="card tpl-card reveal" href="/templates/salon/"><span class="tpl-thumb"><img src="assets/thumbs/salon.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.salon">Salon &amp; Beauty</h3></div></a>
-      <a class="card tpl-card reveal" href="/templates/contractor/"><span class="tpl-thumb"><img src="assets/thumbs/contractor.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.trade">Contractor &amp; Workshop</h3></div></a>
-      <a class="card tpl-card reveal" href="/templates/bakery/"><span class="tpl-thumb"><img src="assets/thumbs/bakery.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.bakery">Home Bakery</h3></div></a>
-      <a class="card tpl-card reveal" href="/templates/coach/"><span class="tpl-thumb"><img src="assets/thumbs/coach.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.coach">Coach, Tutor &amp; Courses</h3></div></a>
-      <a class="card tpl-card reveal" href="/templates/shop/"><span class="tpl-thumb"><img src="assets/thumbs/shop.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.shop">Online Shop</h3></div></a>
+    <p class="xp-hint reveal" data-i18n="pf.tplHint">Tap a design to open it. Tap the picture to see it full screen.</p>
+    <div id="tpl-panels">
+      <div class="grid g-3 xp-fallback">
+        <a class="card tpl-card reveal" href="/templates/food-truck/"><span class="tpl-thumb"><img src="assets/thumbs/food-truck.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.food">Food Truck &amp; Restaurant</h3></div></a>
+        <a class="card tpl-card reveal" href="/templates/salon/"><span class="tpl-thumb"><img src="assets/thumbs/salon.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.salon">Salon &amp; Beauty</h3></div></a>
+        <a class="card tpl-card reveal" href="/templates/contractor/"><span class="tpl-thumb"><img src="assets/thumbs/contractor.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.trade">Contractor &amp; Workshop</h3></div></a>
+        <a class="card tpl-card reveal" href="/templates/bakery/"><span class="tpl-thumb"><img src="assets/thumbs/bakery.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.bakery">Home Bakery</h3></div></a>
+        <a class="card tpl-card reveal" href="/templates/coach/"><span class="tpl-thumb"><img src="assets/thumbs/coach.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.coach">Coach, Tutor &amp; Courses</h3></div></a>
+        <a class="card tpl-card reveal" href="/templates/shop/"><span class="tpl-thumb"><img src="assets/thumbs/shop.jpg" alt="" loading="lazy"></span><div class="tpl-body"><h3 data-i18n="tpl.shop">Online Shop</h3></div></a>
+      </div>
     </div>
     <div class="honest mt-40"><i data-icon="shield" data-size="20"></i><span data-i18n="pf.honest">We only show client work with the client's permission, and we never post fake reviews. Want your business to be next? Our first clients get a special discount.</span></div>
+  </div>
+</section>
+
+<!-- MOVING CARD STRIP: template cards slide slowly and loop; pauses on hover -->
+<section class="strip-sec" aria-labelledby="strip-h">
+  <div class="wrap"><h2 id="strip-h" class="reveal" style="font-size:26px" data-i18n="pf.strip">Pick a style to start from</h2></div>
+  <div class="cstrip">
+    <div class="mq-track">
+      <ul class="mq-set">
+        <li><a class="cs-card" href="/templates/food-truck/"><img src="assets/thumbs/food-truck.jpg" alt="" loading="lazy"><span data-i18n="tpl.food">Food Truck &amp; Restaurant</span></a></li>
+        <li><a class="cs-card" href="/templates/salon/"><img src="assets/thumbs/salon.jpg" alt="" loading="lazy"><span data-i18n="tpl.salon">Salon &amp; Beauty</span></a></li>
+        <li><a class="cs-card" href="/templates/contractor/"><img src="assets/thumbs/contractor.jpg" alt="" loading="lazy"><span data-i18n="tpl.trade">Contractor &amp; Workshop</span></a></li>
+        <li><a class="cs-card" href="/templates/bakery/"><img src="assets/thumbs/bakery.jpg" alt="" loading="lazy"><span data-i18n="tpl.bakery">Home Bakery</span></a></li>
+        <li><a class="cs-card" href="/templates/coach/"><img src="assets/thumbs/coach.jpg" alt="" loading="lazy"><span data-i18n="tpl.coach">Coach, Tutor &amp; Courses</span></a></li>
+        <li><a class="cs-card" href="/templates/shop/"><img src="assets/thumbs/shop.jpg" alt="" loading="lazy"><span data-i18n="tpl.shop">Online Shop</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -64,7 +89,7 @@
 <script src="assets/config.js?v=20261128b"></script>
 <script src="assets/analytics.js?v=20261128b"></script>
 <script src="assets/icons.js?v=20261128b"></script>
-<script src="assets/i18n-ar.js?v=20261127niche"></script>
-<script src="assets/site.js?v=20261127logo"></script>
+<script src="assets/i18n-ar.js?v=20261128c"></script>
+<script src="assets/site.js?v=20261128c"></script>
 
 </body></html>
