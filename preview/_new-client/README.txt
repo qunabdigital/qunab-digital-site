@@ -5,7 +5,9 @@ All client previews live in  preview/<client-name>/index.html
 Live link:  https://qunabdigital.com/preview/<client-name>/
 
 Already added: big-chef, alis-kitchen, karachi-darbaar, peshawar-grill, redapple-houston,
-               khosh-hal, subhan-center, pinaki-palette, paan-ki-dukaan, ta3mya-food-truck
+               khosh-hal, subhan-center, pinaki-palette, paan-ki-dukaan, ta3mya-food-truck,
+               sports-booking (cricket nets / padel / football demo with time-slot booking;
+               own name via ?name=Club%20Name&ar=...&phone=9665xxxxxxx, Arabic via ?lang=ar)
 
 NEW FOOD TRUCK / RESTAURANT CLIENT
 1. Copy the folder  preview/big-chef  and rename it, e.g.  preview/paan-ki-dukaan
