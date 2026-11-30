@@ -75,16 +75,16 @@ window.QUNAB = {
     },
     {
       show: true,
-      title: "AM Contracting",
-      titleAr: "AM للمقاولات",
-      kind: "Client website · Saudi Arabia",
-      kindAr: "موقع عميل · السعودية",
+      title: "AM Contracting — Hassan Ali Al-Malki Est.",
+      titleAr: "AM للمقاولات — مؤسسة حسن علي المالكي",
+      kind: "Client website · Jeddah, Saudi Arabia",
+      kindAr: "موقع عميل · جدة، السعودية",
       text: "Bilingual website for a steel structures and contracting company: services, projects, workshop, quote requests, click-to-call and WhatsApp, with local SEO.",
       textAr: "موقع ثنائي اللغة لشركة مقاولات وهياكل حديدية: الخدمات والمشاريع والورشة وطلب عرض سعر والاتصال المباشر وواتساب، مع تحسين محركات البحث المحلية.",
       tags: ["English + Arabic", "Quote requests", "Local SEO"],
       icon: "building",
       image: "assets/portfolio/am-contracting.jpg",
-      link: "https://almalkicontracting.com"
+      link: "https://hassanalialmalki.com"
     },
     {
       show: true,
