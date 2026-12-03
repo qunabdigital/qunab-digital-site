@@ -46,6 +46,17 @@
     return 'https://wa.me/' + (C.whatsapp || '') + (msg ? '?text=' + encodeURIComponent(msg) : '');
   }
   window.QWa = waUrl;
+  // Instagram: config may hold a username ("qunabdigital", "@qunabdigital") or a profile link.
+  var igUser = (function (v) {
+    v = String(v || '').trim();
+    var m = v.match(/instagram\.com\/([A-Za-z0-9._]+)/i) || v.match(/^@?([A-Za-z0-9._]+)\/?$/);
+    return m ? m[1] : '';
+  })(C.instagram);
+  var igDm = igUser ? 'https://ig.me/m/' + igUser : '';
+  var igProfile = igUser ? 'https://www.instagram.com/' + igUser + '/' : '';
+  function igBtn(size) {
+    return '<a class="btn btn-ig btn-block" href="' + igDm + '" target="_blank" rel="noopener" data-track-ig="menu">' + QIcon('ig', size || 19) + t('cta.igUs', 'Message us on Instagram') + '</a>';
+  }
   var defaultMsg = function () { return t('wa.default', "Hi QuNab Digital! I'd like a free website preview for my business."); };
 
   function buildHeader() {
@@ -66,7 +77,8 @@
       '<button class="menu-btn" type="button" aria-label="Menu" data-menu>' + QIcon('menu', 22) + '</button>' +
       '</div></div>' +
       '<div class="mobile-nav" id="mobile-nav">' + links +
-      '<a class="btn btn-wa btn-block" href="' + waUrl(defaultMsg()) + '" target="_blank" rel="noopener">' + QIcon('wa', 19) + t('cta.waUs', 'Message us on WhatsApp') + '</a></div>';
+      '<a class="btn btn-wa btn-block" href="' + waUrl(defaultMsg()) + '" target="_blank" rel="noopener">' + QIcon('wa', 19) + t('cta.waUs', 'Message us on WhatsApp') + '</a>' +
+      (igUser ? igBtn(19) : '') + '</div>';
     h.querySelector('[data-menu]').addEventListener('click', function () {
       var open = document.getElementById('mobile-nav').classList.toggle('open');
       document.body.classList.toggle('nav-open', open);
@@ -78,7 +90,7 @@
     var f = document.getElementById('site-footer');
     if (!f) return;
     var social = '';
-    if (C.instagram) social += '<li><a href="' + C.instagram + '" target="_blank" rel="noopener me">Instagram</a></li>';
+    if (igUser) social += '<li><a href="' + igDm + '" target="_blank" rel="noopener" data-track-ig="footer">Instagram <span dir="ltr">@' + igUser + '</span></a></li>';
     if (C.facebook) social += '<li><a href="' + C.facebook + '" target="_blank" rel="noopener me">Facebook</a></li>';
     f.className = 'site-footer';
     f.innerHTML =
@@ -105,6 +117,19 @@
     wa.setAttribute('aria-label', t('cta.waUs', 'Message us on WhatsApp'));
     wa.innerHTML = QIcon('wa', 28);
     document.body.appendChild(wa);
+
+    var oldIg = document.querySelector('.ig-float'); if (oldIg) oldIg.remove();
+    if (igUser) {
+      var ig = document.createElement('a');
+      ig.className = 'ig-float';
+      ig.href = igDm;
+      ig.target = '_blank'; ig.rel = 'noopener';
+      ig.setAttribute('data-track-ig', 'float');
+      ig.setAttribute('aria-label', t('cta.igUs', 'Message us on Instagram'));
+      ig.innerHTML = QIcon('ig', 22);
+      document.body.appendChild(ig);
+      document.body.classList.add('has-ig');
+    }
   }
 
   /* ---------- apply language to page ---------- */
@@ -136,6 +161,14 @@
     });
     document.querySelectorAll('[data-email]').forEach(function (el) { el.href = 'mailto:' + C.email; el.textContent = C.email; });
     document.querySelectorAll('[data-wa-number]').forEach(function (el) { el.textContent = '+' + C.whatsapp; });
+    // Instagram blocks on the page (contact page): hidden until a username is set in config.js
+    document.querySelectorAll('[data-ig]').forEach(function (el) {
+      el.hidden = !igUser;
+      if (igUser && el.tagName === 'A') { el.href = igDm; el.target = '_blank'; el.rel = 'noopener'; }
+    });
+    document.querySelectorAll('[data-ig-handle]').forEach(function (el) {
+      el.innerHTML = igUser ? '<a href="' + igProfile + '" target="_blank" rel="noopener">@' + igUser + '</a>' : '';
+    });
     // keep ?lang on template demo links so demos open in the same language as the site
     buildHeader(); buildFooter();
     QIconsHydrate();
