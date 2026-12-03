@@ -1,3 +1,8 @@
 User-agent: *
-Disallow: /preview/
+Allow: /
+
+# Client previews (/preview/) and sample emails are NOT blocked here on purpose:
+# Google must be able to open them to see their "noindex" tag (see _headers),
+# otherwise a blocked page can still show up in search as a bare link.
+
 Sitemap: https://qunabdigital.com/sitemap.xml
