@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jeddah Cricket Nets | 3D Tour &amp; Booking</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#061109">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#061109;--deep:#0b2418;--lime:#c6f432;--lime2:#9fd61a;--ink:#0f1f17;--mute:#5d6f65;--line:#e1e9e4;--soft:#f3f7f4;--wa:#25d366;--glass:rgba(8,22,15,.72)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--night);color:#fff;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#rib{background:#17213A;color:#D9DCEA;font:500 12px/1.4 system-ui,sans-serif;padding:7px 12px;text-align:center;z-index:60;flex:none}
+#rib b{color:#D6B77A}#rib a{color:#fff;text-decoration:underline}
+#stage{position:relative;flex:1;overflow:hidden}
+
+/* ---------- 3D world ---------- */
+#scene{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 38%;overflow:hidden;
+ background:radial-gradient(1200px 700px at 50% 30%,#123524 0,#08180f 55%,#040b07 100%);transition:filter .6s,opacity .6s}
+#scene.blur{filter:blur(6px) brightness(.55)}
+#scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(closest-side,transparent 60%,rgba(0,0,0,.55))}
+.world,.world *{transform-style:preserve-3d}
+.world{position:absolute;left:50%;top:50%}
+.ground{position:absolute;inset:0;border-radius:26px;background:
+ radial-gradient(260px 200px at 30% 40%,rgba(198,244,50,.10),transparent 70%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,#0f2419;
+ box-shadow:0 0 0 10px #0b1c13,0 0 0 12px rgba(198,244,50,.15)}
+.box{position:absolute}
+.box>i{position:absolute;display:block;backface-visibility:visible}
+.f-top{inset:0}
+.road{position:absolute;background:#1a1f1c;border-top:3px dashed rgba(255,255,255,.18)}
+.road:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed rgba(255,230,120,.35)}
+.lot{position:absolute;background:#18201b;border-radius:8px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 2px,transparent 2px 46px)}
+/* nets */
+.lane .f-top{background:#2f8a3e}
+.turf{position:absolute;inset:0;background:linear-gradient(90deg,#2a7d37,#37a046 30%,#3fb24f 50%,#37a046 70%,#2a7d37);border-radius:2px}
+.turf:before{content:"";position:absolute;left:30%;right:30%;top:7%;bottom:7%;background:#4cc35a;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.turf:after{content:"";position:absolute;left:18%;right:18%;top:13%;bottom:13%;border-top:3px solid #fff;border-bottom:3px solid #fff;opacity:.85}
+.mesh{background:
+ repeating-linear-gradient(0deg,rgba(220,255,200,.30) 0 1px,transparent 1px 7px),
+ repeating-linear-gradient(90deg,rgba(220,255,200,.30) 0 1px,transparent 1px 7px),rgba(200,255,180,.05);border:2px solid rgba(220,255,200,.55)}
+.lane.hot .mesh{background:
+ repeating-linear-gradient(0deg,rgba(198,244,50,.55) 0 1px,transparent 1px 7px),
+ repeating-linear-gradient(90deg,rgba(198,244,50,.55) 0 1px,transparent 1px 7px),rgba(198,244,50,.08);border-color:var(--lime)}
+.lane.hot .turf{box-shadow:0 0 0 4px var(--lime),0 0 60px 10px rgba(198,244,50,.45)}
+.stumps{position:absolute;left:50%;width:18px;margin-left:-9px;height:4px}
+.stumps i{position:absolute;bottom:0;width:3px;height:22px;background:#f4e7b4;transform-origin:bottom;transform:rotateX(-90deg)}
+/* buildings */
+.bld i{background:#d8d2c4}
+.bld .f-top{background:linear-gradient(135deg,#efe9dc,#cfc6b4);box-shadow:inset 0 0 0 6px #bdb3a0}
+.bld .f-s,.bld .f-e{background:linear-gradient(#e7e0d1,#c9bfab)}
+.bld .f-s{background:repeating-linear-gradient(90deg,#d9d1bf 0 26px,#ffd76b 26px 48px,#d9d1bf 48px 60px)}
+.bld .f-n,.bld .f-w{background:#b7ad99}
+.car i{background:#333}
+.car .f-top{border-radius:5px}
+.pole i{background:#9aa5a0}
+.lamp{position:absolute;width:26px;height:26px;border-radius:50%;background:#fffbe0;box-shadow:0 0 30px 14px rgba(255,250,200,.65),0 0 90px 40px rgba(255,250,200,.18)}
+.pool{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,210,.16),transparent);pointer-events:none}
+.palm .f-top{background:#6d4b2b}.palm i{background:#5a3d22}
+.crown{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;left:50%;top:50%;
+ background:conic-gradient(from 0deg,#2f7d3a 0 10deg,transparent 10deg 36deg,#3a9147 36deg 46deg,transparent 46deg 72deg,#2f7d3a 72deg 82deg,transparent 82deg 108deg,#3a9147 108deg 118deg,transparent 118deg 144deg,#2f7d3a 144deg 154deg,transparent 154deg 180deg,#3a9147 180deg 190deg,transparent 190deg 216deg,#2f7d3a 216deg 226deg,transparent 226deg 252deg,#3a9147 252deg 262deg,transparent 262deg 288deg,#2f7d3a 288deg 298deg,transparent 298deg 324deg,#3a9147 324deg 334deg,transparent 334deg);
+ border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,rgba(0,0,0,.9) 60%,transparent 72%);mask:radial-gradient(circle,#000 20%,rgba(0,0,0,.9) 60%,transparent 72%)}
+.gate{position:absolute;color:#fff;font-weight:800;font-size:16px;letter-spacing:.14em}
+/* floating labels (always face the camera) */
+.tag3{position:absolute;width:0;height:0}
+.tag3>div{position:absolute;left:0;top:0;transform:translateZ(var(--h,90px)) rotateZ(calc(var(--rz) * -1)) rotateX(calc(var(--rx) * -1)) scale(var(--is));transform-origin:0 0}
+.pin{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;display:flex;flex-direction:column;align-items:center;pointer-events:auto;cursor:pointer}
+.pin .bub{background:#fff;color:var(--ink);font-weight:800;font-size:15px;padding:8px 13px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.35);display:flex;align-items:center;gap:7px}
+.pin .bub small{font-size:11.5px;font-weight:700;color:#2a7d37;background:#e9f9d0;border-radius:999px;padding:2px 7px}
+.pin .bub small.busy{color:#8a5200;background:#fff1d6}
+.pin .stem{width:2px;height:26px;background:linear-gradient(#fff,rgba(255,255,255,0))}
+.pin.on .bub{background:var(--lime)}
+.pin .bub:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime2);box-shadow:0 0 0 0 rgba(159,214,26,.7);animation:ping 1.6s infinite}
+@media(max-width:899px){.pin[data-net] .bub{flex-direction:column;gap:1px;padding:6px 10px;font-size:14px;line-height:1.1}.pin[data-net] .bub:before{position:absolute;top:-4px;right:-4px}.pin .bub{position:relative}.pin .bub small{font-size:10.5px;padding:1px 6px}}
+.pin.soft .bub{background:rgba(255,255,255,.14);color:#fff;font-size:13px;backdrop-filter:blur(6px)}
+.pin.soft .bub:before{display:none}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(159,214,26,0)}100%{box-shadow:0 0 0 0 rgba(159,214,26,0)}}
+.tags{transition:opacity .4s}
+.hide-tags .tags{opacity:0;pointer-events:none}
+.hide-tags .pin{pointer-events:none}
+
+/* ---------- photo stage ---------- */
+#photo{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .7s;background:#000;overflow:hidden}
+#photo.on{opacity:1;pointer-events:auto}
+.shot{position:absolute;inset:0;opacity:0;transition:opacity 1s ease,transform 1.2s ease}
+.shot.on{opacity:1}
+.shot .kb{position:absolute;inset:0;animation:kb 14s ease-in-out infinite alternate}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot.out{transform:scale(1.35);opacity:0;filter:blur(3px)}
+.shot.in-start{transform:scale(1.18)}
+@keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+#photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent 50%,rgba(0,0,0,.75));pointer-events:none}
+.hs{position:absolute;transform:translate(-11px,-50%);z-index:3;display:flex;align-items:center;gap:8px;opacity:0;transition:opacity .5s}
+.shot.on .hs{opacity:1}
+.hs i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:ping2 1.8s infinite;flex:none;display:grid;place-items:center}
+.hs i:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime2)}
+.hs span{background:rgba(6,17,9,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;white-space:nowrap}
+.hs.l{flex-direction:row-reverse;transform:translate(calc(-100% + 11px),-50%)}
+@keyframes ping2{70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+/* ---------- HUD ---------- */
+.top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{flex:none;width:40px;height:40px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:var(--night);box-shadow:0 8px 20px rgba(0,0,0,.35);overflow:hidden}
+.mark img{width:100%;height:100%;object-fit:cover}
+.bname{font-weight:800;font-size:15.5px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.bsub{font-size:11.5px;color:#b9d2c3;font-weight:600}
+.back{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);transition:opacity .3s}
+.back[hidden]{display:grid;opacity:0;pointer-events:none}
+.steps{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:20;display:flex;gap:6px;background:rgba(6,17,9,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 8px;font-size:11.5px;font-weight:700;color:#9fb8a9;white-space:nowrap;transition:opacity .4s}
+.steps span{padding:3px 9px;border-radius:999px}
+.steps span.on{background:var(--lime);color:var(--night)}
+.steps span.done{color:#fff}
+
+/* bottom sheet / side panel */
+.sheet{position:absolute;z-index:25;left:12px;right:12px;bottom:12px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.45);
+ transform:translateY(calc(100% + 30px));transition:transform .55s cubic-bezier(.2,.8,.2,1);max-height:78%;overflow:auto;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.sheet.on{transform:none}
+@media(min-width:900px){.sheet{left:auto;right:24px;bottom:24px;top:auto;width:400px}}
+.kick{color:var(--lime);font-weight:800;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.sheet h2{font-size:23px;line-height:1.15;margin:5px 0 6px;font-weight:800}
+.sheet p.s{color:#bcd0c4;font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border-radius:15px;padding:14px 18px;font-weight:800;font-size:15.5px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.lime{background:var(--lime);color:var(--night);box-shadow:0 10px 26px rgba(198,244,50,.25)}
+.btn.ghost{border:1px solid rgba(255,255,255,.25)}
+.btn.wa{background:var(--wa);color:#fff}
+.row2{display:flex;gap:10px;margin-top:14px}
+.row2 .btn{flex:1}
+.netlist{display:grid;gap:8px;margin-top:14px}
+@media(max-width:899px){.netlist{display:flex;overflow-x:auto;scrollbar-width:none;margin:12px -18px 0;padding:0 18px}.netlist::-webkit-scrollbar{display:none}.netlist .net{flex:none;width:150px;flex-direction:column;align-items:flex-start;gap:6px}.netlist .net img{width:100%;height:70px}.netlist .net .pr{margin:0;text-align:start}}
+.net{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-align:start;width:100%}
+.net img{width:58px;height:46px;border-radius:10px;object-fit:cover;flex:none}
+.net b{display:block;font-size:14.5px}
+.net small{font-size:12px;color:#a9c2b4;font-weight:600}
+.net .pr{margin-inline-start:auto;text-align:end;font-weight:800;font-size:14px;white-space:nowrap}
+.net .pr small{display:block;color:var(--lime);font-size:11px}
+.feats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.feats span{background:rgba(255,255,255,.1);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.price b{font-size:26px}.price small{color:#a9c2b4;font-weight:600;font-size:12.5px}
+/* booking */
+.lbl{font-weight:800;font-size:13px;margin:14px 0 8px;color:#dfeee5}
+.days{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:56px;border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:7px 0;text-align:center}
+.day small{display:block;font-size:11px;color:#a9c2b4;font-weight:700}
+.day b{font-size:18px}
+.day.on{background:var(--lime);border-color:var(--lime);color:var(--night)}
+.day.on small{color:var(--night)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slot{border:1.5px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 2px;font-weight:700;font-size:13px}
+.slot.on{background:var(--lime);border-color:var(--lime);color:var(--night)}
+.slot[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.slot.pk{position:relative}
+.slot.pk:after{content:"";position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:#ffb020}
+.total{display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.2);font-weight:700;color:#cfe0d6}
+.total b{font-size:22px;color:#fff}
+.note{font-size:11.5px;color:#93ab9d;margin-top:10px;text-align:center}
+.done-ic{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--night);display:grid;place-items:center;font-size:32px;font-weight:800;margin:4px auto 10px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.sumlist{margin:12px 0;display:grid;gap:6px;font-size:14px}
+.sumlist div{display:flex;justify-content:space-between;gap:10px}
+.sumlist span{color:#a9c2b4}
+.made{margin-top:14px;padding:12px;border-radius:16px;background:rgba(198,244,50,.08);border:1px solid rgba(198,244,50,.25);font-size:12.5px;color:#d9ecd0;text-align:center}
+.made a{color:var(--lime);font-weight:800}
+/* intro */
+#intro{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 22px 9vh;background:linear-gradient(180deg,rgba(4,11,7,.15),rgba(4,11,7,.1) 40%,rgba(4,11,7,.92) 85%);transition:opacity .7s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(198,244,50,.12);border:1px solid rgba(198,244,50,.35);color:var(--lime);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700}
+#intro h1{font-size:clamp(34px,7.5vw,64px);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:14px 0 10px}
+#intro h1 em{font-style:normal;color:var(--lime)}
+#intro p{color:#c5d8cd;font-size:16px;max-width:460px;margin-bottom:22px}
+#intro .btn{max-width:340px}
+.hint{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);font-size:12px;color:#cfe0d6;white-space:nowrap;opacity:.85}
+.credit{position:absolute;left:10px;bottom:6px;z-index:31;transition:opacity .5s;font-size:10px;color:rgba(255,255,255,.45)}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="rib">Free 3D tour preview made for <b class="nm">Jeddah Cricket Nets</b> by <a href="/">QuNab Digital</a> · sample photos, prices &amp; times</div>
+ <div id="stage">
+  <div id="scene"><div class="world" id="world"></div></div>
+  <div id="photo"></div>
+
+  <div class="top">
+   <div class="brand"><button class="back" id="back" hidden aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="mark" id="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v14M10.5 3v14M14 3v14"/><path d="M5 3h11"/><circle cx="18.5" cy="18.5" r="2.5" fill="currentColor"/></svg></div>
+    <div><div class="bname nm">Jeddah Cricket Nets</div><div class="bsub" id="bsub">Jeddah · Book online</div></div></div>
+  </div>
+  <div class="steps" id="steps"><span>Club</span><span>Net</span><span>Look inside</span><span>Book</span></div>
+
+  <div class="sheet" id="sheet"></div>
+
+  <div id="intro">
+   <div class="pill"><span>🏏</span><span>Interactive 3D tour</span></div>
+   <h1>Walk into <em class="nm">Jeddah Cricket Nets</em> before you arrive</h1>
+   <p>Fly over the club, pick your net, look inside and book your slot on WhatsApp in under a minute.</p>
+   <button class="btn lime" id="start">Start the tour <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="credit" id="credit"></div>
+ </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG — change only this block for a new club.
+   Link overrides: ?name=Club%20Name&phone=9665xxxxxxx
+   Video recording: ?video=1 (hides the top bar) &taps=1 (shows taps)
+   ===================================================================== */
+const CONFIG={
+ name:"Jeddah Cricket Nets",
+ city:"Jeddah",
+ phone:"966556929516",            // WhatsApp for bookings (country code, no +)
+ logo:"",                          // e.g. "img/logo.png" (leave empty for the icon)
+ currency:"SAR",
+ open:16, close:26,               // slots from 4 PM to 2 AM (26 = 2 AM next day)
+ peakFrom:19,                     // peak price from 7 PM
+ img:"../sports-booking/img/",    // photo folder (swap to "img/" when real photos arrive)
+ nets:[
+  {name:"Net 1",type:"Turf lane",price:100,peak:130,feats:["Bowling machine","Floodlights","Bats & balls"],
+   shots:[{src:"net-1.jpg",tall:"hero.jpg",hs:[[.66,.76,"Match stumps"],[.30,.92,"Synthetic turf"],[.93,.42,"Full side nets",1]],hsTall:[[.68,.72,"Match stumps"],[.42,.94,"Synthetic turf"],[.16,.40,"Full side nets"],[.55,.05,"Roof lights"]]},
+          {src:"football.jpg",hs:[[.40,.10,"Floodlights till 2 AM"],[.55,.70,"Soft artificial turf"]]},
+          {src:"net-3.jpg",hs:[[.17,.72,"Proper crease & stumps"],[.55,.35,"Practice for real matches",1]]}]},
+  {name:"Net 2",type:"Practice lane",price:80,peak:110,feats:["Floodlights","Bats & balls"],
+   shots:[{src:"net-2.jpg",hs:[[.45,.55,"Open-air lane"],[.88,.30,"Practice nets",1],[.30,.85,"Turf pitch"]]},
+          {src:"football.jpg",hs:[[.40,.10,"Floodlights till 2 AM"]]}]},
+  {name:"Net 3",type:"Coaching lane",price:140,peak:170,feats:["Coach available","Video replay","Floodlights"],
+   shots:[{src:"net-3.jpg",hs:[[.17,.72,"Match-style stumps"],[.55,.35,"Coach on request",1]]},
+          {src:"net-1.jpg",tall:"hero.jpg",hs:[[.66,.76,"Video replay"]],hsTall:[[.68,.72,"Video replay"]]}]},
+  {name:"Net 4",type:"Bowling lane",price:90,peak:120,feats:["Bowling machine","Floodlights"],
+   shots:[{src:"net-2.jpg",hs:[[.45,.55,"Bowling run-up"],[.88,.30,"Side nets",1]]},
+          {src:"football.jpg",hs:[[.40,.10,"Floodlights till 2 AM"]]}]}
+ ],
+ credits:"Sample photos: Unsplash (moonwalkr, Sandip Pandhare, Sudhakar Chandra, Oskar Hagberg)"
+};
+</script>
+<script>
+(function(){
+const q=new URLSearchParams(location.search);
+if(q.get("name"))CONFIG.name=q.get("name");
+if(q.get("phone"))CONFIG.phone=q.get("phone").replace(/\D/g,"");
+const VIDEO=q.get("video")==="1";
+if(VIDEO){document.getElementById("rib").remove();}
+if(q.get("taps")==="1"){document.addEventListener("pointerdown",e=>{const d=document.createElement("div");d.style.cssText="position:fixed;z-index:9999;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid rgba(6,17,9,.55);pointer-events:none;transition:transform .7s ease-out,opacity .7s ease-out;transform:scale(.4);left:"+e.clientX+"px;top:"+e.clientY+"px";document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform="scale(1.6)";d.style.opacity="0"}));setTimeout(()=>d.remove(),800)},true);}
+
+const $=s=>document.querySelector(s);
+document.querySelectorAll(".nm").forEach(e=>e.textContent=CONFIG.name);
+document.title=CONFIG.name+" | 3D Tour & Booking";
+$("#bsub").textContent=CONFIG.city+" · Book online";
+$("#credit").textContent=CONFIG.credits;
+if(CONFIG.logo)$("#mark").innerHTML='<img src="'+CONFIG.logo+'" alt="">';
+const IMG=f=>CONFIG.img+f;
+const fmtH=h=>{h=h%24;const ap=h>=12?"PM":"AM";const x=h%12||12;return x+" "+ap};
+const money=n=>CONFIG.currency+" "+n;
+
+/* ---------------- build the 3D club ---------------- */
+const N=CONFIG.nets.length, LW=104, GAP=30, LL=440;
+const lanesW=N*LW+(N-1)*GAP;
+const W=lanesW+120+300+60, H=780;
+const world=$("#world");
+world.style.cssText+=`width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px`;
+let html='<div class="ground"></div>';
+function box(x,y,w,d,h,cls,extra){
+ return `<div class="box ${cls||""}" style="left:${x}px;top:${y}px;width:${w}px;height:${d}px">
+ <i class="f-top" style="transform:translateZ(${h}px)">${extra||""}</i>
+ <i class="f-s" style="left:0;top:${d}px;width:${w}px;height:${h}px;transform-origin:top;transform:rotateX(90deg)"></i>
+ <i class="f-n" style="left:0;top:${-h}px;width:${w}px;height:${h}px;transform-origin:bottom;transform:rotateX(-90deg)"></i>
+ <i class="f-w" style="left:${-h}px;top:0;width:${h}px;height:${d}px;transform-origin:right;transform:rotateY(90deg)"></i>
+ <i class="f-e" style="left:${w}px;top:0;width:${h}px;height:${d}px;transform-origin:left;transform:rotateY(-90deg)"></i></div>`;
+}
+// road + entrance
+html+=`<div class="road" style="left:0;top:${H-90}px;width:${W}px;height:90px;border-radius:0 0 26px 26px"></div>`;
+// lanes
+const LX=[],LY=70;
+const NH=62; // net height
+for(let i=0;i<N;i++){
+ const x=60+i*(LW+GAP);LX.push(x+LW/2);
+ html+=`<div class="box lane" id="lane${i}" style="left:${x}px;top:${LY}px;width:${LW}px;height:${LL}px">
+  <div class="turf"></div>
+  <div class="stumps" style="top:${LL*.1}px"><i style="left:3px"></i><i style="left:8px"></i><i style="left:13px"></i></div>
+  <div class="stumps" style="top:${LL*.9}px"><i style="left:3px"></i><i style="left:8px"></i><i style="left:13px"></i></div>
+  <i class="mesh" style="position:absolute;left:0;top:0;width:${LW}px;height:${LL}px;transform:translateZ(${NH}px);opacity:.55"></i>
+  <i class="mesh" style="position:absolute;left:${-NH}px;top:0;width:${NH}px;height:${LL}px;transform-origin:right;transform:rotateY(90deg)"></i>
+  <i class="mesh" style="position:absolute;left:${LW}px;top:0;width:${NH}px;height:${LL}px;transform-origin:left;transform:rotateY(-90deg)"></i>
+  <i class="mesh" style="position:absolute;left:0;top:${-NH}px;width:${LW}px;height:${NH}px;transform-origin:bottom;transform:rotateX(-90deg)"></i>
+ </div>`;
+}
+// floodlight poles at both ends of the lane block
+const poles=[[30,40],[60+lanesW+30,40],[30,LY+LL+20],[60+lanesW+30,LY+LL+20]];
+poles.forEach(([x,y])=>{html+=box(x-4,y-4,8,8,190,"pole",`<div class="lamp" style="left:-9px;top:-9px"></div>`);
+ html+=`<div class="pool" style="left:${x-170}px;top:${y-170}px;width:340px;height:340px"></div>`});
+// clubhouse & cafe
+const CX=60+lanesW+70;
+html+=box(CX,70,280,170,70,"bld");
+html+=`<div class="box" style="left:${CX}px;top:250px;width:280px;height:26px;background:rgba(255,215,107,.18);border-radius:4px"></div>`;
+// parking with cars
+html+=`<div class="lot" style="left:${CX}px;top:310px;width:280px;height:250px"></div>`;
+const carC=["#e8e8e8","#2b2f36","#b91c1c","#e8e8e8","#1e3a8a","#9ca3af"];
+[[0,330],[1,330],[2,330],[4,330],[1,470],[3,470]].forEach(([c,cy],k)=>{html+=box(CX+16+c*52,cy,30,58,16,"car",`<div style="position:absolute;inset:12px 3px 18px;background:rgba(20,30,40,.85);border-radius:3px"></div>`).replace('class="box car"',`class="box car" data-c="${carC[k]}"`)});
+// palms along the road
+for(let k=0;k<7;k++){const x=40+k*((W-80)/6);html+=box(x-5,H-112,10,10,90,"palm",`<div class="crown" style="transform:translateZ(1px)"></div>`)}
+html+=`<div class="gate" style="left:${CX+40}px;top:${H-62}px">ENTRANCE →</div>`;
+
+// floating labels
+html+='<div class="tags">';
+CONFIG.nets.forEach((n,i)=>{
+ html+=`<div class="tag3" style="left:${LX[i]}px;top:${LY+LL*(i%2?.62:.38)}px;--h:${NH+30}px"><div><div class="pin" data-net="${i}"><div class="bub">${n.name}<small id="free${i}"></small></div><div class="stem"></div></div></div></div>`;
+});
+html+=`<div class="tag3" style="left:${CX+140}px;top:155px;--h:120px"><div><div class="pin soft"><div class="bub">☕ Café & Reception</div><div class="stem"></div></div></div></div>`;
+html+=`<div class="tag3" style="left:${CX+140}px;top:440px;--h:60px"><div><div class="pin soft"><div class="bub">🅿️ Free parking</div><div class="stem"></div></div></div></div>`;
+html+='</div>';
+world.innerHTML=html;
+world.querySelectorAll(".car").forEach(c=>{const col=c.dataset.c;c.querySelectorAll("i").forEach(f=>f.style.background=col)});
+world.querySelectorAll(".car .f-top").forEach(f=>f.style.background=f.parentNode.dataset.c);
+
+/* ---------------- camera ---------------- */
+const cam={rx:62,rz:-38,s:.62,cx:W/2,cy:H/2,oy:30,ox:0};
+let base=1;
+function fit(){const st=$("#stage").getBoundingClientRect();base=Math.min(st.width/(W*.92),st.height/(H*.95));if(st.width<600)base=Math.max(base,st.width/(W*.62));apply()}
+function apply(){
+ const s=cam.s*base;
+ world.style.transform=`translate(${cam.ox}px,${cam.oy}px) scale(${s}) rotateX(${cam.rx}deg) rotateZ(${cam.rz}deg) translate(${W/2-cam.cx}px,${H/2-cam.cy}px)`;
+ world.style.setProperty("--rx",cam.rx+"deg");world.style.setProperty("--rz",cam.rz+"deg");
+ world.style.setProperty("--is",(1/s).toFixed(4));
+}
+let tween=null,idle=0,idleOn=false,idleT0=0;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function fly(to,ms){return new Promise(res=>{const from={...cam},t0=performance.now();idleOn=false;
+ cancelAnimationFrame(tween);
+ const step=now=>{let t=Math.min(1,(now-t0)/ms);const e=ease(t);for(const k in to)cam[k]=from[k]+(to[k]-from[k])*e;apply();
+  if(t<1)tween=requestAnimationFrame(step);else res()};tween=requestAnimationFrame(step)})}
+function startIdle(amp){idleOn=true;const z0=cam.rz;idleT0=performance.now();
+ const loop=now=>{if(!idleOn)return;cam.rz=z0+Math.sin((now-idleT0)/2600)*amp;apply();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+window.addEventListener("resize",fit);fit();
+
+const MOB=()=>innerWidth<900, SH=()=>$("#stage").clientHeight;
+const VIEWS={
+ intro:()=>({rx:64,rz:-40,s:.58,cx:W/2,cy:H/2,oy:MOB()?-SH()*.12:-40,ox:0}),
+ club:()=>MOB()?{rx:50,rz:-14,s:.78,cx:60+lanesW*.62,cy:LY+LL*.5,oy:-SH()*.2,ox:0}:{rx:54,rz:-22,s:.82,cx:W/2-20,cy:H/2-10,oy:-10,ox:-190},
+ net:i=>MOB()?{rx:60,rz:-6,s:1.7,cx:LX[i],cy:LY+LL*.55,oy:-SH()*.2,ox:0}:{rx:60,rz:-10,s:1.45,cx:LX[i],cy:LY+LL*.5,oy:-20,ox:-200},
+ dive:i=>({rx:82,rz:0,s:5.5,cx:LX[i],cy:LY+LL*.55,oy:0,ox:0})
+};
+
+/* ---------------- availability (sample) ---------------- */
+function rnd(seed){let x=Math.sin(seed)*10000;return x-Math.floor(x)}
+const today=new Date();today.setHours(0,0,0,0);
+function busy(net,dayIdx,h){return rnd(net*97+dayIdx*31+h*7+today.getDate())<.32}
+function nextFree(i){const now=new Date();let h=Math.max(CONFIG.open,now.getHours()+1);
+ for(;h<CONFIG.close;h++)if(!busy(i,0,h))return h;return null}
+CONFIG.nets.forEach((n,i)=>{const h=nextFree(i);const el=$("#free"+i);
+ if(h===null){el.textContent="Full today";el.className="busy"}else el.textContent="Free "+fmtH(h)});
+
+/* ---------------- flow ---------------- */
+const sheet=$("#sheet"),scene=$("#scene"),photo=$("#photo"),steps=[...$("#steps").children];
+let state={step:0,net:0,shot:0,day:0,slot:null,hrs:1};
+function setStep(k){state.step=k;steps.forEach((s,j)=>{s.className=j<k?"done":j===k?"on":""});$("#back").hidden=k===0}
+function show(h){sheet.classList.remove("on");setTimeout(()=>{sheet.innerHTML=h;sheet.scrollTop=0;sheet.classList.add("on")},h?260:0)}
+function hideSheet(){sheet.classList.remove("on")}
+
+// intro: slow orbit behind the title
+Object.assign(cam,VIEWS.intro());apply();startIdle(10);
+document.body.classList.add("hide-tags");
+
+$("#start").onclick=()=>{ $("#intro").classList.add("gone");$("#credit").style.opacity=0;goClub(); };
+
+async function goClub(){
+ setStep(0);photo.classList.remove("on");scene.classList.remove("blur");
+ world.querySelectorAll(".lane").forEach(l=>l.classList.remove("hot"));
+ world.querySelectorAll(".pin").forEach(p=>p.classList.remove("on"));
+ hideSheet();
+ await fly(VIEWS.club(),1800);
+ document.body.classList.remove("hide-tags");
+ startIdle(6);
+ show(`<div class="kick">Step 1 · Pick your net</div><h2>${N} floodlit cricket nets</h2><p class="s">Tap a net on the map, or choose below.</p>
+  <div class="netlist">${CONFIG.nets.map((n,i)=>`<button class="net" data-net="${i}"><img src="${IMG(n.shots[0].src)}" alt=""><div><b>${n.name} · ${n.type}</b><small>${$("#free"+i).textContent}</small></div><div class="pr">${money(n.price)}<small>per hour</small></div></button>`).join("")}</div>`);
+}
+
+async function pickNet(i){
+ state.net=i;setStep(1);hideSheet();
+ world.querySelectorAll(".lane").forEach((l,j)=>l.classList.toggle("hot",j===i));
+ world.querySelectorAll(".pin[data-net]").forEach(p=>p.classList.toggle("on",+p.dataset.net===i));
+ await fly(VIEWS.net(i),1600);
+ const n=CONFIG.nets[i];
+ show(`<div class="kick">Step 2 · ${n.name}</div><h2>${n.type}</h2>
+  <div class="feats">${n.feats.map(f=>`<span>${f}</span>`).join("")}</div>
+  <div class="price"><b>${money(n.price)}</b><small>/ hour · ${money(n.peak)} after ${fmtH(CONFIG.peakFrom)}</small></div>
+  <div class="row2"><button class="btn ghost" id="other">Other nets</button><button class="btn lime" id="inside">Step inside →</button></div>`);
+ setTimeout(()=>{$("#inside").onclick=goInside;$("#other").onclick=goClub},300);
+}
+
+/* photo stage */
+function coverMap(img,box,fx,fy){const iw=img.naturalWidth||800,ih=img.naturalHeight||600;const s=Math.max(box.width/iw,box.height/ih);
+ const dw=iw*s,dh=ih*s;return [(box.width-dw)/2+fx*dw,(box.height-dh)/2+fy*dh]}
+function buildShots(){
+ const n=CONFIG.nets[state.net];const st=$("#stage").getBoundingClientRect();const tall=st.height>st.width*1.2;
+ photo.innerHTML=n.shots.map((s,k)=>{const src=tall&&s.tall?s.tall:s.src;const hs=tall&&s.hsTall?s.hsTall:s.hs;
+  return `<div class="shot" data-k="${k}"><div class="kb"><img src="${IMG(src)}" alt="" data-hs='${JSON.stringify(hs)}'></div></div>`}).join("");
+ photo.querySelectorAll("img").forEach(img=>{const place=()=>{const b=photo.getBoundingClientRect();const kb=img.parentNode;
+  JSON.parse(img.dataset.hs).forEach(([fx,fy,t,left])=>{let [x,y]=coverMap(img,b,fx,fy);
+   x=Math.min(Math.max(x,20),b.width-20);y=Math.min(Math.max(y,140),b.height*0.62);
+   const d=document.createElement("div");d.className="hs"+(x>b.width*.5?" l":"");d.style.left=x+"px";d.style.top=y+"px";d.innerHTML=`<i></i><span>${t}</span>`;kb.appendChild(d)})};
+  img.complete?place():img.onload=place});
+}
+async function goInside(){
+ setStep(2);hideSheet();document.body.classList.add("hide-tags");idleOn=false;
+ buildShots();
+ await fly(VIEWS.dive(state.net),1300);
+ scene.classList.add("blur");
+ state.shot=0;const first=photo.querySelector(".shot");first.classList.add("in-start");photo.classList.add("on");
+ requestAnimationFrame(()=>{first.classList.add("on");requestAnimationFrame(()=>first.classList.remove("in-start"))});
+ inside();
+}
+function inside(){
+ const n=CONFIG.nets[state.net],tot=n.shots.length,k=state.shot;
+ show(`<div class="kick">Step 3 · Look inside ${n.name}</div><h2>${k===0?"You are on the lane":k===tot-1?"Ready to play?":"Walk around"}</h2>
+  <p class="s">${k+1} / ${tot} · tap the dots on the photo or walk to the next view.</p>
+  <div class="row2">${k<tot-1?`<button class="btn ghost" id="walk">Next view →</button>`:`<button class="btn ghost" id="again">Back to start</button>`}<button class="btn lime" id="book">Book this net</button></div>`);
+ setTimeout(()=>{$("#book").onclick=goBook;if($("#walk"))$("#walk").onclick=walk;if($("#again"))$("#again").onclick=()=>{state.shot=-1;walk()}},300);
+}
+function walk(){
+ const shots=[...photo.querySelectorAll(".shot")];const cur=shots[Math.max(state.shot,0)];
+ state.shot=(state.shot+1)%shots.length;const nx=shots[state.shot];
+ if(cur!==nx){cur.classList.add("out");cur.classList.remove("on");setTimeout(()=>cur.classList.remove("out"),1200)}
+ nx.classList.add("in-start");requestAnimationFrame(()=>{nx.classList.add("on");requestAnimationFrame(()=>nx.classList.remove("in-start"))});
+ inside();
+}
+
+/* booking */
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function rate(h){const n=CONFIG.nets[state.net];return h>=CONFIG.peakFrom?n.peak:n.price}
+function goBook(){setStep(3);renderBook()}
+function renderBook(){
+ const n=CONFIG.nets[state.net];
+ const days=[...Array(6)].map((_,k)=>{const d=new Date(today);d.setDate(d.getDate()+k);return d});
+ const nowH=new Date().getHours();
+ let slots="";for(let h=CONFIG.open;h<CONFIG.close;h++){const off=busy(state.net,state.day,h)||(state.day===0&&h<=nowH);
+  slots+=`<button class="slot${h>=CONFIG.peakFrom?" pk":""}${state.slot===h?" on":""}" data-h="${h}" ${off?"disabled":""}>${fmtH(h)}</button>`}
+ const total=state.slot===null?null:[...Array(state.hrs)].reduce((a,_,k)=>a+rate(state.slot+k),0);
+ const html=`<div class="kick">Step 4 · Book ${n.name}</div><h2>Choose your time</h2>
+  <div class="lbl">Day</div><div class="days">${days.map((d,k)=>`<button class="day${k===state.day?" on":""}" data-d="${k}"><small>${k===0?"Today":DN[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join("")}</div>
+  <div class="lbl">Start time <span style="color:#ffb020;font-weight:700;font-size:11px">● peak</span></div><div class="slots">${slots}</div>
+  <div class="total"><span>${state.slot===null?"Pick a time":fmtH(state.slot)+" – "+fmtH(state.slot+state.hrs)+" · "+state.hrs+" hr"}</span><b>${total===null?"—":money(total)}</b></div>
+  <button class="btn wa" id="send" ${state.slot===null?'style="opacity:.5"':""}><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Book on WhatsApp</button>
+  <p class="note">Sample prices and times · the club confirms every booking</p>`;
+ if(!sheet.classList.contains("on")||!sheet.querySelector(".days"))show(html);else sheet.innerHTML=html;
+ setTimeout(bindBook,sheet.querySelector(".days")?0:300);
+}
+function bindBook(){
+ sheet.querySelectorAll(".day").forEach(b=>b.onclick=()=>{state.day=+b.dataset.d;state.slot=null;renderBook()});
+ sheet.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{if(b.disabled)return;state.slot=+b.dataset.h;renderBook()});
+ const s=$("#send");if(s)s.onclick=()=>{if(state.slot!==null)done()};
+}
+function done(){
+ const n=CONFIG.nets[state.net];const d=new Date(today);d.setDate(d.getDate()+state.day);
+ const day=(state.day===0?"Today":DN[d.getDay()])+" "+d.getDate()+"/"+(d.getMonth()+1);
+ const time=fmtH(state.slot)+" – "+fmtH(state.slot+state.hrs);const total=rate(state.slot);
+ const msg=`Assalam o Alaikum ${CONFIG.name}, I'd like to book:\n• ${n.name} (${n.type})\n• ${day}\n• ${time}\nTotal: ${money(total)}\nMy name: `;
+ const link="https://wa.me/"+CONFIG.phone+"?text="+encodeURIComponent(msg);
+ show(`<div class="done-ic">✓</div><h2 style="text-align:center">Your booking is ready</h2><p class="s" style="text-align:center">Send it on WhatsApp and the club confirms your slot.</p>
+  <div class="sumlist"><div><span>Net</span><b>${n.name} · ${n.type}</b></div><div><span>Day</span><b>${day}</b></div><div><span>Time</span><b>${time}</b></div><div><span>Total</span><b>${money(total)}</b></div></div>
+  <a class="btn wa" href="${link}" target="_blank" rel="noopener" id="open"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Open WhatsApp</a>
+  <p class="note">${CONFIG.credits}</p><div class="made">Want a 3D tour website like this for your business? <a href="https://qunabdigital.com/contact.html" target="_blank" rel="noopener">QuNab Digital</a></div>`);
+ if(VIDEO)setTimeout(()=>{const o=$("#open");o&&o.removeAttribute("href")},300);
+}
+
+$("#back").onclick=()=>{
+ if(state.step===3){setStep(2);inside()}
+ else if(state.step===2){photo.classList.remove("on");scene.classList.remove("blur");pickNet(state.net)}
+ else if(state.step===1)goClub();
+};
+// net pins & list (club + net steps)
+document.addEventListener("click",e=>{const t=e.target.closest("[data-net]");if(!t||!$("#intro").classList.contains("gone"))return;if(state.step<=1)pickNet(+t.dataset.net)},true);
+
+// drag to look around on the club map
+let drag=null;
+$("#scene").addEventListener("pointerdown",e=>{if(state.step>1)return;drag={x:e.clientX,rz:cam.rz};idleOn=false});
+window.addEventListener("pointermove",e=>{if(!drag)return;cam.rz=drag.rz+(e.clientX-drag.x)*.25;apply()});
+window.addEventListener("pointerup",()=>{if(drag){drag=null}});
+})();
+</script>
+</body>
+</html>
