@@ -1,5 +1,9 @@
 /preview/*
   X-Robots-Tag: noindex, nofollow
+/email-templates/*
+  X-Robots-Tag: noindex, nofollow
+/404.html
+  X-Robots-Tag: noindex
 
 # CSS/JS: always check for a newer version (files carry ?v=... so updates show at once)
 /assets/*.css
