@@ -12,8 +12,12 @@ window.QUNAB = {
   whatsapp: "966556929516",
 
   email: "info@qunabdigital.com",
-  // Social links: paste the full link. Leave "" to hide. They show in the footer automatically.
-  instagram: "",                          // e.g. "https://instagram.com/qunabdigital"
+  // Instagram username (without @), e.g. "qunabdigital". A full profile link also works.
+  // When filled in: a pink "Message us on Instagram" button appears on the contact page,
+  // in the mobile menu, as a small round button above the WhatsApp button, and in the footer.
+  // It opens an Instagram DM (ig.me/m/username). Leave "" to hide all of them.
+  instagram: "qunabdigital",
+  // Facebook: paste the full page link. Leave "" to hide. It shows in the footer.
   facebook: "",                           // e.g. "https://facebook.com/qunabdigital"
 
   // Google Analytics 4 "Measurement ID", e.g. "G-ABC123XYZ". Leave "" = no analytics loaded.

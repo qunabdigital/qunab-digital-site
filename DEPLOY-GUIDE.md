@@ -53,7 +53,8 @@ Yeh poori website sirf HTML/CSS/JS hai. Isay chalane ke liye Lovable ke credits 
 - `addons`: extra language, extra page, logo, email setup ki prices (0 = "Free").
 - `testimonials`: sirf ASLI client ki baat. Jab tak list khaali hai, "What clients say" hissa chhupa rehta hai.
 - `analyticsId`: Google Analytics ka "G-..." ID. Khaali ho to analytics load nahi hota. WhatsApp clicks ka event naam `whatsapp_click` hai.
-- `instagram`, `facebook`: link daalte hi footer mein khud aa jate hain.
+- `instagram`: sirf username likhein (jaise `qunabdigital`, @ ke baghair). Is se contact page par "Message us on Instagram" button, mobile menu mein button, WhatsApp ke upar chhota gol Instagram button aur footer link khud aa jate hain. Click karne par Instagram DM khulta hai (ig.me/m/username). Khali chhorein to sab chhup jata hai.
+- `facebook`: poora link daalte hi footer mein khud aa jata hai.
 
 ## 8. Arabic pages (/ar/)
 `ar/` folder ke pages khud bante hain (English page + `assets/i18n-ar.js` se).
