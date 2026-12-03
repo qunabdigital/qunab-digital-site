@@ -8,6 +8,9 @@ Already added: big-chef, alis-kitchen, karachi-darbaar, peshawar-grill, redapple
                khosh-hal, subhan-center, pinaki-palette, paan-ki-dukaan, ta3mya-food-truck,
                sports-booking (cricket nets / padel / football demo with time-slot booking;
                own name via ?name=Club%20Name&ar=...&phone=9665xxxxxxx, Arabic via ?lang=ar)
+               jeddah-cricket-nets (interactive 3D club tour: fly over the nets, pick a net,
+               look inside, book on WhatsApp; ?name=...&phone=9665xxxxxxx; change the CONFIG
+               block for the number of nets, prices, hours and photos)
 
 NEW FOOD TRUCK / RESTAURANT CLIENT
 1. Copy the folder  preview/big-chef  and rename it, e.g.  preview/paan-ki-dukaan
