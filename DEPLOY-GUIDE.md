@@ -5,7 +5,7 @@ Yeh poori website sirf HTML/CSS/JS hai. Isay chalane ke liye Lovable ke credits 
 ## 1. Pehle yeh 3 cheezen badlein (file: `assets/config.js`)
 - `whatsapp`: Rana Nabeel ka WhatsApp number (`966556929516` laga hua hai).
 - `email`: `info@qunabdigital.com` (Namecheap forwarding se qunabdigital@gmail.com par aati hai)
-- `team`: About page par sirf "Rana Nabeel" ka naam hai; designer ka naam khaali hai (sirf role dikhta hai).
+- `team`: About page par aik hi card hai: "Rana Nabeel — Designer, Developer & Client Experience" (`partnerName`).
 - Portfolio mein My Little Muslim Stars ka link `link: ""` mein daal dein.
 
 ## 2. Free mein live karna (sab se aasaan: Netlify Drop)
@@ -53,7 +53,7 @@ Yeh poori website sirf HTML/CSS/JS hai. Isay chalane ke liye Lovable ke credits 
 - `addons`: extra language, extra page, logo, email setup ki prices (0 = "Free").
 - `testimonials`: sirf ASLI client ki baat. Jab tak list khaali hai, "What clients say" hissa chhupa rehta hai.
 - `analyticsId`: Google Analytics ka "G-..." ID. Khaali ho to analytics load nahi hota. WhatsApp clicks ka event naam `whatsapp_click` hai.
-- `instagram`: sirf username likhein (jaise `qunabdigital`, @ ke baghair). Is se contact page par "Message us on Instagram" button, mobile menu mein button, WhatsApp ke upar chhota gol Instagram button aur footer link khud aa jate hain. Click karne par Instagram DM khulta hai (ig.me/m/username). Khali chhorein to sab chhup jata hai.
+- `instagram`: sirf username likhein (jaise `qunabdigital`, @ ke baghair). Is se contact page par "Message us on Instagram" button, mobile menu mein button, WhatsApp ke upar chhota gol Instagram button aur footer link khud aa jate hain. Click karne par Instagram profile khulta hai (instagram.com/username). Khali chhorein to sab chhup jata hai.
 - `facebook`: poora link daalte hi footer mein khud aa jata hai.
 
 ## 8. Arabic pages (/ar/)

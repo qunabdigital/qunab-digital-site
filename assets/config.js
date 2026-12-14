@@ -15,7 +15,7 @@ window.QUNAB = {
   // Instagram username (without @), e.g. "qunabdigital". A full profile link also works.
   // When filled in: a pink "Message us on Instagram" button appears on the contact page,
   // in the mobile menu, as a small round button above the WhatsApp button, and in the footer.
-  // It opens an Instagram DM (ig.me/m/username). Leave "" to hide all of them.
+  // It opens the Instagram profile (instagram.com/username). Leave "" to hide all of them.
   instagram: "qunabdigital",
   // Facebook: paste the full page link. Leave "" to hide. It shows in the footer.
   facebook: "",                           // e.g. "https://facebook.com/qunabdigital"

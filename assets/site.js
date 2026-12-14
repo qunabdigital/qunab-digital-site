@@ -52,8 +52,9 @@
     var m = v.match(/instagram\.com\/([A-Za-z0-9._]+)/i) || v.match(/^@?([A-Za-z0-9._]+)\/?$/);
     return m ? m[1] : '';
   })(C.instagram);
-  var igDm = igUser ? 'https://ig.me/m/' + igUser : '';
-  var igProfile = igUser ? 'https://www.instagram.com/' + igUser + '/' : '';
+  // All Instagram buttons and links open the profile page.
+  var igDm = igUser ? 'https://instagram.com/' + igUser : '';
+  var igProfile = igDm;
   function igBtn(size) {
     return '<a class="btn btn-ig btn-block" href="' + igDm + '" target="_blank" rel="noopener" data-track-ig="menu">' + QIcon('ig', size || 19) + t('cta.igUs', 'Message us on Instagram') + '</a>';
   }
@@ -130,6 +131,17 @@
       document.body.appendChild(ig);
       document.body.classList.add('has-ig');
     }
+
+    // Phones: slide the floating buttons away while scrolling down through the
+    // page, so they never sit on top of cards and pictures; they come back when
+    // scrolling up, near the top and at the end of the page.
+    var lastY = scrollY, mq = window.matchMedia('(max-width:640px)');
+    window.addEventListener('scroll', function () {
+      var y = scrollY, nearEnd = y + innerHeight > document.documentElement.scrollHeight - 160;
+      var hide = mq.matches && y > 240 && y > lastY + 2 && !nearEnd;
+      if (hide || y < lastY - 2 || y <= 240 || nearEnd) document.body.classList.toggle('float-away', hide);
+      lastY = y;
+    }, { passive: true });
   }
 
   /* ---------- apply language to page ---------- */
