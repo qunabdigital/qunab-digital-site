@@ -132,16 +132,16 @@
       document.body.classList.add('has-ig');
     }
 
-    // Phones: slide the floating buttons away while scrolling down through the
-    // page, so they never sit on top of cards and pictures; they come back when
-    // scrolling up, near the top and at the end of the page.
-    var lastY = scrollY, mq = window.matchMedia('(max-width:640px)');
-    window.addEventListener('scroll', function () {
+    // Phones: the floating buttons show only at the top and at the end of the
+    // page, so they never sit on top of cards, pictures or text in between.
+    var mq = window.matchMedia('(max-width:640px)');
+    function floatPos() {
       var y = scrollY, nearEnd = y + innerHeight > document.documentElement.scrollHeight - 160;
-      var hide = mq.matches && y > 240 && y > lastY + 2 && !nearEnd;
-      if (hide || y < lastY - 2 || y <= 240 || nearEnd) document.body.classList.toggle('float-away', hide);
-      lastY = y;
-    }, { passive: true });
+      document.body.classList.toggle('float-away', mq.matches && y > 240 && !nearEnd);
+    }
+    window.addEventListener('scroll', floatPos, { passive: true });
+    window.addEventListener('resize', floatPos);
+    floatPos();
   }
 
   /* ---------- apply language to page ---------- */

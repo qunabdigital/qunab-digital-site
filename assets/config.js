@@ -8,8 +8,8 @@ window.QUNAB = {
   domain: "qunabdigital.com",
 
   // WhatsApp number with country code, digits only (no +, no spaces).
-  // Rana Nabeel (+966 55 692 9516)
-  whatsapp: "966556929516",
+  // Rana Nabeel (+966 54 499 0949)
+  whatsapp: "966544990949",
 
   email: "info@qunabdigital.com",
   // Instagram username (without @), e.g. "qunabdigital". A full profile link also works.

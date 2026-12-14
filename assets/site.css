@@ -601,32 +601,31 @@ html[dir="rtl"] .lb-next svg{transform:none}
 }
 
 /* =========================================================
-   Readability on phones in dark mode (Dec 2026)
-   Some phone browsers paint a dark background behind the page while the
-   hero text stays dark. 1) The site asks to be shown light only
-   (color-scheme, also as a <meta> in every page). 2) If the phone is in
-   dark mode anyway, the home hero and the inner-page headers become a
-   deliberate navy band with white text, so they read well either way.
+   Readable hero and page headers (Dec 2026)
+   Some phone browsers paint a dark background behind the page in dark mode
+   while dark text stays dark. So the site asks to be shown light only
+   (color-scheme, also as a <meta> in every page), and the home hero and the
+   inner-page headers are always a navy band with white text and no purple
+   shape behind the words: readable in light mode, dark mode and forced dark.
    ========================================================= */
 :root{color-scheme:only light}
-@media (prefers-color-scheme:dark){
-  html body .hero.q-hero{background:linear-gradient(135deg,#151C33 0%,var(--navy) 50%,#231C47 100%)}
-  .q-hero .q-silk span{opacity:.28}
-  .q-hero .q-silk .m5,.q-hero .q-silk .sheen,.q-hero .q-silk .rb4{display:none}
-  .q-hero .q-silk .dots{opacity:.35}
-  .hero h1{color:#fff}
-  .hero .grad-text{background-image:linear-gradient(120deg,#B9A3F0 10%,#D7C8FA 55%,#E9C98F 100%)}
-  .hero .lead{color:#D5DAEA}
-  .hero .chips{color:#E8EAF4}
-  .hero .chips .qi{color:#C4B2F6}
-  .scroll-hint .mouse{border-color:#fff}
+html body .hero.q-hero{background:linear-gradient(135deg,#151C33 0%,var(--navy) 50%,#231C47 100%)}
+.q-hero .q-silk span{opacity:.28}
+.q-hero .q-silk .m5,.q-hero .q-silk .sheen,.q-hero .q-silk .rb4{display:none}
+.q-hero .q-silk .ribbons{opacity:.45}
+.q-hero .q-silk .dots{opacity:.35}
+.hero h1{color:#fff}
+.hero .grad-text{background-image:linear-gradient(120deg,#C9B8FA 10%,#E4DAFD 55%,#F0D49E 100%)}
+.hero .lead{color:#E6E9F3}
+.hero .chips{color:#F1F2F8}
+.hero .chips .qi{color:#CFC0FA}
+.scroll-hint .mouse{border-color:#fff}
 
-  .page-hero{background:var(--navy);margin-bottom:28px}
-  .page-hero::before{background:radial-gradient(closest-side,rgba(139,115,224,.42),transparent)}
-  .page-hero h1{color:#fff}
-  .page-hero p,.page-hero .lead{color:#D5DAEA}
-  .page-hero a:not(.btn){color:#D7C8FA}
-}
+.page-hero{background:var(--navy);margin-bottom:28px}
+.page-hero::before{display:none}
+.page-hero h1{color:#fff}
+.page-hero p,.page-hero .lead{color:#E6E9F3}
+.page-hero a:not(.btn){color:#E4DAFD}
 
 /* Floating WhatsApp / Instagram on phones: smaller, tucked into the corner,
    and extra space at the end of the page so they never cover the last content. */

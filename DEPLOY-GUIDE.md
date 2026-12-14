@@ -3,7 +3,7 @@
 Yeh poori website sirf HTML/CSS/JS hai. Isay chalane ke liye Lovable ke credits nahi lagte aur hosting free hai.
 
 ## 1. Pehle yeh 3 cheezen badlein (file: `assets/config.js`)
-- `whatsapp`: Rana Nabeel ka WhatsApp number (`966556929516` laga hua hai).
+- `whatsapp`: Rana Nabeel ka WhatsApp number (`966544990949` laga hua hai).
 - `email`: `info@qunabdigital.com` (Namecheap forwarding se qunabdigital@gmail.com par aati hai)
 - `team`: About page par aik hi card hai: "Rana Nabeel — Designer, Developer & Client Experience" (`partnerName`).
 - Portfolio mein My Little Muslim Stars ka link `link: ""` mein daal dein.

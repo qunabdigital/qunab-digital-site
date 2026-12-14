@@ -2,7 +2,7 @@
    A preview link carries all its data after the "#", compressed. Nothing is stored on a server. */
 (function () {
   var QN = window.QUNAB || {};
-  var OWNER_WA = (QN.whatsapp || '966556929516').replace(/\D/g, '');
+  var OWNER_WA = (QN.whatsapp || '966544990949').replace(/\D/g, '');
 
   /* ---------- link encode / decode ---------- */
   function b64u(bytes) {
