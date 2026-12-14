@@ -8,14 +8,14 @@ window.QUNAB = {
   domain: "qunabdigital.com",
 
   // WhatsApp number with country code, digits only (no +, no spaces).
-  // Rana Nabeel (+966 55 692 9516)
-  whatsapp: "966556929516",
+  // Rana Nabeel (+966 54 499 0949)
+  whatsapp: "966544990949",
 
   email: "info@qunabdigital.com",
   // Instagram username (without @), e.g. "qunabdigital". A full profile link also works.
   // When filled in: a pink "Message us on Instagram" button appears on the contact page,
   // in the mobile menu, as a small round button above the WhatsApp button, and in the footer.
-  // It opens an Instagram DM (ig.me/m/username). Leave "" to hide all of them.
+  // It opens the Instagram profile (instagram.com/username). Leave "" to hide all of them.
   instagram: "qunabdigital",
   // Facebook: paste the full page link. Leave "" to hide. It shows in the footer.
   facebook: "",                           // e.g. "https://facebook.com/qunabdigital"
