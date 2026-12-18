@@ -310,7 +310,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#08080a;m
  .mbar a,.mbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:700;color:#a1a1aa;transition:color .2s}
  .mbar .on{color:var(--o2)}
  .mbar .wa{color:var(--wa)}
- .mbar .cnt{top:6px;inset-inline-end:calc(50% - 22px)}
+ .mbar .cnt{top:6px;inset-inline:auto!important;left:50%!important;margin-left:6px}
  .hact .cartbtn{display:none}
  .fab{width:54px;height:54px;bottom:calc(var(--bb) + 14px);inset-inline-end:14px}
 }
@@ -464,6 +464,33 @@ html[dir=rtl] .vall svg{transform:scaleX(-1)}
 .legal{margin-top:16px}
 @media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}
 
+/* ---- v3 fixes ---- */
+.pim .tag,.cat .tag,.hrim .tag{font-size:9px;font-weight:600;padding:1px 7px;background:rgba(0,0,0,.42);border:0;color:rgba(255,255,255,.5);letter-spacing:0;backdrop-filter:blur(4px)}
+.fab{transition:transform .35s var(--ease),opacity .3s}
+.fab.hide,.fab.away{transform:scale(.4);opacity:0;pointer-events:none}
+@media(max-width:760px){
+ .fab{width:48px;height:48px;bottom:calc(var(--bb) + 18px);inset-inline-end:14px}
+ .fab svg{width:26px;height:26px}
+ .toast{bottom:calc(var(--bb) + 16px);width:max-content;max-width:calc(100% - 28px);white-space:normal;font-size:15px}
+ .mbar .cnt{top:2px;margin-left:7px;min-width:18px;height:18px;line-height:18px;font-size:10.5px;padding:0 5px;box-shadow:0 0 0 2px #0c0c0d}
+ .mbar a,.mbar button{padding-top:4px}
+}
+/* checkout */
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:#27272a;font-style:normal}
+.steps i.on{background:var(--og)}
+.stl{font-size:13px;color:var(--mute);font-weight:700;margin-bottom:4px}
+.fm .opt,.opt{display:flex;margin:0 0 10px;font-size:inherit;color:inherit;font-weight:400;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line2);cursor:pointer;margin-bottom:10px;transition:.2s}
+.opt input{width:18px;height:18px;accent-color:var(--o1);flex:none}
+.opt:has(input:checked){border-color:var(--o1);background:rgba(242,140,27,.08)}
+.opt b{display:block;font-size:15px}.opt div>span{display:block;font-size:13px;color:var(--mute);line-height:1.45}
+.opt .pr2{margin-inline-start:auto;font-weight:800;font-family:Montserrat,sans-serif;white-space:nowrap;font-size:14px}
+.pl{direction:ltr;height:28px;min-width:58px;padding:0 8px;white-space:nowrap;flex-wrap:nowrap;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;font:800 13px/1 Montserrat,sans-serif;background:#fff;color:#111}
+.pl>*{flex:none}
+.pls{flex:none;max-width:56%;display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end}
+.vat{font-size:12.5px;color:var(--mute2);margin:-2px 0 8px}
+.lnote{font-size:11.5px;color:var(--mute2);margin-top:4px}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(0,0,0,.25);border-top-color:#111;animation:spin .8s linear infinite}
 @media (prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
  .hrim .rot,.beam,.hero .bg,.mq,.fab:before{animation:none!important}
@@ -576,18 +603,6 @@ html[dir=rtl] .vall svg{transform:scaleX(-1)}
   <div class="mk rv" id="mk"></div>
  </div>
 </section>
-<section id="stats">
- <div class="w">
-  <div class="stats rv">
-   <div class="stat"><b data-count="12000" data-pre="+">0</b><span data-t="s1">طقم جنوط تم تركيبه</span></div>
-   <div class="stat"><b data-count="350" data-pre="+">0</b><span data-t="s2">موديل متوفر</span></div>
-   <div class="stat"><b data-count="40" data-pre="+">0</b><span data-t="s3">علامة تجارية</span></div>
-   <div class="stat"><b data-count="8" data-pre="+">0</b><span data-t="s4">سنوات خبرة</span></div>
-  </div>
-  <div class="statnote"><span class="tag" data-t="statNote">أرقام توضيحية، تُستبدل بالأرقام الحقيقية</span></div>
- </div>
-</section>
-
 <div style="margin-top:72px">
  <div class="brands" aria-label="Brands"><div class="mq" id="mq"></div></div>
  <p class="bnote" data-t="bNote">شعارات العلامات هنا للعرض فقط، وتُستبدل بالعلامات التي تبيعونها</p>
@@ -772,7 +787,7 @@ const T={
   f1:"مقاس مضمون",f1p:"نتأكد من المقاس قبل التركيب",f2:"تركيب احترافي",f2p:"ترصيص وميزان بأجهزة حديثة",f3:"منتجات مختارة",f3p:"جودة وأمان وثبات على الطريق",f4:"توصيل سريع",f4p:"داخل المدينة وخارجها",dir:"الاتجاهات",
   bH:"غير متأكد من المقاس؟",bP:"أرسل لنا صورة سيارتك ونقترح لك أفضل جنط ومقاس.",bBtn:"اسألنا على واتساب",fAbout:"علامة متخصصة في جنوط وإطارات السيارات عالية الجودة، تجمع بين الأداء والمتانة والتصاميم العصرية.",fShop:"المتجر",fContact:"تواصل معنا",made:"معاينة مجانية من",
   mHome:"الرئيسية",mShop:"المتجر",mCart:"السلة",view:"عرض السلة",added:"تمت الإضافة للسلة",cart:"سلة المشتريات",empty:"سلتك فارغة حالياً",browse:"تصفح المنتجات",subtotal:"المجموع الفرعي",fit:"التركيب والترصيص",free:"مجاني",total:"الإجمالي",checkout:"إتمام الطلب",
-  details:"بيانات الطلب",name:"الاسم",phone:"رقم الجوال",city:"المدينة",addr:"الحي / العنوان",pay:"طريقة الدفع",cod:"الدفع عند الاستلام",card:"مدى / بطاقة عند التركيب",bank:"تحويل بنكي",place:"تأكيد الطلب",back:"رجوع",
+  details:"بياناتك",delivery:"الاستلام",step:"الخطوة",next:"التالي",email:"البريد الإلكتروني (اختياري)",delHome:"توصيل للمنزل",delHomeP:"خلال 2 إلى 5 أيام عمل",delPick:"استلام وتركيب في الورشة",delPickP:"تركيب وترصيص مجاني في معرض إيليت ويلز",delNote:"رسوم التوصيل توضيحية وتُحدد حسب المدينة.",vatL:"ضريبة القيمة المضافة 15% (مشمولة)",vatNote:"جميع الأسعار شاملة ضريبة القيمة المضافة 15%.",pm_mada:"مدى",pm_apple:"Apple Pay",pm_card:"بطاقة ائتمانية",pm_bnpl:"تقسيط تابي / تمارا",pm_cod:"الدفع عند الاستلام",bnplP:"4 دفعات بدون فوائد",logoNote:"الشعارات هنا للعرض وتُستبدل بالشعارات الرسمية عند تفعيل الدفع.",payNow:"ادفع",noCharge:"معاينة تجريبية: لن يتم خصم أي مبلغ ولن يُرسل أي طلب.",name:"الاسم",phone:"رقم الجوال",city:"المدينة",addr:"الحي / العنوان",pay:"طريقة الدفع",cod:"الدفع عند الاستلام",card:"مدى / بطاقة عند التركيب",bank:"تحويل بنكي",place:"تأكيد الطلب",back:"رجوع",
   demo:"هذه معاينة: لن يتم إرسال أي طلب أو دفع.",doneH:"تم استلام طلبك!",doneP:"سيتواصل معك فريق إيليت ويلز لتأكيد الموعد والمقاس.",sendWa:"أرسل الطلب على واتساب",cont:"متابعة التسوق",
   black:"أسود",silver:"فضي",bronze:"برونزي",gun:"رمادي غامق",orange:"برتقالي",cities:["جدة","الرياض","مكة","المدينة","الدمام"],waHi:"السلام عليكم، أرغب بالاستفسار عن",waSpot:"السلام عليكم، أرغب بطلب",reqd:"الرجاء تعبئة الاسم ورقم الجوال"},
  en:{kick:"Premium rims & tyres",h1a:"Style starts",h1b:"at the wheels",h1sub:"أناقة تبدأ من الجنوط",lead:"Hand-picked rims and tyres that combine performance, durability and modern design, with professional service and a purchase you can trust.",shopNow:"Shop now",waBtn:"WhatsApp us",phImg:"Placeholder image",
@@ -787,7 +802,7 @@ const T={
   f1:"Guaranteed fit",f1p:"We check fitment before fitting",f2:"Pro installation",f2p:"Balancing and alignment",f3:"Curated products",f3p:"Quality, safety and road stability",f4:"Fast delivery",f4p:"In the city and beyond",dir:"Directions",
   bH:"Not sure about the size?",bP:"Send us a photo of your car and we'll suggest the right rim and size.",bBtn:"Ask us on WhatsApp",fAbout:"A brand specialising in high-quality automotive rims and tyres, combining performance, durability and modern design.",fShop:"Shop",fContact:"Contact",made:"Free preview by",
   mHome:"Home",mShop:"Shop",mCart:"Cart",view:"View cart",added:"Added to cart",cart:"Your cart",empty:"Your cart is empty",browse:"Browse products",subtotal:"Subtotal",fit:"Fitting & balancing",free:"Free",total:"Total",checkout:"Checkout",
-  details:"Order details",name:"Name",phone:"Mobile number",city:"City",addr:"District / address",pay:"Payment",cod:"Cash on delivery",card:"Mada / card at fitting",bank:"Bank transfer",place:"Place order",back:"Back",
+  details:"Your details",delivery:"Delivery",step:"Step",next:"Next",email:"Email (optional)",delHome:"Home delivery",delHomeP:"Within 2 to 5 working days",delPick:"Pickup & fitting at the workshop",delPickP:"Free fitting and balancing at the Elite Wheels showroom",delNote:"Delivery fees are samples and depend on the city.",vatL:"VAT 15% (included)",vatNote:"All prices include 15% VAT.",pm_mada:"mada",pm_apple:"Apple Pay",pm_card:"Credit card",pm_bnpl:"Tabby / Tamara instalments",pm_cod:"Cash on delivery",bnplP:"4 interest-free payments",logoNote:"Logos shown for preview; official logos are added when payments go live.",payNow:"Pay",noCharge:"Demo preview: nothing is charged and no order is sent.",name:"Name",phone:"Mobile number",city:"City",addr:"District / address",pay:"Payment",cod:"Cash on delivery",card:"Mada / card at fitting",bank:"Bank transfer",place:"Place order",back:"Back",
   demo:"This is a preview: no order or payment is sent.",doneH:"Order received!",doneP:"The Elite Wheels team will contact you to confirm size and fitting time.",sendWa:"Send order on WhatsApp",cont:"Continue shopping",
   black:"Black",silver:"Silver",bronze:"Bronze",gun:"Gunmetal",orange:"Orange",cities:["Jeddah","Riyadh","Makkah","Madinah","Dammam"],waHi:"Hello, I'd like to ask about",waSpot:"Hello, I'd like to order",reqd:"Please fill in name and mobile number"}
 };
@@ -828,6 +843,7 @@ function rimSVG(d,f,opt={}){
  </defs>`;
  let s=`<svg class="rimsvg" viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}`;
  if(d==="lugs"||d==="cap"||d==="lock")return s+accSVG(d,u,F)+"</svg>";
+ if(d.startsWith("tyre"))return s+tyreSVG(d,u)+"</svg>";
  const tyre=d.startsWith("tyre");
  if(tyre){
   s+=`<circle r="99" fill="url(#${u}t)"/>`;
@@ -859,6 +875,28 @@ function rimSVG(d,f,opt={}){
  s+=`<circle r="96" fill="url(#${u}s)" pointer-events="none"/><path d="M-74-58A94 94 0 0 1 14-93" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-84-40A93 93 0 0 1-78-52" stroke="#fff" stroke-opacity=".9" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M66 66A94 94 0 0 1 -8 94" stroke="#fff" stroke-opacity=".12" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
  if(tyre)s+=`</g><path d="M-80-58A99 99 0 0 1 10-98.5" stroke="#fff" stroke-opacity=".12" stroke-width="2" fill="none" stroke-linecap="round"/>`;
  return s+"</svg>";
+}
+function tyreSVG(d,u){
+ const AT=d==="tyreAT",fx=-16,bx=20,rx=60,ry=90,D=Math.PI/180;
+ let s=`<defs><linearGradient id="${u}tw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4a50"/><stop offset=".55" stop-color="#2a2a2e"/><stop offset="1" stop-color="#141416"/></linearGradient>
+ <radialGradient id="${u}ts" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#5c5c63"/><stop offset=".6" stop-color="#2e2e33"/><stop offset="1" stop-color="#18181b"/></radialGradient>
+ <radialGradient id="${u}th"><stop offset=".55" stop-color="#030303"/><stop offset="1" stop-color="#202023"/></radialGradient></defs>`;
+ s+=`<ellipse cx="4" cy="93" rx="74" ry="6" fill="#000" opacity=".65"/>`;
+ s+=`<ellipse cx="${bx}" cy="0" rx="${rx}" ry="${ry}" fill="#1a1a1d" stroke="#3a3a40" stroke-width=".8"/>`;
+ s+=`<path d="M${fx} ${-ry}L${bx} ${-ry}A${rx} ${ry} 0 0 1 ${bx} ${ry}L${fx} ${ry}Z" fill="url(#${u}tw)"/>`;
+ const N=AT?20:34;
+ for(let i=0;i<=N;i++){const th=(-84+168*i/N)*D,y=ry*Math.sin(th),c=Math.cos(th),xf=fx+rx*c,xb=bx+rx*c,w=xb-xf,h=Math.max(1.2,(AT?7:3.2)*c);
+  if(AT){const o=i%2?0:w*.12;[[.04,.44],[.52,.94]].forEach(([p0,p1])=>{s+=`<rect x="${(xf+w*p0+o*.3).toFixed(2)}" y="${(y-h/2).toFixed(2)}" width="${(w*(p1-p0)-2).toFixed(2)}" height="${h.toFixed(2)}" rx="1" fill="#5a5a61" opacity="${(.35+.65*c).toFixed(2)}"/>`})}
+  else s+=`<path d="M${xf.toFixed(2)} ${(y-h).toFixed(2)}L${(xf+w*.5).toFixed(2)} ${(y+h*.6).toFixed(2)}L${xb.toFixed(2)} ${(y-h).toFixed(2)}" stroke="#070708" stroke-width="${(1.1*c+.3).toFixed(2)}" fill="none" opacity="${(.4+.6*c).toFixed(2)}"/>`}
+ [.3,.7].forEach(k=>{const cx=fx+(bx-fx)*k;s+=`<path d="M${cx} ${-ry}A${rx} ${ry} 0 0 1 ${cx} ${ry}" stroke="#050506" stroke-width="${AT?3:2.2}" fill="none"/>`});
+ s+=`<ellipse cx="${fx}" cy="0" rx="${rx}" ry="${ry}" fill="url(#${u}ts)" stroke="#6a6a72" stroke-width=".8"/>`;
+ s+=`<ellipse cx="${fx}" cy="0" rx="${rx-5}" ry="${ry-7}" fill="none" stroke="#2d2d31" stroke-width="1"/><ellipse cx="${fx}" cy="0" rx="${rx*.62}" ry="${ry*.62}" fill="none" stroke="#28282b" stroke-width="2.5"/>`;
+ s+=`<path id="${u}tp" d="M${fx-rx*.8} 0A${rx*.8} ${ry*.8} 0 0 1 ${fx+rx*.8} 0" fill="none"/><text font-family="Montserrat,sans-serif" font-size="7.5" font-weight="800" letter-spacing="2.2" fill="#8a8a92"><textPath href="#${u}tp" startOffset="50%" text-anchor="middle">ELITE WHEELS · ${AT?"ALL TERRAIN":"PERFORMANCE"}</textPath></text>`;
+ s+=`<path id="${u}tq" d="M${fx-rx*.8} 0A${rx*.8} ${ry*.8} 0 0 0 ${fx+rx*.8} 0" fill="none"/><text font-family="Montserrat,sans-serif" font-size="5.5" font-weight="700" letter-spacing="1.5" fill="#6a6a72"><textPath href="#${u}tq" startOffset="50%" text-anchor="middle">TUBELESS · RADIAL</textPath></text>`;
+ s+=`<ellipse cx="${fx}" cy="0" rx="${rx*.55}" ry="${ry*.55}" fill="url(#${u}th)"/><ellipse cx="${fx+6}" cy="0" rx="${rx*.5}" ry="${ry*.5}" fill="none" stroke="#151517" stroke-width="3"/>`;
+ s+=`<path d="M${fx-rx*.86} ${-ry*.45}A${rx} ${ry} 0 0 1 ${fx-rx*.1} ${-ry*.97}" stroke="#fff" stroke-opacity=".22" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ s+=`<path d="M${bx+rx*.98} ${-ry*.2}A${rx} ${ry} 0 0 1 ${bx+rx*.7} ${ry*.7}" stroke="#F28C1B" stroke-opacity=".35" stroke-width="2" fill="none"/>`;
+ return s;
 }
 function hex(x,y,r,fill,u){let p="";for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;p+=(i?"L":"M")+(x+r*Math.cos(a)).toFixed(2)+" "+(y+r*Math.sin(a)).toFixed(2)}return `<path d="${p}Z" fill="${fill}" stroke="#000" stroke-opacity=".4"/>`}
 function accSVG(d,u,F){
@@ -933,7 +971,7 @@ function countUp(el){const to=+el.dataset.count,pre=el.dataset.pre||"";if(reduce
 
 /* ---------- hero + category art ---------- */
 $("#heroRim").insertAdjacentHTML("beforeend",rimSVG("multi","gun"));
-$("#catTyre").innerHTML=`<div style="position:absolute;inset:8% 6% 8% 30%">${rimSVG("tyre","silver")}</div>`;
+$("#catTyre").innerHTML=`<div style="position:absolute;inset:6% 4% 10% 36%">${rimSVG("tyre","silver")}</div><div style="position:absolute;inset:16% 30% 16% 14%;opacity:.55">${rimSVG("tyreAT","black")}</div>`;
 $("#catAcc").innerHTML=`<div style="position:absolute;inset:6% 8% 14% 34%">${rimSVG("cap","black")}</div>`;
 const glyphs=['<path d="M4 20 12 4l8 16" stroke="currentColor" stroke-width="2.4" fill="none"/>','<circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M12 4v16" stroke="currentColor" stroke-width="2.4"/>','<path d="M3 6h18L12 20Z" stroke="currentColor" stroke-width="2.4" fill="none"/>','<rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2.4" fill="none" transform="rotate(45 12 12)"/>'];
 const bHTML=CONFIG.brands.map((b,i)=>`<span class="bl"><svg viewBox="0 0 24 24">${glyphs[i%4]}</svg>${b}</span>`).join("");
@@ -1040,7 +1078,15 @@ function sub(){return cart.reduce((a,b)=>a+b.q*b.price,0)}
 function addToCart(it){const k=it.id+"|"+it.f+"|"+it.size;const ex=cart.find(c=>c.k===k);if(ex)ex.q++;else cart.push({...it,k,q:1});save();badge(true);toast(t("added"));renderCart()}
 function badge(b){const n=count();["#cnt1","#cnt2"].forEach(s=>{const e=$(s);e.textContent=n;e.classList.toggle("on",n>0)});
  if(b)["#cartTop","#mbCart"].forEach(s=>{const e=$(s);e.classList.remove("bounce");void e.offsetWidth;e.classList.add("bounce")})}
-let tt;function toast(m){$("#toastTxt").textContent=m;const e=$("#toast");e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
+let tt;function toast(m){$("#toastTxt").textContent=m;const e=$("#toast");e.classList.add("on");fab.classList.add("hide");clearTimeout(tt);tt=setTimeout(()=>{e.classList.remove("on");if(!$("#drawer").classList.contains("on"))fab.classList.remove("hide")},2600)}
+/* floating WhatsApp: hide whenever it would sit on top of content */
+const FABSEL=".pc,.btn,p,h1,h2,h3,h4,.stat,.fe,.inst,.cc,.mkb,.faq,.finder,.cat,.pays,.sw,.sz,.price,.pspec,.lead,.kick,.h1sub,.tag,.fitbar,.vall,.tabs,.legal,.made,.fg a,.cnt,.prh,.loc,.hint,.stage,.brands,.bnote,.hrim svg";
+let fabRaf=0;function fabCheck(){fabRaf=0;if(innerWidth>760){fab.classList.remove("away");return}
+ const r=fab.getBoundingClientRect(),pad=16,pts=[];for(let i=0;i<5;i++)for(let j=0;j<5;j++)pts.push([r.left-pad+(r.width+2*pad)*i/4,r.top-pad+(r.height+2*pad)*j/4]);
+ const prev=fab.style.visibility;fab.style.visibility="hidden";let hit=false;
+ for(const [x,y] of pts){const el=document.elementFromPoint(x,y);if(el&&el.closest&&el.closest(FABSEL)){hit=true;break}}
+ fab.style.visibility=prev;fab.classList.toggle("away",hit)}
+addEventListener("scroll",()=>{if(!fabRaf)fabRaf=requestAnimationFrame(fabCheck)},{passive:true});addEventListener("resize",fabCheck);setTimeout(fabCheck,400);
 $("#toastView").onclick=e=>{e.preventDefault();$("#toast").classList.remove("on");openCart()};
 let view="cart";
 function openCart(){$("#toast").classList.remove("on");view="cart";renderCart();$("#drawer").classList.add("on");$("#scrim").classList.add("on");fab.classList.add("hide")}
@@ -1049,6 +1095,27 @@ $("#cartTop").onclick=openCart;$("#mbCart").onclick=openCart;$("#dClose").onclic
 addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
 function prod(id){return CONFIG.products.find(p=>p.id===id)}
 function cur(){return T[L].perPc}
+const CO={name:"",phone:"",city:"",addr:"",del:"pickup",pm:"mada"};
+const DELFEE={home:50,pickup:0};
+function vatOf(x){return Math.round(x*15/115)}
+function payLogo(k){
+ if(k==="mada")return `<span class="pl"><svg width="12" height="14" viewBox="0 0 12 14"><rect width="12" height="5.5" rx="1" fill="#84B740"/><rect y="8" width="12" height="5.5" rx="1" fill="#259BD6"/></svg><span style="color:#1d1d1f">mada</span></span>`;
+ if(k==="apple")return `<span class="pl" style="background:#000;color:#fff;border:1px solid #3f3f46"><svg width="12" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.6 2.8-1.3z"/></svg>Pay</span>`;
+ if(k==="visa")return `<span class="pl" style="color:#1A1F71;font-style:italic;font-size:14px;letter-spacing:.02em">VISA</span>`;
+ if(k==="mc")return `<span class="pl"><svg width="30" height="18" viewBox="0 0 30 18"><circle cx="10" cy="9" r="8" fill="#EB001B"/><circle cx="20" cy="9" r="8" fill="#F79E1B"/><path d="M15 2.8a8 8 0 0 1 0 12.4a8 8 0 0 1 0-12.4z" fill="#FF5F00"/></svg></span>`;
+ if(k==="tabby")return `<span class="pl" style="background:#3BFFC1;color:#111">tabby</span>`;
+ if(k==="tamara")return `<span class="pl" style="background:linear-gradient(90deg,#f7a74b,#e85f8d,#8a6cf0);color:#111">tamara</span>`;
+ if(k==="cod")return `<span class="pl" style="background:#1f2a1f;color:#86efac;border:1px solid #2f4a2f"><svg width="16" height="12" viewBox="0 0 16 12"><rect x=".5" y=".5" width="15" height="11" rx="2" fill="none" stroke="#86efac"/><circle cx="8" cy="6" r="2.4" fill="none" stroke="#86efac"/></svg>${L==="ar"?"نقداً":"Cash"}</span>`;
+}
+const PMS=[["mada",["mada"]],["apple",["apple"]],["card",["visa","mc"]],["bnpl",["tabby","tamara"]],["cod",["cod"]]];
+function totals(){const s0=sub(),d=DELFEE[CO.del]||0,tot=s0+d;return {s0,d,tot,vat:vatOf(tot)}}
+function totBig(){const T0=totals();return `<div class="tot big" style="margin:0 0 4px"><span>${t("total")}</span><span>${fmt(T0.tot)} ${cur()}</span></div><p class="vat">${t("vatNote")}</p>`}
+function totHTML(full){const T0=totals();
+ return `<div class="tot"><span>${t("subtotal")}</span><span>${fmt(T0.s0)} ${cur()}</span></div>`+
+ (full?`<div class="tot"><span>${CO.del==="home"?t("delHome"):t("delPick")}</span><span style="color:${T0.d?"inherit":"var(--o2)"}">${T0.d?fmt(T0.d)+" "+cur():t("free")}</span></div>`:`<div class="tot"><span>${t("fit")}</span><span style="color:var(--o2)">${t("free")}</span></div>`)+
+ `<div class="tot"><span>${t("vatL")}</span><span>${fmt(T0.vat)} ${cur()}</span></div>
+ <div class="tot big"><span>${t("total")}</span><span>${fmt(T0.tot)} ${cur()}</span></div><p class="vat">${t("vatNote")}</p>`}
+function steps(n){return `<div class="steps">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div><div class="stl">${t("step")} ${n}/3 · ${[t("details"),t("delivery"),t("pay")][n-1]}</div>`}
 function renderCart(){
  const B=$("#dBody"),F=$("#dFoot");
  if(view==="cart"){$("#dTitle").textContent=t("cart");
@@ -1058,25 +1125,40 @@ function renderCart(){
    <div class="pr">${fmt(c.q*c.price)} <small style="color:var(--mute);font-weight:600">${cur()}</small></div></div>`}).join("");
   $$("#dBody [data-m]").forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.m];c.q--;if(c.q<1)cart.splice(+b.dataset.m,1);save();badge();renderCart()});
   $$("#dBody [data-p]").forEach(b=>b.onclick=()=>{cart[+b.dataset.p].q++;save();badge();renderCart()});
-  F.innerHTML=`<div class="tot"><span>${t("subtotal")}</span><span>${fmt(sub())} ${cur()}</span></div><div class="tot"><span>${t("fit")}</span><span style="color:var(--o2)">${t("free")}</span></div>
-   <div class="tot big"><span>${t("total")}</span><span>${fmt(sub())} ${cur()}</span></div><button class="btn p full" id="toCo">${t("checkout")}</button><p class="demo">${t("sample")} · ${t("demo")}</p>`;
+  F.innerHTML=totHTML(false)+`<button class="btn p full" id="toCo">${t("checkout")}</button><p class="demo">${t("sample")} · ${t("demo")}</p>`;
   $("#toCo").onclick=()=>swap("form");
- }else if(view==="form"){$("#dTitle").textContent=t("details");
-  B.innerHTML=`<form class="fm vt" id="coF" novalidate><label>${t("name")}</label><input id="cN" autocomplete="name">
-   <label>${t("phone")}</label><input id="cP" type="tel" inputmode="tel" placeholder="05XXXXXXXX" dir="ltr" autocomplete="tel">
-   <label>${t("city")}</label><select id="cC">${t("cities").map(c=>`<option>${c}</option>`).join("")}</select>
-   <label>${t("addr")}</label><input id="cA">
-   <label>${t("pay")}</label><div class="pay"><label><input type="radio" name="pm" value="cod" checked>${t("cod")}</label><label><input type="radio" name="pm" value="card">${t("card")}</label><label><input type="radio" name="pm" value="bank">${t("bank")}</label></div>
-   <p class="demo">${t("demo")}</p></form>`;
-  F.innerHTML=`<div class="tot big"><span>${t("total")}</span><span>${fmt(sub())} ${cur()}</span></div><div style="display:flex;gap:10px"><button class="btn g" id="bk">${t("back")}</button><button class="btn p" style="flex:1" id="plc">${t("place")}</button></div>`;
+ }else if(view==="form"){$("#dTitle").textContent=t("checkout");
+  B.innerHTML=`<form class="fm vt" id="coF" novalidate>${steps(1)}<label>${t("name")}</label><input id="cN" autocomplete="name" value="${CO.name}">
+   <label>${t("phone")}</label><input id="cP" type="tel" inputmode="tel" placeholder="05XXXXXXXX" dir="ltr" autocomplete="tel" value="${CO.phone}">
+   <label>${t("city")}</label><select id="cC">${t("cities").map(c=>`<option${c===CO.city?" selected":""}>${c}</option>`).join("")}</select>
+   <label>${t("email")}</label><input id="cE" type="email" dir="ltr" inputmode="email" placeholder="name@email.com"></form>`;
+  F.innerHTML=`<div style="display:flex;gap:10px"><button class="btn g" id="bk">${t("back")}</button><button class="btn p" style="flex:1" id="nx1">${t("next")}</button></div>`;
   $("#bk").onclick=()=>swap("cart");
-  $("#plc").onclick=()=>{if(!$("#cN").value.trim()||!$("#cP").value.trim()){toast(t("reqd"));($("#cN").value.trim()?$("#cP"):$("#cN")).focus();return}
-   const o={no:"EW-"+String(Date.now()).slice(-6),name:$("#cN").value.trim(),city:$("#cC").value,items:cart.map(c=>`${c.q}× ${nm(prod(c.id))}${prod(c.id).fs?" ("+t(c.f)+")":""} ${c.size}`),total:sub()};
-   window._order=o;cart=[];save();badge();swap("done");confetti()};
+  $("#nx1").onclick=()=>{CO.name=$("#cN").value.trim();CO.phone=$("#cP").value.trim();CO.city=$("#cC").value;
+   if(!CO.name||!CO.phone){toast(t("reqd"));(CO.name?$("#cP"):$("#cN")).focus();return}swap("del")};
+ }else if(view==="del"){$("#dTitle").textContent=t("checkout");
+  B.innerHTML=`<div class="fm vt">${steps(2)}
+   <label class="opt"><input type="radio" name="dl" value="pickup"${CO.del==="pickup"?" checked":""}><div><b>${t("delPick")}</b><span>${t("delPickP")}</span></div><span class="pr2" style="color:var(--o2)">${t("free")}</span></label>
+   <label class="opt"><input type="radio" name="dl" value="home"${CO.del==="home"?" checked":""}><div><b>${t("delHome")}</b><span>${t("delHomeP")}</span></div><span class="pr2">${fmt(DELFEE.home)} ${cur()}</span></label>
+   <div id="addrW" style="display:${CO.del==="home"?"block":"none"}"><label>${t("addr")}</label><input id="cA" value="${CO.addr}"></div>
+   <p class="lnote">${t("delNote")}</p><div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">${totHTML(true)}</div></div>`;
+  F.innerHTML=totBig()+`<div style="display:flex;gap:10px"><button class="btn g" id="bk">${t("back")}</button><button class="btn p" style="flex:1" id="nx2">${t("next")}</button></div>`;
+  $$("#dBody [name=dl]").forEach(r=>r.onchange=()=>{CO.del=r.value;const a=$("#cA");if(a)CO.addr=a.value;renderCart()});
+  $("#bk").onclick=()=>swap("form");$("#nx2").onclick=()=>{const a=$("#cA");if(a)CO.addr=a.value;swap("pay")};
+ }else if(view==="pay"){$("#dTitle").textContent=t("checkout");
+  B.innerHTML=`<div class="fm vt">${steps(3)}${PMS.map(([k,lg])=>`<label class="opt"><input type="radio" name="pm" value="${k}"${CO.pm===k?" checked":""}><div><b>${t("pm_"+k)}</b>${k==="bnpl"?`<span>${t("bnplP")}</span>`:""}</div><span class="pls">${lg.map(payLogo).join("")}</span></label>`).join("")}
+   <p class="lnote">${t("logoNote")}</p><div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">${totHTML(true)}</div></div>`;
+  const T0=totals();
+  F.innerHTML=totBig()+`<div style="display:flex;gap:10px"><button class="btn g" id="bk">${t("back")}</button><button class="btn p" style="flex:1" id="plc">${t("payNow")} ${fmt(T0.tot)} ${cur()}</button></div><p class="demo">${t("noCharge")}</p>`;
+  $$("#dBody [name=pm]").forEach(r=>r.onchange=()=>{CO.pm=r.value});
+  $("#bk").onclick=()=>swap("del");
+  $("#plc").onclick=()=>{const b=$("#plc");if(b.disabled)return;b.disabled=true;b.innerHTML=`<span class="spin"></span>`;
+   setTimeout(()=>{const o={no:"EW-"+String(Date.now()).slice(-6),items:cart.map(c=>`${c.q}× ${nm(prod(c.id))}${prod(c.id).fs?" ("+t(c.f)+")":""} ${c.size}`),total:totals().tot,del:CO.del,pm:CO.pm};
+    window._order=o;cart=[];save();badge();swap("done");confetti()},900)};
  }else{$("#dTitle").textContent="";
   const o=window._order||{no:"EW-000000",items:[],total:0};
   B.innerHTML=`<div class="done vt"><svg class="ck" viewBox="0 0 110 110"><circle class="bgc" cx="55" cy="55" r="50"/><circle cx="55" cy="55" r="48" transform="rotate(-90 55 55)"/><path d="M34 57l14 14 28-30"/></svg><h3>${t("doneH")}</h3><p>${t("doneP")}</p><div class="ono">${o.no}</div><p class="demo">${t("demo")}</p></div>`;
-  const msg=`${t("waSpot")}:\n${o.items.join("\n")}\n${t("total")}: ${fmt(o.total)} ${cur()}\n#${o.no}`;
+  const msg=`${t("waSpot")}:\n${o.items.join("\n")}\n${t("total")}: ${fmt(o.total)} ${cur()}\n${o.del==="home"?t("delHome"):t("delPick")} · ${t("pm_"+(o.pm||"cod"))}\n#${o.no}`;
   F.innerHTML=`<a class="btn full" style="background:#25d366;color:#fff;margin-bottom:10px" href="${waURL(msg)}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>${t("sendWa")}</a><button class="btn g full" id="cont">${t("cont")}</button>`;
   $("#cont").onclick=closeCart;
  }
