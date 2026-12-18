@@ -288,7 +288,7 @@ html[dir=rtl] .band .cta{margin:0 auto 0 0}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:56px 0 30px;background:#08080a;margin-top:96px}
-.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
 .fg img{height:84px;width:auto}
 .fg h4{font-size:14px;color:var(--mute);margin-bottom:12px;font-weight:700}
 .fg a,.fg p{display:block;color:#d4d4d8;font-size:15px;padding:4px 0}
@@ -362,11 +362,107 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
 @keyframes ck{to{stroke-dashoffset:0}}@keyframes pop{to{transform:scale(1)}}
 .done h3{font-size:24px}.done p{color:var(--mute);margin:8px 0 18px}
 .ono{display:inline-block;font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.06);border:1px solid var(--line2);padding:6px 14px;border-radius:10px;margin-bottom:18px;direction:ltr}
-#cf{position:fixed;inset:0;z-index:130;pointer-events:none}
+#cf{position:fixed;inset:0;width:100%;height:100%;z-index:130;pointer-events:none}
 .vt{animation:vt .45s var(--ease)}
 @keyframes vt{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 ::view-transition-old(root){animation:.3s ease both vto}::view-transition-new(root){animation:.4s ease both vti}
 @keyframes vto{to{opacity:0}}@keyframes vti{from{opacity:0}}
+
+
+/* ---- store structure (v2) ---- */
+:root{--ah:34px}
+body.sc{--ah:0px}
+.ann{position:fixed;top:0;inset-inline:0;z-index:61;height:34px;background:var(--og);color:#141414;font-weight:700;font-size:13px;overflow:hidden;display:flex;align-items:center;transition:transform .35s var(--ease)}
+body.sc .ann{transform:translateY(-100%)}
+.ann .mq{animation-duration:26s}
+.ann span{padding:0 28px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.ann span:before{content:"";width:5px;height:5px;border-radius:50%;background:#141414;opacity:.5}
+header{top:var(--ah)!important;transition:top .35s var(--ease),background .35s,border-color .35s}
+.hero{padding-top:calc(var(--hh) + 34px + 28px)}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);transition:border-color .2s}
+.ib:hover{border-color:var(--o1)}
+.menub{display:none}
+@media(max-width:860px){.menub{display:grid}}
+.mnav{position:fixed;z-index:59;top:calc(var(--ah) + var(--hh));inset-inline:0;background:rgba(12,12,13,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:10px 20px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+.mnav.on{transform:none;opacity:1;visibility:visible}
+.mnav a{padding:14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-weight:700}
+.srch{position:fixed;inset:0;z-index:105;background:rgba(8,8,9,.92);backdrop-filter:blur(14px);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) 20px 20px;opacity:0;visibility:hidden;transition:.3s}
+.srch.on{opacity:1;visibility:visible}
+.srch .bar{display:flex;gap:10px;width:min(720px,100%);margin:0 auto}
+.srch input{flex:1;height:54px;border-radius:14px;background:#141416;border:1px solid var(--o1);padding:0 18px;font-size:17px}
+.srch input:focus{outline:0}
+.sres{width:min(720px,100%);margin:16px auto 0;display:grid;gap:8px;overflow:auto}
+.sres a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:#141416;border:1px solid var(--line)}
+.sres a .t{width:54px;height:54px;flex:none}
+.sres b{font-family:Montserrat,sans-serif;margin-inline-start:auto;white-space:nowrap}
+/* category circles */
+#circ{padding:56px 0 0}
+.circs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;scrollbar-width:none;justify-content:space-between}
+.circs::-webkit-scrollbar{display:none}
+.cc{flex:none;width:104px;text-align:center;scroll-snap-align:start;font-weight:700;font-size:14px;color:#e4e4e7}
+.cc .o{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(70% 70% at 50% 35%,#2a2a2f,#0f0f11);border:2px solid var(--line2);display:grid;place-items:center;position:relative;transition:border-color .3s,transform .35s var(--ease),box-shadow .3s;overflow:hidden}
+.cc .o svg{width:76%;height:76%}
+.cc:hover .o,.cc:active .o{border-color:var(--o1);transform:translateY(-4px);box-shadow:0 14px 30px -14px rgba(242,140,27,.7)}
+.cc .o .pct{font:800 30px Montserrat,sans-serif;background:var(--og);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:620px){.circs{gap:12px;justify-content:flex-start}.cc{width:84px;font-size:13px}.cc .o{width:78px;height:78px}}
+/* car makes */
+#makes{padding:72px 0 0}
+.mk{display:grid;grid-template-columns:repeat(9,1fr);gap:12px}
+.mkb{aspect-ratio:1;border-radius:18px;background:linear-gradient(180deg,#19191c,#111113);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:.3s var(--ease);padding:8px}
+.mkb i{font:800 22px Montserrat,sans-serif;font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,194,26,.4);color:var(--o2)}
+.mkb span{font:700 12px Montserrat,sans-serif;color:#d4d4d8;white-space:nowrap}
+.mkb:hover,.mkb:active{border-color:var(--o1);transform:translateY(-4px);box-shadow:0 18px 34px -18px rgba(242,140,27,.7)}
+@media(max-width:900px){.mk{grid-template-columns:repeat(3,1fr)}.mkb{aspect-ratio:auto;padding:16px 8px}}
+/* product rows */
+.prow{margin-bottom:52px}
+.prh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.prh h3{font-size:clamp(22px,2.6vw,30px);font-weight:800;display:flex;align-items:center;gap:12px}
+.prh h3:before{content:"";width:6px;height:26px;border-radius:4px;background:var(--og)}
+.vall{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);font-weight:700;font-size:14px;color:var(--o2);transition:.25s}
+.vall:hover{border-color:var(--o1)}
+.vall svg{width:16px;height:16px}
+html[dir=rtl] .vall svg{transform:scaleX(-1)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 18px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track>.pc{scroll-snap-align:start}
+.prow.all .track{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}
+@media(max-width:1060px){.track{grid-auto-columns:calc((100% - 36px)/3)}.prow.all .track{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.track{grid-auto-columns:46%;gap:12px}.prow.all .track{grid-template-columns:1fr 1fr}}
+.none{color:var(--mute);padding:26px;border:1px dashed var(--line2);border-radius:16px;text-align:center}
+.heart{position:absolute;bottom:10px;inset-inline-end:10px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid var(--line2);transition:.25s}
+.heart svg{width:18px;height:18px}
+.heart.on{color:#ff5a5a;border-color:rgba(255,90,90,.5)}
+.heart.on svg path{fill:currentColor}
+.off{position:absolute;bottom:10px;inset-inline-start:10px;z-index:2;font:800 11px Montserrat,sans-serif;background:#e5484d;color:#fff;padding:4px 8px;border-radius:8px;unicode-bidi:isolate}
+.old{font:600 13px Montserrat,sans-serif;color:var(--mute2);text-decoration:line-through;margin-inline-start:6px}
+.per{font-size:12px;color:var(--mute);margin-top:2px}
+/* installments */
+.inst{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-radius:24px;padding:28px 30px;background:linear-gradient(120deg,#1a1208,#121214 60%);border:1px solid rgba(242,140,27,.3);position:relative;overflow:hidden}
+.inst:after{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,140,27,.35),transparent)}
+.inst .n4{font:800 56px/1 Montserrat,sans-serif;background:var(--og);-webkit-background-clip:text;background-clip:text;color:transparent}
+.inst h3{font-size:clamp(20px,2.4vw,28px);font-weight:800}
+.inst p{color:var(--mute)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto;position:relative;z-index:1}
+.pill{height:40px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;font:800 14px Montserrat,sans-serif;background:#fff;color:#111}
+/* features strip */
+.f4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.f4 .fe{flex-direction:column;align-items:flex-start;padding:20px;gap:10px}
+.f4 .fe .ic{width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(242,140,27,.12);margin:0}
+@media(max-width:760px){.f4{grid-template-columns:1fr 1fr}.inst{padding:24px 20px}.pills{margin:0}}
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:#141416;border:1px solid var(--line);border-radius:16px;transition:border-color .3s}
+.faq details[open]{border-color:rgba(242,140,27,.45)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:600 24px/1 Montserrat,sans-serif;color:var(--o2);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{padding:0 20px 18px;color:var(--mute)}
+/* footer extras */
+.pays{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pays span{height:34px;padding:0 12px;border-radius:8px;background:#f4f4f5;color:#111;font:800 12px Montserrat,sans-serif;display:inline-flex;align-items:center}
+.legal{margin-top:16px}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}
 
 @media (prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
@@ -394,6 +490,7 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
  <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.8 16.9a1.6 1.6 0 0 0 2.3 2.3l5.5-5.5a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.2-.4-.4-2.2 2.4-2.4Z"/></symbol>
  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></g></symbol>
  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></symbol>
  <symbol id="i-drag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M7 9l-3 3 3 3m10-6 3 3-3 3"/></symbol>
 </svg>
 
@@ -407,21 +504,28 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
  </svg>
 </div>
 
+<div class="ann" aria-label="Announcements"><div class="mq" id="annq"></div></div>
 <header id="hdr">
  <div class="w hb">
   <a class="brand" href="#top" aria-label="Elite Wheels"><img src="img/logo.svg" alt="إيليت ويلز Elite Wheels" width="53" height="44"></a>
   <nav class="top">
    <a href="#shop" data-cat="rims" data-t="nRims">الجنوط</a>
+   <a href="#shop" data-cat="offroad" data-t="nOff">جنوط البر</a>
    <a href="#shop" data-cat="tyres" data-t="nTyres">الإطارات</a>
-   <a href="#shop" data-cat="acc" data-t="nAcc">الإكسسوارات</a>
+   <a href="#shop" data-cat="acc" data-t="nAcc">مستلزمات الجنوط</a>
+   <a href="#shop" data-cat="sale" data-t="nSale">العروض</a>
    <a href="#showroom" data-t="nShow">المعرض</a>
   </nav>
   <div class="hact">
+   <button class="ib" id="srchBtn" aria-label="Search"><svg class="ic" style="width:20px"><use href="#i-search"/></svg></button>
    <button class="lang" id="lang" aria-label="Language">EN</button>
+   <button class="ib menub" id="menuBtn" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
    <button class="cartbtn" id="cartTop" aria-label="Cart"><svg class="ic"><use href="#i-bag"/></svg><span class="cnt" id="cnt1">0</span></button>
   </div>
  </div>
 </header>
+<nav class="mnav" id="mnav"><a href="#shop" data-cat="rims" data-t="nRims">الجنوط</a><a href="#shop" data-cat="offroad" data-t="nOff">جنوط البر</a><a href="#shop" data-cat="tyres" data-t="nTyres">الإطارات</a><a href="#shop" data-cat="acc" data-t="nAcc">مستلزمات الجنوط</a><a href="#shop" data-cat="sale" data-t="nSale">العروض</a><a href="#showroom" data-t="nShow">المعرض</a></nav>
+<div class="srch" id="srch"><div class="bar"><input id="sIn" type="search" autocomplete="off"><button class="ib" id="sX" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="sres" id="sRes"></div></div>
 
 <main id="top">
 <section class="hero" id="hero">
@@ -460,6 +564,18 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
  </form>
 </div>
 
+<section id="circ">
+ <div class="w">
+  <div class="sh rv" style="margin-bottom:22px"><div><div class="eyb" data-t="ccEy">التصنيفات</div><h2 data-t="ccH">تسوق حسب القسم</h2></div></div>
+  <div class="circs rv" id="circs"></div>
+ </div>
+</section>
+<section id="makes">
+ <div class="w">
+  <div class="sh rv" style="margin-bottom:22px"><div><div class="eyb" data-t="mkEy">تسوق حسب سيارتك</div><h2 data-t="mkH">اختر شركة سيارتك</h2></div><span class="tag" data-t="mkNote">أسماء الشركات للعرض، تُضاف الشعارات لاحقاً</span></div>
+  <div class="mk rv" id="mk"></div>
+ </div>
+</section>
 <section id="stats">
  <div class="w">
   <div class="stats rv">
@@ -476,26 +592,6 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
  <div class="brands" aria-label="Brands"><div class="mq" id="mq"></div></div>
  <p class="bnote" data-t="bNote">شعارات العلامات هنا للعرض فقط، وتُستبدل بالعلامات التي تبيعونها</p>
 </div>
-
-<section id="cats">
- <div class="w">
-  <div class="sh rv"><div><div class="eyb" data-t="cEy">الأقسام</div><h2 data-t="cH">كل ما تحتاجه سيارتك</h2></div></div>
-  <div class="cats">
-   <a class="cat rv" href="#shop" data-cat="rims">
-    <div class="im"><img src="img/rims-wall.webp" alt="" loading="lazy" style="object-position:88% 50%"></div>
-    <div class="row"><div><h3 data-t="nRims">الجنوط</h3><p data-t="cRims">مقاسات 17 إلى 24 إنش، تشطيبات أسود، فضي وبرونزي</p></div><span class="arr"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
-   </a>
-   <a class="cat rv d1" href="#shop" data-cat="tyres">
-    <div class="im studio" id="catTyre"></div><span class="tag" data-t="phImg">صورة توضيحية</span>
-    <div class="row"><div><h3 data-t="nTyres">الإطارات</h3><p data-t="cTyres">أداء، شتوي، ودفع رباعي</p></div><span class="arr"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
-   </a>
-   <a class="cat rv d2" href="#shop" data-cat="acc">
-    <div class="im studio" id="catAcc"></div><span class="tag" data-t="phImg">صورة توضيحية</span>
-    <div class="row"><div><h3 data-t="nAcc">الإكسسوارات</h3><p data-t="cAcc">صواميل، أغطية وسط، وأقفال جنوط</p></div><span class="arr"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
-   </a>
-  </div>
- </div>
-</section>
 
 <section id="spot">
  <div class="w sg">
@@ -524,15 +620,34 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
 
 <section id="shop">
  <div class="w">
-  <div class="sh rv">
-   <div><div class="eyb" data-t="shEy">المتجر</div><h2 data-t="shH">اختر طقمك القادم</h2></div>
-   <div class="tabs" id="tabs"></div>
-  </div>
+  <div class="sh rv"><div><div class="eyb" data-t="shEy">المتجر</div><h2 data-t="shH">اختر طقمك القادم</h2></div></div>
   <div class="fitbar" id="fitbar"><svg class="ic"><use href="#i-car"/></svg><span id="fitTxt"></span><button id="fitClear" data-t="clear">إلغاء</button></div>
-  <div class="grid" id="grid"></div>
+  <div id="rows"></div>
   <p class="snote" data-t="sNote">المنتجات والصور والأسعار هنا للعرض فقط. تُضاف منتجاتكم الحقيقية وصوركم عند الإطلاق.</p>
  </div>
 </section>
+
+<section id="cats">
+ <div class="w">
+  <div class="sh rv"><div><div class="eyb" data-t="cEy">الأقسام</div><h2 data-t="cH">كل ما تحتاجه سيارتك</h2></div></div>
+  <div class="cats">
+   <a class="cat rv" href="#shop" data-cat="rims">
+    <div class="im"><img src="img/rims-wall.webp" alt="" loading="lazy" style="object-position:88% 50%"></div>
+    <div class="row"><div><h3 data-t="nRims">الجنوط</h3><p data-t="cRims">مقاسات 17 إلى 24 إنش، تشطيبات أسود، فضي وبرونزي</p></div><span class="arr"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+   </a>
+   <a class="cat rv d1" href="#shop" data-cat="tyres">
+    <div class="im studio" id="catTyre"></div><span class="tag" data-t="phImg">صورة توضيحية</span>
+    <div class="row"><div><h3 data-t="nTyres">الإطارات</h3><p data-t="cTyres">أداء، شتوي، ودفع رباعي</p></div><span class="arr"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+   </a>
+   <a class="cat rv d2" href="#shop" data-cat="acc">
+    <div class="im studio" id="catAcc"></div><span class="tag" data-t="phImg">صورة توضيحية</span>
+    <div class="row"><div><h3 data-t="nAcc">الإكسسوارات</h3><p data-t="cAcc">صواميل، أغطية وسط، وأقفال جنوط</p></div><span class="arr"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+   </a>
+  </div>
+ </div>
+</section>
+
+<div class="w"><div class="inst rv"><div class="n4">4×</div><div><h3 data-t="iH">قسّطها على 4 دفعات بدون فوائد</h3><p data-t="iP">ادفع ربع المبلغ الآن والباقي على 3 أشهر.</p></div><div class="pills"><span class="pill">tabby</span><span class="pill">tamara</span><span class="tag" data-t="iNote">حسب المتاح لدى المتجر، للتأكيد</span></div></div></div>
 
 <section class="show" id="showroom">
  <div class="ph2" id="par"></div>
@@ -541,12 +656,6 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
    <div class="eyb" data-t="srEy">معرض إيليت ويلز</div>
    <h2 data-t="srH">شاهد الجنط على أرض الواقع قبل أن تقرر</h2>
    <p class="sub" data-t="srP">زورونا في المعرض لتجربة المقاسات والتشطيبات، ويقوم فريقنا بالتركيب والترصيص وضبط الميزان.</p>
-   <div class="feat">
-    <div class="fe"><svg class="ic"><use href="#i-shield"/></svg><div><b data-t="f1">مقاس مضمون</b><span data-t="f1p">نتأكد من المقاس قبل التركيب</span></div></div>
-    <div class="fe"><svg class="ic"><use href="#i-tool"/></svg><div><b data-t="f2">تركيب احترافي</b><span data-t="f2p">ترصيص وميزان بأجهزة حديثة</span></div></div>
-    <div class="fe"><svg class="ic"><use href="#i-star"/></svg><div><b data-t="f3">منتجات أصلية</b><span data-t="f3p">مختارة لعشاق السيارات</span></div></div>
-    <div class="fe"><svg class="ic"><use href="#i-truck"/></svg><div><b data-t="f4">توصيل سريع</b><span data-t="f4p">داخل المدينة وخارجها</span></div></div>
-   </div>
    <div class="loc">
     <a class="btn p" id="mapLink" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg><span data-t="dir">الاتجاهات</span></a>
     <a class="btn g wa-link" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-t="waBtn">تواصل واتساب</span></a>
@@ -555,7 +664,19 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
  </div>
 </section>
 
-<div class="w" style="margin-top:96px">
+
+<section id="feats" style="padding-bottom:0"><div class="w"><div class="f4 rv">
+    <div class="fe"><svg class="ic"><use href="#i-shield"/></svg><div><b data-t="f1">مقاس مضمون</b><span data-t="f1p">نتأكد من المقاس قبل التركيب</span></div></div>
+    <div class="fe"><svg class="ic"><use href="#i-tool"/></svg><div><b data-t="f2">تركيب احترافي</b><span data-t="f2p">ترصيص وميزان بأجهزة حديثة</span></div></div>
+    <div class="fe"><svg class="ic"><use href="#i-star"/></svg><div><b data-t="f3">منتجات أصلية</b><span data-t="f3p">مختارة لعشاق السيارات</span></div></div>
+    <div class="fe"><svg class="ic"><use href="#i-truck"/></svg><div><b data-t="f4">توصيل سريع</b><span data-t="f4p">داخل المدينة وخارجها</span></div></div>
+   </div>
+</div></section>
+<section id="faq"><div class="w">
+ <div class="sh rv"><div><div class="eyb" data-t="qEy">الأسئلة الشائعة</div><h2 data-t="qH">عندك سؤال؟</h2></div><span class="tag" data-t="qNote">إجابات توضيحية، تُعدّل حسب سياسة المتجر</span></div>
+ <div class="faq rv" id="faqL"></div>
+</div></section>
+<div class="w" style="margin-top:24px">
  <div class="band rv">
   <div><h2 data-t="bH">غير متأكد من المقاس؟</h2><p data-t="bP">أرسل لنا صورة سيارتك ونقترح لك أفضل جنط ومقاس.</p></div>
   <div class="cta"><a class="btn g wa-link" href="#" target="_blank" rel="noopener" style="background:#25d366;border-color:#25d366;color:#fff"><svg class="ic" style="color:#fff"><use href="#i-wa"/></svg><span data-t="bBtn">اسألنا على واتساب</span></a></div>
@@ -567,9 +688,12 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
  <div class="w">
   <div class="fg">
    <div><img src="img/logo.svg" alt="Elite Wheels" loading="lazy" width="101" height="84"><p style="color:var(--mute);max-width:340px;margin-top:12px" data-t="fAbout">علامة متخصصة في جنوط وإطارات السيارات عالية الجودة.</p></div>
-   <div><h4 data-t="fShop">المتجر</h4><a href="#shop" data-cat="rims" data-t="nRims">الجنوط</a><a href="#shop" data-cat="tyres" data-t="nTyres">الإطارات</a><a href="#shop" data-cat="acc" data-t="nAcc">الإكسسوارات</a></div>
+   <div><h4 data-t="fShop">المتجر</h4><a href="#shop" data-cat="rims" data-t="nRims">الجنوط</a><a href="#shop" data-cat="offroad" data-t="nOff">جنوط البر</a><a href="#shop" data-cat="tyres" data-t="nTyres">الإطارات</a><a href="#shop" data-cat="acc" data-t="nAcc">مستلزمات الجنوط</a></div>
+   <div><h4 data-t="fLinks">روابط مهمة</h4><a href="#" data-t="l1">سياسة الخصوصية</a><a href="#" data-t="l2">الاستبدال والاسترجاع</a><a href="#" data-t="l3">الشحن والتوصيل</a><a href="#" data-t="l4">الشروط والأحكام</a></div>
    <div><h4 data-t="fContact">تواصل معنا</h4><a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="mapLink2" href="#" target="_blank" rel="noopener" data-t="dir">الاتجاهات</a><p id="hoursTxt"></p></div>
   </div>
+  <div class="pays"><span>mada</span><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>STC Pay</span><span>tabby</span><span>tamara</span></div>
+  <div class="legal"><span class="tag" data-t="legal">السجل التجاري: ———— · الرقم الضريبي: ———— (تُضاف بيانات المتجر)</span></div>
   <div class="made"><span>© <span id="yr"></span> Elite Wheels · إيليت ويلز</span><span><span data-t="made">معاينة مجانية من</span> <a href="https://qunabdigital.com" target="_blank" rel="noopener">QuNab Digital</a></span></div>
  </div>
 </footer>
@@ -599,21 +723,26 @@ const CONFIG={
  hours:{ar:"يومياً 4 م إلى 11 م (توضيحي)",en:"Daily 4 PM to 11 PM (sample)"},
  currency:{ar:"ر.س",en:"SAR"},
  brands:["APEX FORGED","NORDRING","VELOCE","KAIZEN","TERRAGRIP","STRADA","MONZA","ATLAS"],   // placeholders
+ announce:{ar:["شحن لجميع مناطق المملكة","كود خصم EW10 لأول طلب (توضيحي)","تركيب وترصيص مجاني عند الشراء من المعرض","قسّطها على 4 دفعات"],en:["Shipping across Saudi Arabia","Code EW10 for your first order (sample)","Free fitting & balancing in the showroom","Split it into 4 payments"]},
  featured:{id:"f10",sizes:[20,21,22],sizeAdd:{20:0,21:350,22:700},
    finishes:[{k:"black",price:3450},{k:"silver",price:3250},{k:"bronze",price:3650}]},
  products:[ // SAMPLE products & prices
   {id:"f10",cat:"rims",d:"multi",f:"black",fs:["black","silver","bronze"],n:"EW Forged 10",size:'20" · 9J',pcd:["6x139.7","5x112","5x130"],price:3450,badge:{ar:"جديد",en:"New"}},
   {id:"apex",cat:"rims",d:"five",f:"silver",fs:["silver","black","gun"],n:"EW Apex 5",size:'19" · 8.5J',pcd:["5x114.3","5x112","5x120"],price:2850},
-  {id:"str",cat:"rims",d:"split",f:"gun",fs:["gun","black","bronze"],n:"EW Strada Split",size:'20" · 9J',pcd:["5x114.3","5x112"],price:3150,badge:{ar:"الأكثر طلباً",en:"Best seller"}},
-  {id:"dsy",cat:"rims",d:"y",f:"bronze",fs:["bronze","black"],n:"EW Desert Y",size:'22" · 9.5J',pcd:["6x139.7","6x135"],price:4200},
-  {id:"msh",cat:"rims",d:"mesh",f:"silver",fs:["silver","gun"],n:"EW Mesh RS",size:'18" · 8J',pcd:["5x114.3","5x100","4x100"],price:2400},
-  {id:"trb",cat:"rims",d:"turbine",f:"black",fs:["black","silver"],n:"EW Turbine",size:'21" · 9.5J',pcd:["5x114.3","5x130","5x120"],price:3900},
-  {id:"t1",cat:"tyres",d:"tyre",f:"silver",n:{ar:"إطار أداء عالي",en:"Performance tyre"},size:"245/40 R19",price:780,per:"tyre"},
+  {id:"str",cat:"rims",d:"split",f:"gun",fs:["gun","black","bronze"],n:"EW Strada Split",size:'20" · 9J',pcd:["5x114.3","5x112"],price:3150,old:3600,badge:{ar:"الأكثر طلباً",en:"Best seller"}},
+  {id:"dsy",cat:"offroad",d:"y",f:"bronze",fs:["bronze","black"],n:"EW Desert Y",size:'20" · 9J',pcd:["6x139.7","6x135"],price:4200,old:4800},
+  {id:"trn",cat:"offroad",d:"five",f:"black",fs:["black","gun"],n:"EW Terrain 6",size:'18" · 9J',pcd:["6x139.7"],price:3300},
+  {id:"dun",cat:"offroad",d:"split",f:"bronze",fs:["bronze","black"],n:"EW Dune",size:'17" · 8.5J',pcd:["6x139.7","6x135"],price:2900,old:3400,badge:{ar:"جديد",en:"New"}},
+  {id:"ovr",cat:"offroad",d:"multi",f:"gun",fs:["gun","black"],n:"EW Overland",size:'20" · 9.5J',pcd:["6x139.7","5x130"],price:3950},
+  {id:"msh",cat:"rims",d:"mesh",f:"silver",fs:["silver","gun"],n:"EW Mesh RS",size:'18" · 8J',pcd:["5x114.3","5x100","4x100"],price:2400,old:2750},
+  {id:"trb",cat:"rims",d:"turbine",f:"black",fs:["black","silver"],n:"EW Turbine",size:'21" · 9.5J',pcd:["5x114.3","6x139.7","5x130"],price:3900},
+  {id:"t1",cat:"tyres",d:"tyre",f:"silver",n:{ar:"إطار أداء عالي",en:"Performance tyre"},size:"245/40 R19",price:780,old:890,per:"tyre"},
   {id:"t2",cat:"tyres",d:"tyreAT",f:"black",n:{ar:"إطار دفع رباعي",en:"All-terrain tyre"},size:"275/65 R18",price:920,per:"tyre"},
   {id:"t3",cat:"tyres",d:"tyre",f:"gun",n:{ar:"إطار مريح للطرق",en:"Touring tyre"},size:"225/45 R18",price:560,per:"tyre"},
   {id:"a1",cat:"acc",d:"lugs",f:"orange",n:{ar:"طقم صواميل رياضية",en:"Sport lug nut set"},size:"M14x1.5 · 20 pcs",price:240},
   {id:"a2",cat:"acc",d:"cap",f:"black",n:{ar:"أغطية وسط EW",en:"EW centre caps"},size:"4 pcs · 64mm",price:180},
-  {id:"a3",cat:"acc",d:"lock",f:"silver",n:{ar:"أقفال جنوط",en:"Wheel locks"},size:"4 pcs + key",price:150}
+  {id:"a3",cat:"acc",d:"lock",f:"silver",n:{ar:"أقفال جنوط",en:"Wheel locks"},size:"4 pcs + key",price:150},
+  {id:"a4",cat:"acc",d:"lugs",f:"black",n:{ar:"صواميل سوداء مقاومة للصدأ",en:"Black anti-rust lug nuts"},size:"M12x1.5 · 20 pcs",price:190,old:230}
  ],
  cars:{ // demo fitment data (bolt pattern)
   "Toyota":{"Land Cruiser":"6x139.7","Camry":"5x114.3","Hilux":"6x139.7","Corolla":"5x114.3"},
@@ -632,7 +761,8 @@ const CONFIG={
 
 const T={
  ar:{kick:"جنوط وإطارات فاخرة",h1a:"أناقة تبدأ",h1b:"من الجنوط",h1sub:"Style starts at the wheels",lead:"جنوط وإطارات مختارة بعناية تجمع بين الأداء والمتانة والتصميم العصري، مع خدمة احترافية وتجربة شراء موثوقة.",shopNow:"تسوق الآن",waBtn:"تواصل واتساب",phImg:"صورة توضيحية",
-  nRims:"الجنوط",nTyres:"الإطارات",nAcc:"الإكسسوارات",nShow:"المعرض",fTitle:"تسوق حسب سيارتك",fBtn:"اعثر على جنوطي",make:"الشركة",model:"الموديل",year:"السنة",
+  nRims:"الجنوط",nTyres:"الإطارات",nAcc:"مستلزمات الجنوط",nOff:"جنوط البر",nSale:"العروض",nShow:"المعرض",ccEy:"التصنيفات",ccH:"تسوق حسب القسم",mkEy:"تسوق حسب سيارتك",mkH:"اختر شركة سيارتك",mkNote:"أسماء الشركات للعرض، تُضاف الشعارات لاحقاً",cLug:"الصواميل",cCare:"العناية",vAll:"عرض الكل",vLess:"عرض أقل",noMatch:"لا توجد منتجات مطابقة لسيارتك في هذا القسم",perSet4:"لطقم 4 جنوط",wish:"أضيف إلى المفضلة",search:"ابحث عن جنط، إطار أو مقاس…",iH:"قسّطها على 4 دفعات بدون فوائد",iP:"ادفع ربع المبلغ الآن والباقي على 3 أشهر.",iNote:"حسب المتاح لدى المتجر، للتأكيد",qEy:"الأسئلة الشائعة",qH:"عندك سؤال؟",qNote:"إجابات توضيحية، تُعدّل حسب سياسة المتجر",fLinks:"روابط مهمة",l1:"سياسة الخصوصية",l2:"الاستبدال والاسترجاع",l3:"الشحن والتوصيل",l4:"الشروط والأحكام",legal:"السجل التجاري: ———— · الرقم الضريبي: ———— (تُضاف بيانات المتجر)",
+  faq:[["كيف أطلب من المتجر؟","اختر المنتجات وأضفها إلى السلة ثم أكمل الطلب، أو راسلنا على واتساب ونساعدك في اختيار المقاس."],["كم تستغرق مدة التوصيل؟","عادةً من 2 إلى 5 أيام عمل حسب المدينة."],["هل السعر لجنط واحد أم للطقم؟","أسعار الجنوط المعروضة لطقم كامل من 4 جنوط ما لم يُذكر غير ذلك."],["هل يشمل السعر التركيب؟","التركيب والترصيص مجاني عند الشراء والتركيب في المعرض."]],fTitle:"تسوق حسب سيارتك",fBtn:"اعثر على جنوطي",make:"الشركة",model:"الموديل",year:"السنة",
   s1:"طقم جنوط تم تركيبه",s2:"موديل متوفر",s3:"علامة تجارية",s4:"سنوات خبرة",statNote:"أرقام توضيحية، تُستبدل بالأرقام الحقيقية",bNote:"شعارات العلامات هنا للعرض فقط، وتُستبدل بالعلامات التي تبيعونها",
   cEy:"الأقسام",cH:"كل ما تحتاجه سيارتك",cRims:"مقاسات 17 إلى 24 إنش، تشطيبات أسود، فضي وبرونزي",cTyres:"أداء، طرق، ودفع رباعي",cAcc:"صواميل، أغطية وسط، وأقفال جنوط",
   drag:"اسحب لتدوير الجنط 360°",spEy:"جنط مميز",finish:"اللون",size:"المقاس",perSet:"ر.س / طقم 4 جنوط",perTyre:"ر.س / للإطار",perPc:"ر.س",sample:"سعر توضيحي",addCart:"أضف للسلة",
@@ -646,7 +776,8 @@ const T={
   demo:"هذه معاينة: لن يتم إرسال أي طلب أو دفع.",doneH:"تم استلام طلبك!",doneP:"سيتواصل معك فريق إيليت ويلز لتأكيد الموعد والمقاس.",sendWa:"أرسل الطلب على واتساب",cont:"متابعة التسوق",
   black:"أسود",silver:"فضي",bronze:"برونزي",gun:"رمادي غامق",orange:"برتقالي",cities:["جدة","الرياض","مكة","المدينة","الدمام"],waHi:"السلام عليكم، أرغب بالاستفسار عن",waSpot:"السلام عليكم، أرغب بطلب",reqd:"الرجاء تعبئة الاسم ورقم الجوال"},
  en:{kick:"Premium rims & tyres",h1a:"Style starts",h1b:"at the wheels",h1sub:"أناقة تبدأ من الجنوط",lead:"Hand-picked rims and tyres that combine performance, durability and modern design, with professional service and a purchase you can trust.",shopNow:"Shop now",waBtn:"WhatsApp us",phImg:"Placeholder image",
-  nRims:"Rims",nTyres:"Tyres",nAcc:"Accessories",nShow:"Showroom",fTitle:"Shop by car",fBtn:"Find my rims",make:"Make",model:"Model",year:"Year",
+  nRims:"Rims",nTyres:"Tyres",nAcc:"Rim accessories",nOff:"Off-road rims",nSale:"Offers",nShow:"Showroom",ccEy:"Categories",ccH:"Shop by category",mkEy:"Shop by car",mkH:"Choose your car make",mkNote:"Make names for preview, logos added later",cLug:"Lug nuts",cCare:"Care",vAll:"View all",vLess:"Show less",noMatch:"No matching products for your car in this category",perSet4:"Set of 4",wish:"Added to wishlist",search:"Search rims, tyres or sizes…",iH:"Split it into 4 interest-free payments",iP:"Pay a quarter now and the rest over 3 months.",iNote:"Depends on what the store offers, to confirm",qEy:"FAQ",qH:"Got a question?",qNote:"Sample answers, to match the store policy",fLinks:"Useful links",l1:"Privacy policy",l2:"Returns & exchanges",l3:"Shipping & delivery",l4:"Terms & conditions",legal:"CR no.: ———— · VAT no.: ———— (store details go here)",
+  faq:[["How do I order?","Add products to your cart and check out, or message us on WhatsApp and we'll help you pick the right size."],["How long does delivery take?","Usually 2 to 5 working days depending on the city."],["Is the price for one rim or a set?","Rim prices shown are for a full set of 4 unless stated otherwise."],["Is fitting included?","Fitting and balancing are free when you buy and fit in the showroom."]],fTitle:"Shop by car",fBtn:"Find my rims",make:"Make",model:"Model",year:"Year",
   s1:"rim sets fitted",s2:"models in stock",s3:"brands",s4:"years of experience",statNote:"Sample numbers, to be replaced with real ones",bNote:"Brand logos are placeholders for the brands you sell",
   cEy:"Categories",cH:"Everything your car needs",cRims:"17 to 24 inch, in black, silver and bronze",cTyres:"Performance, touring and all-terrain",cAcc:"Lug nuts, centre caps and wheel locks",
   drag:"Drag to rotate 360°",spEy:"Featured rim",finish:"Finish",size:"Size",perSet:"SAR / set of 4",perTyre:"SAR / tyre",perPc:"SAR",sample:"Sample price",addCart:"Add to cart",
@@ -768,7 +899,7 @@ function applyLang(){
  $("#lang").textContent=L==="ar"?"EN":"عربي";
  document.title=L==="ar"?"إيليت ويلز | جنوط وإطارات فاخرة":"Elite Wheels | Premium rims & tyres";
  $("#hoursTxt").textContent=CONFIG.hours[L];
- fillMakes();renderTabs();renderGrid(false);renderSpot();renderCart();setWA();updFit();
+ renderExtras();fillMakes();renderTabs();renderGrid(false);renderSpot();renderCart();setWA();updFit();
 }
 $("#lang").onclick=()=>{const go=()=>{L=L==="ar"?"en":"ar";localStorage.setItem("ew_lang",L);applyLang()};
  if(document.startViewTransition&&!reduce)document.startViewTransition(go);else go()};
@@ -786,7 +917,7 @@ $("#lang").onclick=()=>{const go=()=>{L=L==="ar"?"en":"ar";localStorage.setItem(
 /* ---------- header / scroll ---------- */
 const hdr=$("#hdr"),fab=$("#fab"),par=$("#par");
 function onScroll(){
- const y=scrollY;hdr.classList.toggle("solid",y>40);
+ const y=scrollY;hdr.classList.toggle("solid",y>40);document.body.classList.toggle("sc",y>40);
  if(par&&!reduce){const r=par.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)par.style.transform=`translate3d(0,${(r.top*-.12).toFixed(1)}px,0)`}
  const sh=$("#shop").getBoundingClientRect();
  $("#mbHome").classList.toggle("on",sh.top>innerHeight*.5);$("#mbShop").classList.toggle("on",sh.top<=innerHeight*.5&&sh.bottom>innerHeight*.3);
@@ -817,33 +948,56 @@ function fillYears(keep){const y=$("#fYear"),yv=y.value;y.innerHTML=opt("",t("ye
 $("#fMake").onchange=()=>fillModels(false);$("#fModel").onchange=()=>fillYears(false);
 $("#finder").onsubmit=e=>{e.preventDefault();const mk=$("#fMake").value,md=$("#fModel").value,yr=$("#fYear").value;
  if(!mk){$("#fMake").focus();return} if(!md){$("#fModel").focus();return}
- fit={mk,md,yr,pcd:CONFIG.cars[mk][md]};curCat="all";renderTabs();renderGrid(true);updFit();$("#shop").scrollIntoView({behavior:reduce?"auto":"smooth"})};
-function matches(p){if(!fit)return true;if(p.cat==="rims")return p.pcd.includes(fit.pcd);return true}
+ fit={mk,md,yr,pcd:CONFIG.cars[mk][md]};renderGrid();updFit();goTo("#shop")};
+function matches(p){if(!fit)return true;if(p.pcd)return p.pcd.includes(fit.pcd);return true}
 function updFit(){const b=$("#fitbar");if(!fit){b.classList.remove("on");return}
- const n=CONFIG.products.filter(p=>matches(p)&&(curCat==="all"||p.cat===curCat)).length;
+ const n=CONFIG.products.filter(p=>matches(p)).length;
  $("#fitTxt").textContent=t("fitTxt")(`${fit.mk} ${fit.md}${fit.yr?" "+fit.yr:""} (${fit.pcd})`,n);b.classList.add("on")}
-$("#fitClear").onclick=()=>{fit=null;updFit();renderGrid(true)};
+$("#fitClear").onclick=()=>{fit=null;updFit();renderGrid()};
 
 /* ---------- shop ---------- */
-function renderTabs(){const cats=[["all",t("all")],["rims",t("nRims")],["tyres",t("nTyres")],["acc",t("nAcc")]];
- $("#tabs").innerHTML=cats.map(([k,l])=>`<button class="tab${k===curCat?" on":""}" data-k="${k}">${l}</button>`).join("");
- $$("#tabs .tab").forEach(b=>b.onclick=()=>{curCat=b.dataset.k;renderTabs();renderGrid(true);updFit()})}
-function unit(p){return p.per==="tyre"?t("perTyre"):p.cat==="rims"?t("perSet"):t("perPc")}
-function renderGrid(anim){
- const list=CONFIG.products.filter(p=>(curCat==="all"||p.cat===curCat)&&matches(p));
- $("#grid").innerHTML=list.map(p=>`<article class="pc${anim?" vt":""}" data-id="${p.id}">
-  <div class="pim" data-id="${p.id}"><span class="tag">${t("phImg")}</span>${p.badge?`<span class="badge">${p.badge[L]}</span>`:""}${rimSVG(p.d,p.f,{nocal:p.cat!=="rims"})}</div>
+function renderTabs(){}
+const ROWS=[["rims","nRims"],["offroad","nOff"],["tyres","nTyres"],["acc","nAcc"]];
+const openRows=new Set();
+function card(p){const off=p.old?Math.round((1-p.price/p.old)*100):0;
+ return `<article class="pc" data-id="${p.id}">
+  <div class="pim" data-id="${p.id}"><span class="tag">${t("phImg")}</span>${p.badge?`<span class="badge">${p.badge[L]}</span>`:""}${rimSVG(p.d,p.f,{nocal:!/rims|offroad/.test(p.cat)})}${off?`<span class="off"><bdi dir="ltr">-${off}%</bdi></span>`:""}<button class="heart" data-h="${p.id}" aria-label="wishlist"><svg><use href="#i-heart"/></svg></button></div>
   <div class="pb"><h3>${nm(p)}</h3><div class="m">${p.size}${p.pcd?" · "+p.pcd[0]:""}</div>
   ${p.fs?`<div class="dots">${p.fs.map(f=>`<i style="background:${SWC[f]}" title="${t(f)}"></i>`).join("")}</div>`:""}
-  <div class="pf"><b>${fmt(p.price)}<small>${t("perPc")}</small></b><button class="add" data-add="${p.id}" aria-label="${t("addCart")}"><svg class="ic"><use href="#i-plus"/></svg></button></div></div></article>`).join("");
- const ims=$$("#grid .pim");
+  <div class="pf"><div><b>${fmt(p.price)}<small>${t("perPc")}</small></b>${p.old?`<span class="old">${fmt(p.old)}</span>`:""}${/rims|offroad/.test(p.cat)?`<div class="per">${t("perSet4")}</div>`:""}</div><button class="add" data-add="${p.id}" aria-label="${t("addCart")}"><svg class="ic"><use href="#i-plus"/></svg></button></div></div></article>`}
+function renderGrid(){
+ $("#rows").innerHTML=ROWS.map(([k,lk])=>{const list=CONFIG.products.filter(p=>p.cat===k&&matches(p));
+  return `<div class="prow${openRows.has(k)?" all":""}" id="row-${k}"><div class="prh"><h3>${t(lk)}</h3><button class="vall" data-row="${k}">${openRows.has(k)?t("vLess"):t("vAll")}<svg><use href="#i-arrow"/></svg></button></div>
+  ${list.length?`<div class="track">${list.map(card).join("")}</div>`:`<div class="none">${t("noMatch")}</div>`}</div>`}).join("");
  const lo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;lo.unobserve(e.target);setTimeout(()=>e.target.classList.add("ld"),reduce?0:350+Math.random()*450)}),{rootMargin:"60px"});
- ims.forEach(i=>lo.observe(i));
- $$("#grid [data-add]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const p=CONFIG.products.find(x=>x.id===b.dataset.add);addToCart({id:p.id,f:p.f,size:p.size,price:p.price})});
- $$("#grid .pim").forEach(im=>im.onclick=()=>{const p=CONFIG.products.find(x=>x.id===im.dataset.id);if(p.cat==="rims")loadSpot(p)});
- $$("#grid .pc").forEach(c=>{c.addEventListener("touchstart",()=>{$$(".pc.tap").forEach(x=>x!==c&&x.classList.remove("tap"));c.classList.add("tap")},{passive:true})});
+ $$("#rows .pim").forEach(i=>lo.observe(i));
+ $$("#rows [data-add]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const p=CONFIG.products.find(x=>x.id===b.dataset.add);addToCart({id:p.id,f:p.f,size:p.size,price:p.price})});
+ $$("#rows [data-h]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();b.classList.toggle("on");if(b.classList.contains("on"))toast(t("wish"))});
+ $$("#rows .pim").forEach(im=>im.onclick=()=>{const p=CONFIG.products.find(x=>x.id===im.dataset.id);if(/rims|offroad/.test(p.cat))loadSpot(p)});
+ $$("#rows .vall").forEach(b=>b.onclick=()=>{const k=b.dataset.row;openRows.has(k)?openRows.delete(k):openRows.add(k);renderGrid()});
+ $$("#rows .pc").forEach(c=>{c.addEventListener("touchstart",()=>{$$(".pc.tap").forEach(x=>x!==c&&x.classList.remove("tap"));c.classList.add("tap")},{passive:true})});
 }
-$$("[data-cat]").forEach(a=>a.addEventListener("click",()=>{curCat=a.dataset.cat;renderTabs();renderGrid(true);updFit()}));
+function goCat(k){$("#mnav").classList.remove("on");if(k==="sale"){goTo("#shop");return}openRows.add(k);renderGrid();goTo("#row-"+k)}
+function goTo(sel){const e=$(sel);if(!e)return;const y=e.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue("--hh"))||68)-16;scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
+$$("[data-cat]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();goCat(a.dataset.cat)}));
+/* circles, makes, faq, announce, search, menu */
+function renderExtras(){
+ const C=[["rims",t("nRims"),rimSVG("five","silver",{nocal:true})],["offroad",t("nOff"),rimSVG("y","bronze",{nocal:true})],["tyres",t("nTyres"),rimSVG("tyre","black",{nocal:true})],["acc",t("nAcc"),rimSVG("cap","black")],["acc",t("cLug"),rimSVG("lugs","orange")],["sale",t("nSale"),'<span class="pct">%</span>']];
+ $("#circs").innerHTML=C.map(([k,l,svg])=>`<a class="cc" href="#shop" data-c="${k}"><span class="o">${svg}</span>${l}</a>`).join("");
+ $$("#circs .cc").forEach(a=>a.onclick=e=>{e.preventDefault();goCat(a.dataset.c)});
+ $("#mk").innerHTML=Object.keys(CONFIG.cars).map(m=>`<button class="mkb" data-mk="${m}"><i>${m[0]}</i><span>${m}</span></button>`).join("");
+ $$("#mk .mkb").forEach(b=>b.onclick=()=>{const s=$("#fMake");s.value=b.dataset.mk;fillModels(false);goTo("#finder");setTimeout(()=>{const m=$("#fModel");m.focus({preventScroll:true});m.style.borderColor="var(--o1)";m.style.boxShadow="0 0 0 3px rgba(242,140,27,.25)";setTimeout(()=>{m.style.borderColor="";m.style.boxShadow=""},1600)},reduce?0:600)});
+ $("#faqL").innerHTML=T[L].faq.map(([q,a],i)=>`<details${i===0?" open":""}><summary>${q}</summary><p>${a}</p></details>`).join("");
+ const an=CONFIG.announce[L].map(x=>`<span>${x}</span>`).join("");$("#annq").innerHTML=an+an+an+an;
+ $("#sIn").placeholder=t("search");
+}
+function doSearch(){const q=$("#sIn").value.trim().toLowerCase();const list=CONFIG.products.filter(p=>!q||(nm(p)+" "+p.size+" "+(p.pcd||[]).join(" ")).toLowerCase().includes(q)).slice(0,8);
+ $("#sRes").innerHTML=list.map(p=>`<a href="#shop" data-s="${p.id}"><span class="t">${rimSVG(p.d,p.f,{nocal:true})}</span><span><div style="font-weight:700">${nm(p)}</div><div style="color:var(--mute);font-size:13px;direction:ltr;text-align:start">${p.size}</div></span><b>${fmt(p.price)} ${t("perPc")}</b></a>`).join("");
+ $$("#sRes a").forEach(a=>a.onclick=e=>{e.preventDefault();$("#srch").classList.remove("on");const p=CONFIG.products.find(x=>x.id===a.dataset.s);goCat(p.cat)})}
+$("#srchBtn").onclick=()=>{$("#srch").classList.add("on");doSearch();setTimeout(()=>$("#sIn").focus(),50)};
+$("#sX").onclick=()=>$("#srch").classList.remove("on");$("#sIn").oninput=doSearch;
+$("#menuBtn").onclick=()=>$("#mnav").classList.toggle("on");
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("#srch").classList.remove("on");$("#mnav").classList.remove("on")}});
 
 /* ---------- spotlight ---------- */
 let SP={p:CONFIG.products[0],f:"black",size:20,ang:0};
